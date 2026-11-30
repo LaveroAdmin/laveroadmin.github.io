@@ -1,71 +1,71 @@
-# Integrate CKEDITOR into LaveroAdmin
+# CKEditor 5
 
-This is a `lavero-admin` extension that integrates `CKEDITOR` into the `lavero-admin` form.
+Integrates **CKEditor 5** (Super Build) into LaveroAdmin `Model-Form` textarea fields with in-page Media Manager modal integration, fullscreen mode, and automatic locale translations.
 
 ## Installation
 
-```
+```bash
 composer require laveroadmin/ckeditor
 ```
 
-Then
-
-```
-php artisan vendor:publish --tag=lavero-admin-ckeditor
-```
-
-Forcing vendor publish after upgrade / downgrade
-
-```
-php artisan vendor:publish --tag=lavero-admin-ckeditor --force
-```
+CKEditor 5 assets and translations are loaded automatically from CDN (`https://cdn.ckeditor.com/ckeditor5/41.4.2/super-build/`), or you can specify a local `js_path` in `config/admin.php`.
 
 ## Configuration
 
-In the `extensions` section of the `config/admin.php` file, add some configuration that belongs to this extension.
+In the `extensions` section of `config/admin.php`:
 
+```php
+'extensions' => [
+    'ckeditor' => [
+        // Set to false to disable this extension
+        'enable' => true,
+
+        // Optional custom JS bundle path (overrides CDN)
+        // 'js_path' => 'vendor/ckeditor5/ckeditor.js',
+
+        // Optional extra scripts and styles
+        // 'js' => ['path/to/custom.js'],
+        // 'css' => ['path/to/custom.css'],
+
+        // Toggle Media Manager button (default true)
+        // 'media_browse' => true,
+
+        // CKEditor 5 configuration options
+        'config' => [
+            'language' => 'ru',
+        ],
+    ],
+],
 ```
-    'extensions' => [
 
-        'ckeditor' => [
-
-            //Set to false if you want to disable this extension
-            'enable' => true,
-
-            // Editor configuration
-            'config' => [
-
-            ]
-        ]
-    ]
-```
-
-The configuration of the editor can be found in [CKEditor Documentation](https://ckeditor.com/docs/ckeditor4/latest/guide/ "https://ckeditor.com/docs/ckeditor4/latest/guide/"), such as configuration language and height.
-
-```
-    'config' => [
-        'language'      => 'de',
-        'height'        => 500,
-        'contentsCss'   => '/css/frontend-body-content.css',
-    ]
-```
+Available editor options can be found in the [CKEditor 5 Documentation](https://ckeditor.com/docs/ckeditor5/latest/getting-started/index.html).
 
 ## Usage
 
-Use it in the form:
+Use `$form->ckeditor()` in your form definition:
 
-```
+```php
 $form->ckeditor('content');
 
-// Set config
-$form->ckeditor('content')->options(['lang' => 'fr', 'height' => 500,'contentsCss' => '/css/frontend-body-content.css']);
+// Fluent configuration
+$form->ckeditor('content')
+    ->language('ru')
+    ->toolbar([
+        'items' => ['undo', 'redo', '|', 'bold', 'italic', 'link', 'bulletedList', 'numberedList'],
+    ]);
+
+// Custom options
+$form->ckeditor('content')->options(['placeholder' => 'Enter content...']);
+
+// Disable Media Manager button
+$form->ckeditor('content')->disableMediaBrowse();
 ```
 
-## Problems?
+## Troubleshooting
 
-If ckeditor is not showing up and tells you that it's not found run the lines below to clear the compiled services and packages.
+If the `ckeditor` form field is not recognized, clear compiled services and caches:
 
-```
+```bash
 php artisan optimize:clear
 ```
 
