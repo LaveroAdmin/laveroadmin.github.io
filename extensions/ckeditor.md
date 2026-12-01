@@ -1,14 +1,16 @@
 # CKEditor 5
 
-Integrates **CKEditor 5** (Super Build) into LaveroAdmin `Model-Form` textarea fields with in-page Media Manager modal integration, fullscreen mode, and automatic locale translations.
+Integrates local **CKEditor 5** (`v49.1.0`) into LaveroAdmin `Model-Form` textarea fields with in-page Media Manager modal integration, fullscreen mode, and automatic locale translations — without external CDN requests.
 
 ## Installation
 
 ```bash
 composer require laveroadmin/ckeditor
+
+php artisan vendor:publish --tag=lavero-admin-ckeditor --force
 ```
 
-CKEditor 5 assets and translations are loaded automatically from CDN (`https://cdn.ckeditor.com/ckeditor5/41.4.2/super-build/`), or you can specify a local `js_path` in `config/admin.php`.
+All CKEditor 5 scripts, styles, and translations are bundled locally inside the package. Publishing copies them into `public/vendor/lavero-admin-ckeditor` for direct static serving (with an automatic package fallback route if not yet published).
 
 ## Configuration
 
@@ -20,8 +22,9 @@ In the `extensions` section of `config/admin.php`:
         // Set to false to disable this extension
         'enable' => true,
 
-        // Optional custom JS bundle path (overrides CDN)
-        // 'js_path' => 'vendor/ckeditor5/ckeditor.js',
+        // Optional custom local JS/CSS bundle paths
+        // 'js_path' => 'vendor/ckeditor5/ckeditor5.umd.js',
+        // 'css_path' => 'vendor/ckeditor5/ckeditor5.css',
 
         // Optional extra scripts and styles
         // 'js' => ['path/to/custom.js'],
@@ -49,13 +52,14 @@ $form->ckeditor('content');
 
 // Fluent configuration
 $form->ckeditor('content')
+    ->height(500)
     ->language('ru')
     ->toolbar([
         'items' => ['undo', 'redo', '|', 'bold', 'italic', 'link', 'bulletedList', 'numberedList'],
     ]);
 
 // Custom options
-$form->ckeditor('content')->options(['placeholder' => 'Enter content...']);
+$form->ckeditor('content')->options(['height' => 400, 'placeholder' => 'Enter content...']);
 
 // Disable Media Manager button
 $form->ckeditor('content')->disableMediaBrowse();
@@ -63,12 +67,13 @@ $form->ckeditor('content')->disableMediaBrowse();
 
 ## Troubleshooting
 
-If the `ckeditor` form field is not recognized, clear compiled services and caches:
+If the `ckeditor` form field is not recognized or assets were updated, run:
 
 ```bash
+php artisan vendor:publish --tag=lavero-admin-ckeditor --force
 php artisan optimize:clear
 ```
 
 ## License
 
-Licensed under [The MIT License (MIT)](https://opensource.org/licenses/MIT).
+Licensed under [The MIT License (MIT)](https://opensource.org/licenses/MIT). CKEditor 5 is bundled under GPL-2.0-or-later.
