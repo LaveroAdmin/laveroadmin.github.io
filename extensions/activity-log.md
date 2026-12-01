@@ -1,10 +1,10 @@
 # Activity Log & Audit Trail
 
-Model change history and audit trail extension for LaveroAdmin based on [Spatie Laravel Activitylog](https://github.com/spatie/laravel-activitylog) (`^4.0` and `^5.0`).
+Model change history and audit trail extension for LaveroAdmin based on [Spatie Laravel Activitylog](https://github.com/spatie/laravel-activitylog).
 
 ## Requirements
 
-- PHP >= 8.1 (PHP >= 8.4 and Laravel >= 12.0 for `spatie/laravel-activitylog` `^5.0`)
+- PHP >= 8.1 (PHP >= 8.4 and Laravel >= 12.0 for `spatie/laravel-activitylog` v5)
 - `laveroadmin/laveroadmin`: `^1.0`
 - `spatie/laravel-activitylog`: `^4.0 | ^5.0`
 
@@ -29,32 +29,34 @@ php artisan admin:import activity-log
 
 Open `http://localhost/admin/activity-log`.
 
-## Model Configuration (v5)
+## Model Setup
 
-In Spatie Activitylog v5, add `Spatie\Activitylog\Models\Concerns\LogsActivity` (or `HasActivity`) to your tracked Eloquent models:
+### Spatie Activitylog v5
 
 ```php
+use Illuminate\Database\Eloquent\Model;
 use Spatie\Activitylog\Models\Concerns\LogsActivity;
 use Spatie\Activitylog\Support\LogOptions;
 
-class Article extends Model
+class Post extends Model
 {
     use LogsActivity;
 
     public function getActivitylogOptions(): LogOptions
     {
-        return LogOptions::defaults()
-            ->logOnly(['title', 'content', 'status'])
-            ->logOnlyDirty();
+        return LogOptions::defaults()->logFillable()->logOnlyDirty();
     }
 }
 ```
 
-The extension automatically supports both Spatie Activitylog v5 (`attribute_changes` column and `activitylog.activity_model` table/connection resolution) and v4 (`properties` column and `activitylog.table_name`).
+### Spatie Activitylog v4
+
+Use `Spatie\Activitylog\Traits\LogsActivity` and `Spatie\Activitylog\LogOptions`.
 
 ## Features
 
 - **Audit Overview**: List of all recorded actions across your models (`created`, `updated`, `deleted`, `restored`).
-- **Visual Diff Viewer**: Interactive modal comparing old and new values side-by-side with color highlights and automatic redaction of sensitive keys.
+- **Visual Diff Viewer**: Interactive modal reading `attribute_changes` (v5) and `properties` (v4/custom properties) side-by-side with color highlights and sensitive attribute masking.
+- **Custom Model & Connection**: Resolves table and connection from `activitylog.activity_model` (v5) with fallback to `activitylog.table_name` (v4).
 - **Filters**: Quickly filter records by event type and subject model class.
-- **Log Pruning**: Purge historical records older than 30 days (`activitylog:clean --days=30 --force`).
+- **Log Pruning**: Purge historical records older than 30 days via `activitylog:clean --force`.
