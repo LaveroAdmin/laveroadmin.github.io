@@ -10,11 +10,11 @@ php artisan migrate
 php artisan admin:import seo
 ```
 
-Attach `SeoMiddleware` in `bootstrap/app.php` (inside the `web` middleware group):
+`SeoServiceProvider` automatically registers global `SeoMiddleware` and Laravel `RequestHandled` 404 logging out of the box (so unmatched routes and `abort(404)` are tracked without extra setup). If you want manual registration in `bootstrap/app.php`:
 
 ```php
 ->withMiddleware(function (Middleware $middleware) {
-    $middleware->web(append: [
+    $middleware->append([
         \LaveroAdmin\Admin\Seo\Middleware\SeoMiddleware::class,
     ]);
 })
