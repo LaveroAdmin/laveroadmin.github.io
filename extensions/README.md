@@ -22,7 +22,7 @@ LaveroAdmin features a rich, plug-and-play extension ecosystem. Extensions allow
 | **WAFU Firewall** | `laveroadmin/wafu` | Web application firewall rules, IP blocklists, and threat logging | [Read docs](wafu.md) |
 | **Grid Sortable** | `laveroadmin/grid-sortable` | Drag & drop sorting for Model-Grid rows | [Read docs](grid-sortable.md) |
 | **CKEditor** | `laveroadmin/ckeditor` | CKEditor 5 WYSIWYG editor integration for Model-Form | [Read docs](ckeditor.md) |
-| **SEO & Redirects** | `laveroadmin/seo` | 301/302/410 redirects manager with hit tracking, `robots.txt` editor, and global SEO meta tags | [Read docs](seo.md) |
+| **SEO & Redirects** | `laveroadmin/seo` | Full SEO suite: global & per-URL meta tags, `sitemap.xml` builder, wildcard/regex redirects, 404 monitor, and `robots.txt` analyzer | [Read docs](seo.md) |
 | **Site Menus** | `laveroadmin/menus` | Public site navigation menus builder with drag-and-drop hierarchy and permanent caching | [Read docs](menus.md) |
 | **Notifications** | `laveroadmin/notifications` | Alerts to Telegram, Webhook, or Email on WAFU blocks, exceptions, backups, and custom events | [Read docs](notifications.md) |
 | **Cache Manager** | `laveroadmin/cache-manager` | Cache key explorer/editor, OPcache & artifacts diagnostics, expired pruning, and Artisan optimization without SSH | [Read docs](cache-manager.md) |
@@ -60,7 +60,7 @@ php artisan admin:import <extension-name>
 | :--- | :--- | :--- |
 | **Plug & Play (No extra steps)** | `cache-manager`, `config`, `forms`, `helpers`, `log-viewer`, `mail-log`, `marketplace`, `notifications`, `scheduling`, `translations` | Works immediately — open the new item in the admin sidebar. |
 | **One-time publish / Artisan step** | `backup`, `activity-log`, `media-manager`, `queue-manager`, `sessions` | `backup`: publish `spatie/laravel-backup` config; `activity-log`: publish Spatie migrations & `migrate`; `media-manager`: ensure `storage:link`; `queue-manager`: create `failed_jobs` / `job_batches` tables if missing; `sessions`: set `SESSION_DRIVER=database` for remote revocation. |
-| **Register Middleware / Handler** | `seo`, `wafu`, `reporter` | `seo`: append `RedirectMiddleware` to `web` middleware; `wafu`: append `WafuMiddleware` (optional `vendor:publish --tag=wafu-config`); `reporter`: call `Reporter::report($e)` in your exception handler. |
+| **Register Middleware / Handler** | `seo`, `wafu`, `reporter` | `seo`: append `SeoMiddleware` (or `RedirectMiddleware`) to `web` middleware and add `@seoMeta` in layout `<head>`; `wafu`: append `WafuMiddleware` (optional `vendor:publish --tag=wafu-config`); `reporter`: call `Reporter::report($e)` in your exception handler. |
 | **Use in Forms / Grids / Blade** | `ckeditor`, `tiptap`, `grid-sortable`, `menus` | Call `$form->ckeditor('field')`, `$form->tiptap('field')`, `$grid->sortable()`, or `site_menu('header')` in your controllers/views. |
 
 ---
