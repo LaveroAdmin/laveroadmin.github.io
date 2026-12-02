@@ -18,8 +18,8 @@ php artisan admin:import cache-manager
   - Prune expired entries on `file` and `database` drivers without wiping active cache
 - **Diagnostics & Multi-Store Switcher**:
   - Cache store write/read/delete self-test with latency measurement
-  - Inspector for `bootstrap/cache/*` artifacts, compiled Blade views count/size, and `public/storage` symlink status
+  - Inspector for `bootstrap/cache/*` artifacts and compiled Blade views count/size
   - PHP OPcache memory bar, hit rate, cached scripts, and timestamp validation settings
   - Overview and switching across all configured stores in `config/cache.php`
 - **Optimization Commands**:
-  - `optimize`, `optimize:clear`, `config:cache`/`clear`, `route:cache`/`clear`, `view:cache`/`clear`, `event:cache`/`clear`, `storage:link`, `opcache_reset()`, and confirmed `cache:clear` / `flush()`
+  - `optimize`, `optimize:clear`, `config:cache`/`clear`, `route:cache`/`clear`, `view:cache`/`clear`, `event:cache`/`clear`, `opcache_reset()`, and confirmed `cache:clear` / `flush()`
