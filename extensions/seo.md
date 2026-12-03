@@ -29,6 +29,8 @@ php artisan admin:import seo
 | **Overview** | `/{admin}/seo` | KPI metrics, SEO health checklist, top redirects/404s, and local URL inspector |
 | **Meta Settings** | `/{admin}/seo/settings` | Global defaults, title template, OpenGraph/Twitter, verification, JSON-LD Organization, 404 & sitemap options |
 | **Page Meta** | `/{admin}/seo/meta` | Per-URL exact & wildcard meta tag rules with live SERP preview and character counters |
+| **Model Meta** | `/{admin}/seo/model-meta` | Polymorphic SEO records linked to any Eloquent model (`seo_model_meta`) |
+| **SEO Fields** | `/{admin}/seo/fields` | Dynamic custom SEO fields registry (`seo_fields`) stored in `extra` JSON without migrations |
 | **Redirects** | `/{admin}/seo/redirects` | `301`/`302`/`307`/`308`/`410` rules (`exact`, `wildcard`, `regex`), query preservation, loop protection, CSV export/import |
 | **404 Monitor** | `/{admin}/seo/404` | Public 404 tracking with 1-click redirect creation |
 | **Sitemap** | `/{admin}/seo/sitemap` | Public `/sitemap.xml` summary, XML preview, cache rebuild, and manual URL manager |
@@ -52,9 +54,17 @@ seo()->setTitle('Catalog')
     ->setDescription('Browse all available categories')
     ->setOg(['image' => '/storage/catalog-cover.jpg']);
 
-// Or automatically from an Eloquent model using HasSeo trait:
+// Or automatically from an Eloquent model using HasSeo trait (reads seo_model_meta + extra fields):
 seo()->forModel($article);
 ```
+
+## Polymorphic Model SEO & Dynamic Fields
+
+Instead of adding SEO columns to `posts`, `products`, `portfolio`, or `pages` tables, you can store all SEO metadata in the dedicated `seo_model_meta` table:
+
+1. Add `use LaveroAdmin\Admin\Seo\Traits\HasSeo;` to any Eloquent model (optional — also enables `$model->seoMeta`, `$model->getSeoField('key')`, and automatic cleanup on model delete).
+2. Add `$form->seo();` in your LaveroAdmin `Form` (saves directly to `seo_model_meta` without touching the model's own table).
+3. Add new custom SEO fields anytime in **SEO -> SEO Fields** (`seo_fields`) or via `Seo::registerMetaField(...)`. Custom values are stored in `seo_model_meta.extra` JSON and can automatically render `<meta name="...">`, `<meta property="...">`, or `<link rel="...">` tags in `@seoMeta`.
 
 Resolution priority:
 
