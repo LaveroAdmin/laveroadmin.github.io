@@ -83,22 +83,46 @@ Resolution priority:
 
 Public routes `/sitemap.xml` and `/sitemap-{page}.xml` (automatically chunked into `<sitemapindex>` above 10,000 URLs) are cached permanently via `Cache::rememberForever`. URLs with active redirects or `noindex` meta rules are excluded automatically.
 
-Register Eloquent models or custom URLs in `AppServiceProvider::boot()`:
+Register Eloquent models (automatically respects `seo_model_meta` `sitemap_include`, `noindex`, `priority`, and `changefreq`) or custom URLs in `AppServiceProvider::boot()`:
 
 ```php
 use LaveroAdmin\Admin\Seo\Seo;
 
-Seo::registerSitemapSource('pages', function () {
-    return \App\Models\Page::query()
-        ->where('published', true)
-        ->get()
-        ->map(fn ($page) => [
-            'loc'        => '/' . ltrim($page->slug, '/'),
-            'lastmod'    => $page->updated_at?->toAtomString(),
-            'changefreq' => 'weekly',
-            'priority'   => 0.8,
-        ]);
-});
+Seo::registerModelSitemap(
+    'pages',
+    \App\Models\Page::class,
+    fn ($page) => '/' . ltrim($page->slug, '/'),
+    fn ($query) => $query->where('published', true)
+);
+
+// Or register a custom source (supports optional 'alternates' for xhtml:link hreflang):
+Seo::registerSitemapSource('landing', fn () => [
+    [
+        'loc'        => '/promo',
+        'changefreq' => 'weekly',
+        'priority'   => 0.9,
+        'alternates' => ['en' => '/en/promo', 'ru' => '/ru/promo'],
+    ],
+]);
+```
+
+## Schema.org & `hreflang` Helpers
+
+In addition to global `Organization` and `WebSite` (with `SearchAction`) JSON-LD settings in **Meta Settings**, `seo()` provides fluent helpers:
+
+```php
+seo()
+    ->setAlternates(['en' => '/en/about', 'ru' => '/ru/about', 'x-default' => '/about'])
+    ->addBreadcrumbSchema([
+        ['name' => 'Home', 'url' => '/'],
+        ['name' => 'About'],
+    ])
+    ->addArticleSchema([
+        'headline'      => $post->title,
+        'description'   => $post->excerpt,
+        'image'         => $post->cover_url,
+        'datePublished' => $post->created_at?->toAtomString(),
+    ]);
 ```
 
 Or define callables in `config/admin.php`:
