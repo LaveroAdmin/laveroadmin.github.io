@@ -33,8 +33,8 @@ php artisan admin:import seo
 | **SEO Fields** | `/{admin}/seo/fields` | Dynamic custom SEO fields registry (`seo_fields`) stored in `extra` JSON without migrations |
 | **Redirects** | `/{admin}/seo/redirects` | `301`/`302`/`307`/`308`/`410` rules (`exact`, `wildcard`, `regex`), query preservation, loop protection, CSV export/import |
 | **404 Monitor** | `/{admin}/seo/404` | Public 404 tracking with 1-click redirect creation |
-| **Sitemap** | `/{admin}/seo/sitemap` | Public `/sitemap.xml` summary, XML preview, cache rebuild, and manual URL manager |
-| **robots.txt** | `/{admin}/seo/robots` | Editor for `public/robots.txt` with syntax validation and rule presets |
+| **Sitemap** | `/{admin}/seo/sitemap` | Public `/sitemap.xml` summary, XML preview, cache rebuild, automatic route discovery (`Auto-fill URLs` & `Auto-routes`), and manual URL manager |
+| **robots.txt** | `/{admin}/seo/robots` | Visual rule builder (`User-agent`, `Allow`/`Disallow`, `Sitemap`, `Host`) synced with raw `public/robots.txt` editor, syntax validation, and presets |
 
 ## Frontend Meta Tags
 
