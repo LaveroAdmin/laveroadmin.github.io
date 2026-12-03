@@ -106,13 +106,14 @@ Seo::registerSitemapSource('landing', fn () => [
 ]);
 ```
 
-## Schema.org & `hreflang` Helpers
+## Schema.org, `hreflang`, Placeholders & Slug Redirects
 
-In addition to global `Organization` and `WebSite` (with `SearchAction`) JSON-LD settings in **Meta Settings**, `seo()` provides fluent helpers:
+In addition to global `Organization`, `Person` + `WebSite` (`@graph`), and `SearchAction` JSON-LD settings in **Meta Settings** (plus `og:locale` and dynamic placeholders `{domain}`, `{host}`, `{url}`, `{year}`, `{site_name}`), `seo()` provides fluent helpers:
 
 ```php
 seo()
     ->setAlternates(['en' => '/en/about', 'ru' => '/ru/about', 'x-default' => '/about'])
+    ->addRssFeed('/feed.xml', 'Blog RSS')
     ->addBreadcrumbSchema([
         ['name' => 'Home', 'url' => '/'],
         ['name' => 'About'],
@@ -121,8 +122,17 @@ seo()
         'headline'      => $post->title,
         'description'   => $post->excerpt,
         'image'         => $post->cover_url,
+        'inLanguage'    => 'ru-RU',
         'datePublished' => $post->created_at?->toAtomString(),
     ]);
+```
+
+To automatically create 301 redirects and rewrite chains when a model's `slug` changes, use `TracksSlugRedirects` on the model and register URL patterns in `AppServiceProvider::boot()`:
+
+```php
+Seo::trackSlugRedirects([
+    \App\Models\Post::class => ['pattern' => '/blog/%s', 'label' => 'Post'],
+]);
 ```
 
 Or define callables in `config/admin.php`:
