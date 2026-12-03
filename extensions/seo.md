@@ -63,7 +63,10 @@ seo()->forModel($article);
 Instead of adding SEO columns to `posts`, `products`, `portfolio`, or `pages` tables, you can store all SEO metadata in the dedicated `seo_model_meta` table:
 
 1. Add `use LaveroAdmin\Admin\Seo\Traits\HasSeo;` to any Eloquent model (optional — also enables `$model->seoMeta`, `$model->getSeoField('key')`, and automatic cleanup on model delete).
-2. Add `$form->seo();` in your LaveroAdmin `Form` (saves directly to `seo_model_meta` without touching the model's own table).
+2. Add `use LaveroAdmin\Admin\Seo\Traits\HasSeoFields;` to any `AdminController` to automatically attach SEO columns/blocks to its Grid, Detail (`Show`), and Form (`alterGrid`, `alterDetail`, `alterForm`), **or** attach manually:
+   - `$grid->seo()` — displays SEO summary badges (Title length, `noindex`, `no-sitemap`).
+   - `Seo::attach($show)` or `$show->field('id', 'SEO')->seo()` — displays all saved SEO metadata and custom dynamic fields in Detail view.
+   - `$form->seo()` — adds the SEO form fields and saves directly to `seo_model_meta` without touching the model's own table.
 3. Add new custom SEO fields anytime in **SEO -> SEO Fields** (`seo_fields`) or via `Seo::registerMetaField(...)`. Custom values are stored in `seo_model_meta.extra` JSON and can automatically render `<meta name="...">`, `<meta property="...">`, or `<link rel="...">` tags in `@seoMeta`.
 
 Resolution priority:
