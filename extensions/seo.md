@@ -67,6 +67,7 @@ Instead of adding SEO columns to `posts`, `products`, `portfolio`, or `pages` ta
    - `$grid->seo()` — displays SEO summary badges (Title length, `noindex`, `no-sitemap`).
    - `Seo::attach($show)` or `$show->field('id', 'SEO')->seo()` — displays all saved SEO metadata and custom dynamic fields in Detail view.
    - `$form->seo()` — adds the SEO form fields and saves directly to `seo_model_meta` without touching the model's own table.
+     - Included standard fields: `title`, `description`, `keywords`, `robots`, `canonical_url`, `og_title`, `og_description`, `og_image`, `og_type`, `schema_json` (JSON-LD), `sitemap_include`, `sitemap_changefreq`, `sitemap_priority`, plus any custom dynamic fields from `seo_fields`.
 3. Add new custom SEO fields anytime in **SEO -> SEO Fields** (`seo_fields`) or via `Seo::registerMetaField(...)`. Custom values are stored in `seo_model_meta.extra` JSON and can automatically render `<meta name="...">`, `<meta property="...">`, or `<link rel="...">` tags in `@seoMeta`.
 
 Resolution priority:
