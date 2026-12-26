@@ -66,3 +66,12 @@ Open `http://your-host/admin/` in your browser and log in with default credentia
 * **Admin Routes:** `app/Admin/routes.php`
 * **Admin Controllers:** `app/Admin/Controllers/`
 * **Bootstrapper:** `app/Admin/bootstrap.php`
+
+---
+
+## Credits & Thanks
+
+LaveroAdmin is built on the foundation of [laravel-admin](https://github.com/z-song/laravel-admin) and [open-admin](https://github.com/open-admin-org/open-admin).
+
+* Special thanks to **[open-admin](https://github.com/open-admin-org/open-admin)** (`open-admin-org` and contributors) for open-admin development and modernization.
+* Special thanks to **[z-song](https://github.com/z-song)** and contributors for the original development of **[laravel-admin](https://github.com/z-song/laravel-admin)**.
