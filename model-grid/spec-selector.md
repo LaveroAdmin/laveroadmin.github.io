@@ -8,7 +8,7 @@ This feature is used to build specifications like:
 
 As shown in the following code, assuming that the four values of the `Status` field correspond to four statuses, the following way will build a specification selector for `status`.
 
-```
+```php
 $grid->selector(function (Grid\Tools\Selector $selector) {
     $selector->select('status', 'Status', [
         0 => 'offline',
@@ -21,7 +21,7 @@ $grid->selector(function (Grid\Tools\Selector $selector) {
 
 The `select` method is multi-select by default. Click the 'plus' on the right side of each option on the page. The query for this field will add a query option. If the field filter only allows one to be selected, use the `selectOne` method.
 
-```
+```php
 $selector->selectOne('status', 'Status', [
     0 => 'offline',
     1 => 'online',
@@ -34,7 +34,7 @@ $selector->selectOne('status', 'Status', [
 
 The above method will use the value selected on the selector to query as a query condition, but in some cases you need more flexible control query mode, you can customize the query in the following way:
 
-```
+```php
 $selector->selectOne('score', 'Score', ['0-999', '1000-1999', '2000-2999'], function ($query, $value) {
     $between = [
         [0, 999],

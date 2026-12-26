@@ -6,7 +6,7 @@ The `LaveroAdmin\Admin\Layout\Content` class is used to implement the layout of 
 
 The page code for an unfilled content is as follows：
 
-```
+```php
 public function index()
 {
     return Admin::content(function (Content $content) {
@@ -33,13 +33,13 @@ public function index()
         // method `row` is alias for `body`
         $content->row('hello world');
 
-        // Direct rendering view, Since v1.6.12
+        // Direct rendering view
         $content->view('dashboard', ['data' => 'foo']);
     });
 }
 ```
 
-Please refer to: [https://lavero-admin.org/docs/en/frontend](../frontend.md "../frontend.md") for loading scripts & css.
+Please refer to [CSS / JavaScript](../frontend.md) for loading scripts & CSS.
 Method `$content->body();` can accepts any renderable objects, like string, number, class that has method `__toString`, or implements `Renderable`、`Htmlable` interface , include Laravel View objects.
 
 ## Layout
@@ -48,7 +48,7 @@ Method `$content->body();` can accepts any renderable objects, like string, numb
 
 Add a line of content:
 
-```
+```text
 $content->row('hello');
 
 ---------------------------------
@@ -63,7 +63,7 @@ $content->row('hello');
 
 Add multiple columns within the line：
 
-```
+```text
 $content->row(function(Row $row) {
     $row->column(4, 'foo');
     $row->column(4, 'bar');
@@ -94,7 +94,7 @@ $content->row(function(Row $row) {
 
 Column in the column：
 
-```
+```text
 $content->row(function (Row $row) {
 
     $row->column(4, 'xxx');
@@ -117,7 +117,7 @@ $content->row(function (Row $row) {
 
 Add rows in rows and add columns：
 
-```
+```text
 $content->row(function (Row $row) {
 
     $row->column(4, 'xxx');

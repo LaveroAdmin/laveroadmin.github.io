@@ -2,7 +2,7 @@
 
 Several operation shortcuts have been added to the grid page, which are opened in the following way.
 
-```
+```php
 $grid->enableHotKeys();
 ```
 

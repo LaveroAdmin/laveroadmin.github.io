@@ -4,7 +4,7 @@ This tool stores the exception information into the database and provides a deve
 
 ## Installation
 
-```
+```bash
 $ composer require laveroadmin/reporter
 
 $ php artisan vendor:publish --tag=lavero-admin-reporter
@@ -20,7 +20,7 @@ Open `app/Exceptions/Handler.php`,
 
 2) Call `Reporter::report()` inside `register` ... `reportable` method:
 
-```
+```php
 <?php
 
 namespace App\Exceptions;

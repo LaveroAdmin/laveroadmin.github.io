@@ -6,13 +6,13 @@
 
 Generate the form class file with the command `admin:form`:
 
-```
+```bash
 php artisan admin:form Setting --title=Website settings`
 ```
 
 Will generate the form file `app/Admin/Forms/Setting.php`
 
-```
+```php
 <?php
 
 namespace App\Admin\Forms;
@@ -75,7 +75,7 @@ In the form class above, `$title` is used to set the title of the form, and the 
 
 Then put the above form into your page as follows:
 
-```
+```php
 <?php
 
 use App\Admin\Forms\Setting;
@@ -95,7 +95,7 @@ class UserController extends Controller
 
 After filling in the data submission form on the page, the request will go to the `handle` method, where you can add your data processing logic. After the processing is complete, return a response object to the front end:
 
-```
+```php
     public function handle(Request $request)
     {
         // Get data from the $request object to process...
@@ -115,7 +115,7 @@ After filling in the data submission form on the page, the request will go to th
 
 A common scenario is that after the form is submitted, the backend processes the data, and then puts the result into `session`:
 
-```
+```php
     public function handle(Request $request)
     {
         $result = // Calculate and obtain data...
@@ -126,7 +126,7 @@ A common scenario is that after the form is submitted, the backend processes the
 
 Return the data `$result` and display it on the page:
 
-```
+```php
 <?php
 
 use App\Admin\Forms\Search;
@@ -161,7 +161,7 @@ class UserController extends Controller
 
 How to use
 
-```
+```php
 use App\Admin\Forms\Settings;
 use App\Http\Controllers\Controller;
 use LaveroAdmin\Admin\Layout\Content;
@@ -191,7 +191,7 @@ Where `$forms` is an array of `data form` types, the page effect is as follows:
 
 If you want to divide a form into multiple steps, you can use the `step form`:
 
-```
+```php
 <?php
 
 use App\Admin\Forms\Steps;
@@ -218,7 +218,7 @@ class FormController extends Controller
 
 The code for the first step table with class `app/Admin/Forms/Steps/Info.php` is as follows:
 
-```
+```php
 <?php
 
 namespace App\Admin\Forms\Steps;
@@ -264,24 +264,24 @@ In the `handle` method, there are some ways to help deal with various situations
 
 Use the `next` method to save the current step data to the session and jump to the next step:
 
-```
+```php
 return $this->next($data = []);
 ```
 
 Or data processing fails, go back to the previous step:
 
-```
+```php
 return $this->prev();
 ```
 
 Clear the data in the session after processing the data in the last step:
 
-```
+```php
 return $this->clear();
 ```
 
 Get all previous data through the `all` method
 
-```
+```php
 return $this->all();
 ```

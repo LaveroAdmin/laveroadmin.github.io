@@ -12,13 +12,13 @@ The `LaveroAdmin` package will be installed with composer, so first create a com
 
 > When running the command, you may be prompted to enter a directory to store your extension file. You can add a configuration `'extension_dir' => admin_path('extensions'),` in `config/admin.php`, The extension files will be stored in the `app/Admin/extensions` directory, but you can also put them in any other directory.
 
-```
+```bash
 php artisan admin:extend lavero-admin-ext/phpinfo --namespace=LaveroAdmin\\PHPInfo
 ```
 
 Where `lavero-admin-ext/phpinfo` is the package name, and the `namespace` option is the top-level namespace used by this package. After running this command, the directory will be generated in the extension directory `lavero-admin-ext/phpinfo` set in `config/admin.php`. and the following file structure
 
-```
+```text
 ├── LICENSE
 ├── README.md
 ├── composer.json
@@ -47,7 +47,7 @@ To start using your extention you need make sure it's installend via composer. W
 
 Open the `composer.json` file in your project and add the following configuration
 
-```
+```json
 "repositories": [
     {
         "type": "path",
@@ -58,13 +58,13 @@ Open the `composer.json` file in your project and add the following configuratio
 
 Then run `composer require lavero-admin-ext/phpinfo` to complete the installation. If there are static files to be published, run the following command.
 
-```
+```bash
 php artisan vendor:publish --provider=LaveroAdmin\PHPInfo\PHPInfoServiceProvider
 ```
 
 In case the `composer require` command didn't works as expected you also add this line the require section:
 
-```
+```json
     "require": {
         ...
         "lavero-admin-ext/phpinfo": "dev-master"
@@ -79,7 +79,7 @@ Now our plugin should be installed. Let's take a look dashboard and see if your 
 
 This extended function is mainly used to integrate the page displayed by the `phpinfo` function in PHP into `LaveroAdmin`. It will have a route and a view file. There is no database file and static resource file. We can Clean up any files or directories that are not in the directory. The directory files after the cleanup are:
 
-```
+```text
 ├── LICENSE
 ├── README.md
 ├── composer.json
@@ -101,7 +101,7 @@ This extended function is mainly used to integrate the page displayed by the `ph
 First lets take a look the routes, a routing configuration has been automatically generated in `routes/web.php`
 That should look like;
 
-```
+```php
 <?php
 use LaveroAdmin\PHPInfo\Http\Controllers\PHPInfoController;
 
@@ -114,7 +114,7 @@ Accessing the path `phpinfo` will handle this request by the `index` method of t
 
 `src/PHPInfo.php` as an extension class for setting extended properties
 
-```
+```php
 <?php
 
 namespace LaveroAdmin\PHPInfo;
@@ -141,7 +141,7 @@ This file is used to set some properties of this extension. `$name` is the name 
 
 You can remove unnecessary attributes as needed. After modifying the `src/PHPInfo.php` file, the code is:
 
-```
+```php
 <?php
 
 namespace LaveroAdmin\PHPInfo;
@@ -164,7 +164,7 @@ class PHPInfo extends Extension
 
 To import the menu item you should run:
 
-```
+```bash
 php artisan admin:import phpinfo
 ```
 
@@ -174,7 +174,7 @@ Then open `src/PHPInfoServiceProvider.php`, this `ServiceProvider` will run when
 
 If this extension needs to load the view file, add the following code to the `handle` method of `src/PHPInfoServiceProvider.php`:
 
-```
+```php
 if ($views = $extension->views()) {
     $this->loadViewsFrom($views, 'phpinfo');
 }
@@ -188,13 +188,13 @@ If you have static resource files in your project that need to be imported, firs
 
 Then set the `$assets` property in the extension class `src/PHPInfo.php`
 
-```
+```php
     public $assets = __DIR__.'/../resources/assets';
 ```
 
 Then set the release directory in the `handle` method of `src/PHPInfoServiceProvider.php`
 
-```
+```php
 if ($this->app->runningInConsole() && $assets = $extension->assets()) {
     $this->publishes(
         [$assets => public_path('vendor/lavero-admin-ext/phpinfo')],
@@ -205,7 +205,7 @@ if ($this->app->runningInConsole() && $assets = $extension->assets()) {
 
 After the installation is complete, run:
 
-```
+```bash
 php artisan vendor:publish --provider=LaveroAdmin\PHPInfo\PHPInfoServiceProvider
 ```
 
@@ -213,10 +213,10 @@ and the asset files will be copied to the `public/vendor/lavero-admin-ext/phpinf
 
 We need to add these two files into the page when `LaveroAdmin` is started. You need to add the following code in the `handle` method of `src/PHPInfoServiceProvider.php`.
 
-```
-use use LaveroAdmin\Admin\Admin;
+```php
+use LaveroAdmin\Admin\Admin;
 
-...
+// ...
 
 Admin::booting(function () {
     Admin::js('vendor/lavero-admin-ext/phpinfo/foo.js');
@@ -232,7 +232,7 @@ The logic of this extension is to extract the PHP configuration data displayed b
 
 The next step is to get the phpinfo configuration data in the controller by calling the `PHPInfo::toCollection` method, and then render it into the view.
 
-```
+```php
 <?php
 
 namespace LaveroAdmin\PHPInfo\Http\Controllers;
@@ -269,7 +269,7 @@ If the development is complete and you want to open it up for everyone, follow t
 
 Login to your Github first, create a repository, and follow the prompts on the page to push your code up.
 
-```
+```bash
 git init
 git remote add origin https://github.com/<your-name>/<your-repository>.git
 git add .
@@ -281,7 +281,7 @@ git push origin master
 
 You can publish the version locally in the following way
 
-```
+```bash
 git tag 0.0.1 && git push --tags
 ```
 
@@ -296,3 +296,13 @@ By default, Packagist.org does not automatically update when you push new code, 
 #### Join [https://github.com/LaveroAdmin](https://github.com/LaveroAdmin "https://github.com/LaveroAdmin")
 
 If you want to contribute an extension you developed, please contact us or open a repository at [https://github.com/LaveroAdmin](https://github.com/LaveroAdmin "https://github.com/LaveroAdmin") so that more people can see and use the tools you built.
+
+## Core Extension Utilities (v1.2+)
+
+LaveroAdmin provides shared helpers so extensions stay consistent, secure, and compatible with Laravel Octane and custom admin database connections:
+
+- **`Extension::menuUris()`:** Declare all route URIs belonging to an extension for consistent menu/permission syncing.
+- **`LaveroAdmin\Admin\Traits\UsesAdminConnection`:** Automatically resolve the configured `admin.database.connection` on extension Eloquent models.
+- **`LaveroAdmin\Admin\Support\SensitiveDataRedactor`:** Recursively redact secrets (`password`, `token`, `secret`, `api_key`, etc.) before logging or displaying request/mail/exception payloads.
+- **`LaveroAdmin\Admin\Support\HandleSignature`:** HMAC-sign custom action/form/selectable/renderable endpoints when dispatching outside standard admin forms.
+- **PJAX-Safe Assets:** Guard JS initializers with `data-*-initialized`, bind `document`-level listeners once, and re-initialize widgets on `pjax:end` / `pjax:complete` (no jQuery).

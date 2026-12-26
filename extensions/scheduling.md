@@ -6,7 +6,7 @@ This tool is a web interface for manage Laravel's scheduled tasks
 
 ## Installation
 
-```
+```bash
 $ composer require laveroadmin/scheduling
 
 $ php artisan admin:import scheduling
@@ -18,7 +18,7 @@ Then open `http://localhost/admin/scheduling`
 
 Open `app/Console/Kernel.php`, try adding two scheduled tasks:
 
-```
+```php
 class Kernel extends ConsoleKernel
 {
     protected function schedule(Schedule $schedule)

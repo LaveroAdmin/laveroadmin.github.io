@@ -6,7 +6,7 @@ Can be achieved through a `model-tree` to a tree-like components, you can drag t
 
 To use `model-tree`, you have to follow the convention of the table structure:
 
-```
+```text
 categories
     id          - integer
     parent_id   - integer
@@ -18,7 +18,7 @@ The above table structure has three necessary fields `parent_id`, `order`, `titl
 
 The corresponding model is `app/Models/Category.php`:
 
-```
+```php
 <?php
 
 namespace App\Models;
@@ -48,7 +48,7 @@ class Category extends Model
 
 This code below only creates a sortable tree. You need to add you own logic to create / alter and save the strucure. Happy coding, on request we might extend this part of code to be more usefull :-)z
 
-```
+```php
 <?php
 
 namespace App\Admin\Controllers;
@@ -77,7 +77,7 @@ class CategoryController extends Controller
 
 You can modify the display of branch in the following ways:
 
-```
+```php
 Category::tree(function ($tree) {
     $tree->branch(function ($branch) {
         $src = config('admin.upload.host') . '/' . $branch['logo'] ;
@@ -92,7 +92,7 @@ The `$branch` parameter is array of current row data.
 
 If you want to modify the query of the model, use the following way:
 
-```
+```php
 Category::tree(function ($tree) {
 
     $tree->query(function ($model) {

@@ -8,7 +8,7 @@
   * [Page content & Layout](getting-started/content-layout.md)
 
 * **Model grid**
-  * [Basic usage](model-grid/README.md)
+  * [Basic usage](model-grid/)
   * [Column usage](model-grid/column.md)
   * [Column display](model-grid/column-display.md)
   * [Filters](model-grid/filters.md)
@@ -28,7 +28,7 @@
   * [Soft Deleting](model-grid/soft-deletes.md)
 
 * **Model form**
-  * [Basic usage](model-form/README.md)
+  * [Basic usage](model-form/)
   * [Form fields](model-form/fields.md)
   * [Image/File upload](model-form/upload.md)
   * [JSON fields](model-form/json-fields.md)
@@ -41,7 +41,7 @@
   * [Form layout](model-form/layout.md)
 
 * **Model show**
-  * [Basic usage](model-show/README.md)
+  * [Basic usage](model-show/)
   * [Fields](model-show/fields.md)
   * [Relationship](model-show/relationship.md)
   * [Extension](model-show/extension.md)
@@ -50,7 +50,7 @@
 * [Data form](data-form.md)
 
 * **Admin extensions**
-  * [Overview](extensions/README.md)
+  * [Overview](extensions/)
   * [Extension development](extensions/development.md)
   * [Helpers](extensions/helpers.md)
   * [Media manager](extensions/media-manager.md)

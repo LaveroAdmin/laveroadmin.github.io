@@ -1,64 +1,68 @@
 # Media manager
 
+Local and cloud filesystem explorer and file manager for LaveroAdmin.
+
 ## Installation
 
+```bash
+composer require laveroadmin/media-manager
+php artisan admin:import media-manager
 ```
-$ composer require laveroadmin/media-manager
-
-$ php artisan admin:import media-manager
-```
-
-This tool for manage local files
-
-> **Preview:** *Mediamanager*
 
 ## Configuration
 
-Open `config/admin.php` specify the disk you want to manage:
+Open `config/admin.php` and specify the disk you want to manage:
 
 ```php
 'extensions' => [
     'media-manager' => [
-        'disk' => 'public',   // Points to the disk set in config/filesystem.php
+        'disk' => 'public', // Points to the disk set in config/filesystems.php
+
+        // Optional: restrict uploads to an explicit allowlist of extensions
+        // 'allowed_extensions' => ['jpg', 'jpeg', 'png', 'webp', 'pdf'],
+
+        // Optional: override the default deny list of executable/active-content extensions
+        // 'denied_extensions' => ['php', 'phtml', 'phar', 'sh', 'exe', 'html', 'svg'],
     ],
 ],
 ```
 
-The disk configured in `config/filesystem.php` can then be accessed directly at:
-
-```
-http://localhost/admin/media
-```
+Access the media manager at `http://localhost/admin/media`.
 
 > [!NOTE]
-> If you want to preview pictures stored on the disk, make sure the `url` option is properly configured in `config/filesystem.php`:
+> To preview images stored on the `public` disk, ensure the `url` option is configured in `config/filesystems.php` and run `php artisan storage:link`.
 
 ```php
 'disks' => [
     'public' => [
-        'driver' => 'local',
-        'root' => storage_path('app/public'),
-        'url' => env('APP_URL').'/storage',
+        'driver'     => 'local',
+        'root'       => storage_path('app/public'),
+        'url'        => env('APP_URL').'/storage',
         'visibility' => 'public',
     ],
 ],
 ```
 
+## Upload Security
+
+- All relative paths (browse, upload, move, rename, delete) are sanitized to prevent directory traversal.
+- Executable and active-content file extensions are blocked by default. Both the client extension and MIME-guessed extension are checked against `allowed_extensions` (if configured) or `denied_extensions`.
+
 ## Features & Usage
 
 ### 1. View Modes
-- **Table View**: Compact, detailed view displaying file name, icon/thumbnail, file size, last modified timestamp, and action buttons.
-- **Grid View**: Visual card-based thumbnail view ideal for image galleries and photo browsing.
+- **Table View:** Compact list displaying file name, icon/thumbnail, file size, last modified timestamp, and action buttons.
+- **Grid View:** Card-based thumbnail view ideal for image galleries and browsing.
 
 ### 2. File & Directory Management
-- **Upload**: Upload multiple files at once directly to the current working directory.
-- **New Folder**: Create nested directory structures with a single click.
-- **Navigation**: Clean breadcrumbs bar showing current folder hierarchy with instant jump navigation.
-- **Delete / Move / Rename**: Safely manage files and directories with confirmation modals.
+- **Upload:** Upload multiple files at once directly to the current working directory.
+- **New Folder:** Create nested directory structures with a single click.
+- **Navigation:** Breadcrumbs bar showing current folder hierarchy with quick navigation.
+- **Delete / Move / Rename:** Safely manage files and directories with confirmation modals.
 
 ### 3. Model-Form Integration (Mediapicker)
 
-You can use the Media Manager as an interactive modal file picker inside any Model-Form:
+Use Media Manager as an interactive modal file picker inside any `Model-Form`:
 
 ```php
 use LaveroAdmin\Admin\Form;

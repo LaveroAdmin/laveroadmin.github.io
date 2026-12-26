@@ -4,7 +4,7 @@
 
 `Quick Search` is another table data search method other than `filter`, which is used to quickly filter the data you want. The way to open it is as follows:
 
-```
+```php
 $grid->quickSearch();
 ```
 
@@ -18,7 +18,7 @@ Set different search methods by passing different parameters to the `quickSearch
 
 The first way, by setting the field name for a simple `like` query
 
-```
+```php
 $grid->quickSearch('title');
 
 // After submitting the model will execute the following query
@@ -28,7 +28,7 @@ $model->where('title', 'like', "%{$input}%");
 
 Or do a 'like` query on multiple fields:
 
-```
+```php
 $grid->quickSearch('title', 'desc', 'content');
 
 // After submitting the model will execute the following query
@@ -42,7 +42,7 @@ $model->where('title', 'like', "%{$input}%")
 
 The second way gives you more control over your search criteria.
 
-```
+```php
 $grid->quickSearch(function ($model, $query) {
     $model->where('title', $query)->orWhere('desc', 'like', "%{$query}%");
 });
@@ -54,7 +54,7 @@ The parameter `$query` of the closure is filled in for the content in the search
 
 The third way is to refer to the search syntax of `Github` for quick search. The calling method is as follows:
 
-```
+```php
 // Do not pass parameters
 $grid->quickSearch();
 ```
@@ -65,7 +65,7 @@ Fill in the contents of the search box according to the following syntax, after 
 
 `title:foo`,`title:!foo`
 
-```
+```php
 $model->where('title', 'foo');
 
 $model->where('title', '!=', 'foo');
@@ -73,7 +73,7 @@ $model->where('title', '!=', 'foo');
 
 `rate:>10`, `rate:<10`, `rate:>=10`, `rate:<=10`
 
-```
+```php
 $model->where('rate', '>', 10);
 
 $model->where('rate', '<', 10);
@@ -87,7 +87,7 @@ $model->where('rate', '<=', 10);
 
 `status:(1,2,3,4)`, `status:!(1,2,3,4)`
 
-```
+```php
 $model->whereIn('status', [1,2,3,4]);
 
 $model->whereNotIn('status', [1,2,3,4]);
@@ -97,7 +97,7 @@ $model->whereNotIn('status', [1,2,3,4]);
 
 `score:[1,10]`
 
-```
+```php
 $model->whereBetween('score', [1, 10]);
 ```
 
@@ -105,31 +105,31 @@ $model->whereBetween('score', [1, 10]);
 
 `created_at:date,2019-06-08`
 
-```
+```php
 $model->whereDate('created_at', '2019-06-08');
 ```
 
 `created_at:time, 09:57:45`
 
-```
+```php
 $model->whereTime('created_at', '09:57:45');
 ```
 
 `created_at:day,08`
 
-```
+```php
 $model->whereDay('created_at', '08');
 ```
 
 `created_at:month,06`
 
-```
+```php
 $model->whereMonth('created_at', '06');
 ```
 
 `created_at:year,2019`
 
-```
+```php
 $model->whereYear('created_at', '2019');
 ```
 
@@ -137,7 +137,7 @@ $model->whereYear('created_at', '2019');
 
 `content:%Laudantium%`
 
-```
+```php
 $model->where('content', 'like', 'Laudantium');
 ```
 
@@ -145,7 +145,7 @@ $model->where('content', 'like', 'Laudantium');
 
 `username:/admin/`
 
-```
+```php
 $model->where('username', 'REGEXP', 'admin');
 ```
 
@@ -155,13 +155,13 @@ $model->where('username', 'REGEXP', 'admin');
 
 You can implement AND query of multiple fields by separating multiple search statements with commas, such as `username:%admin% status:(1,2,3)`, after running, the following search will be run.
 
-```
+```php
 $model->where('username', 'like', '%admin%')->whereIn('status', [1, 2, 3]);
 ```
 
 If a condition is an `OR` query, just add a `|` symbol before the statement unit: `username:%admin% |status:(1,2,3)`
 
-```
+```php
 $model->where('username', 'like', '%admin%')->orWhereIn('status', [1, 2, 3]);
 ```
 
@@ -171,13 +171,13 @@ If the filled query text contains spaces, you need to put it in double quotes: `
 
 If it is not convenient to get the field name, you can directly use the `label` name as the query field.
 
-```
+```php
     // For example, the header column of `user_status` is set to `user state`.
 $grid->column('user_status', 'user status');
 ```
 
 Then you can fill in the `user status: (1, 2, 3)` to execute the following query
 
-```
+```php
 $model->whereIn('user_status', [1, 2, 3]);
 ```

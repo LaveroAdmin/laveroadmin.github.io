@@ -37,5 +37,5 @@ Open `http://localhost/admin/backup`.
   - Database only (`--only-db`)
   - Files only (`--only-files`)
 - **Cleanup Policy Execution**: Run `backup:clean` to remove old backups based on Spatie retention rules.
-- **Archive Actions**: One-click download and deletion with confirmation dialogs.
+- **Archive Actions**: One-click download and deletion with confirmation dialogs and safe disk/path validation.
 - **Console Output**: Interactive terminal preview displaying command output directly in the panel.

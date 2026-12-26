@@ -6,7 +6,7 @@
 
 First define the tool class `app/Admin/Extensions/Tools/UserGender.php`：
 
-```
+```php
 <?php
 
 namespace App\Admin\Extensions\Tools;
@@ -48,7 +48,7 @@ EOT;
 
 The blade file of view `admin.tools.gender` is `resources/views/admin/tools/gender.blade.php`:
 
-```
+```blade
 <div class="btn-group" data-toggle="buttons">
     @foreach($options as $option => $label)
     <label class="btn btn-sm user-gender {{ \Request::get('gender', 'all') == $option ? 'btn-secondary' : 'btn-light' }}" data-option="{{$option}}">
@@ -60,7 +60,7 @@ The blade file of view `admin.tools.gender` is `resources/views/admin/tools/gend
 
 Import this tool in `model-grid` and apply to model query：
 
-```
+```php
 use App\Admin\Extensions\Tools\UserGender;
 
 $grid->tools(function ($tools) {
@@ -77,7 +77,7 @@ if (in_array(Request::get('gender'), ['m', 'f'])) {
 
 At present, the default implementation of the batch delete operation, if you want to turn off the batch delete operation:
 
-```
+```php
 $grid->tools(function ($tools) {
     $tools->batch(function ($batch) {
         $batch->disableEdit();
@@ -99,7 +99,7 @@ The following example will show you how to implements a `post batch release` ope
 
 First define the tool class `app/Admin/Extensions/Tools/ReleasePost.php`：
 
-```
+```php
 <?php
 
 namespace App\Admin\Extensions\Tools;
@@ -149,7 +149,7 @@ See the code above, use ajax to pass the selected `ids` to back-end api through 
 
 Import this operation in `model-grid`：
 
-```
+```php
 $grid->batchActions(function ($batch) {
     $batch->add('Release page', new \App\Admin\Extensions\Tools\ReleasePage(1));
     $batch->add('Unrelease page', new \App\Admin\Extensions\Tools\ReleasePage(0));
@@ -165,7 +165,7 @@ $grid->batchActions(function ($batch) {
 
 So that the batch operation of the drop-down button will add the following two operations, the final step is to add an api to handle the request of the batch operation, the api code is as follows:
 
-```
+```php
 use Illuminate\Support\Facades\Request;
 
 class PageController extends Controller
@@ -187,7 +187,7 @@ class PageController extends Controller
 
 Then add a route for the api above:
 
-```
+```php
 use App\Admin\Controllers\PageController as RoutePageController;
 
 $router->post('pages/release', [RoutePageController::class,'release']);

@@ -1,128 +1,136 @@
 # CSS / JavaScript
 
+LaveroAdmin uses **Bootstrap 5** and **pure Vanilla JavaScript** with zero jQuery dependency.
+
 ## Setting up the website favicon
 
 Add the following code in `app/Admin/bootstrap.php` to set the website's favicon:
 
-```
-Use LaveroAdmin\Admin\Admin;
+```php
+use LaveroAdmin\Admin\Admin;
 
 Admin::favicon('/your/favicon/path');
 ```
 
 ## Introducing CSS and JavaScript files
 
-If you need to import CSS or JavaScript files, you can add the following code in `app/Admin/bootstrap.php`:
+If you need to import CSS or JavaScript files, add them in `app/Admin/bootstrap.php`:
 
-```
+```php
 Admin::css('/your/css/path/style.css');
 Admin::js('/your/javascript/path/js.js');
 ```
 
-The path to the file is relative to the `public` directory, and it also supports the introduction of external files:
+The path is relative to the `public` directory, and external URLs are also supported:
 
-```
-Admin::js('https://cdn.bootcss.com/vue/2.6.10/vue.min.js');
+```php
+Admin::js('https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js');
 ```
 
 ## Insert JS Script Code
 
-If you want to add a JS script code to the current page, you can use `Admin::script()`
+Use `Admin::script()` to inject inline JS code for the current request:
 
-```
-Use LaveroAdmin\Admin\Admin;
+```php
+use LaveroAdmin\Admin\Admin;
 
 Admin::script('console.log("hello world");');
 ```
 
-This code can be inserted anywhere in the code file where the current request is run, such as some linkage effects between form items, which can be implemented by inserting JS script code.
-
 ## Insert CSS Style
 
-If you want to add a CSS code to the current page, you can use `Admin::style()`
+Use `Admin::style()` to inject inline CSS for the current request:
 
+```php
+use LaveroAdmin\Admin\Admin;
+
+Admin::style('.form-control { margin-top: 10px; }');
 ```
-Use LaveroAdmin\Admin\Admin;
-
-Admin::style('.form-control {margin-top: 10px;}');
-```
-
-This code can be inserted anywhere in the code file to which the current request is run.
 
 ## Insert HTML Code
 
-If you want to add a piece of HTML code to the current page, you can use `Admin::html()`
+Use `Admin::html()` to inject extra HTML markup (e.g. templates or hidden containers) into the current page:
 
-```
-Use LaveroAdmin\Admin\Admin;
+```php
+use LaveroAdmin\Admin\Admin;
 
-Admin::html('<template>...</template>');
-```
-
-This code can be implemented anywhere by inserting the code file to which the current request is run, such as when adding some hidden HTML code to the current page.
-
-## Scripts tags in views
-
-Scripts inside views that are loaded through ajax will be loaded by the following mechanisms:
-
-```
-<script>alert('This script will be invoked by the `eval` function')</script>
+Admin::html('<template id="row-tpl">...</template>');
 ```
 
+## PJAX Navigation & Scripts in Views
+
+LaveroAdmin loads pages via PJAX without `eval()`:
+
+- Inline and external `<script>` tags inside AJAX-loaded views are executed **sequentially** via DOM script injection (no `eval()`).
+- Links opened with modifier keys (`Ctrl`/`Cmd`/`Shift` or middle-click), external origins, and `download` links bypass PJAX automatically.
+- PJAX dispatches `pjax:end` and `pjax:complete` events after new content and scripts are initialized.
+- Guard widget initialization with `data-*-initialized` attributes and bind `document`-level event listeners only once.
+- Before replacing the page container, `admin.collectGarbage()` automatically disposes Bootstrap Tooltips, Popovers, and registered page-level cleanup callbacks.
+
+```javascript
+function initMyWidget() {
+    document.querySelectorAll('.my-widget:not([data-my-widget-initialized])').forEach(function (el) {
+        el.setAttribute('data-my-widget-initialized', '1');
+        // Initialize widget on el
+    });
+}
+
+document.addEventListener('DOMContentLoaded', initMyWidget);
+document.addEventListener('pjax:complete', initMyWidget);
 ```
-// this script will be inserted at the top of the #app div after the template is parsed into place
-<script src="/load-me.js"></script>
+
+### AJAX Helper (`admin.ajax`)
+
+Use `admin.ajax.get(url, params, options)` for query-parameter GET requests (`params` are serialized cleanly into query strings) and `options.headers` are deep-merged with default CSRF/PJAX headers:
+
+```javascript
+admin.ajax.get('/admin/api/stats', { range: '7d' }).then(function (data) {
+    console.log(data);
+});
 ```
 
 ## Minify CSS and JavaScript
 
-This feature is used to compress the local CSS and JS introduced in the background to speed up page access in the background.
+This feature compresses local CSS and JS assets to speed up page loads. It relies on [matthiasmullie/minify](https://github.com/matthiasmullie/minify):
 
-This feature relies on [[matthiasmullie/minify]](https://github.com/matthiasmullie/minify "https://github.com/matthiasmullie/minify") as a compression library, which needs to be installed before use:
-
-```
+```bash
 composer require matthiasmullie/minify --dev
 ```
 
 ### Compression
 
-Then run the command `php artisan admin:minify` in the project root directory:
+Run `php artisan admin:minify` in the project root directory:
 
+```bash
+php artisan admin:minify
 ```
-$ php artisan admin:minify
 
+```text
 JS and CSS are successfully minified:
-        vendor/LaveroAdmin/LaveroAdmin.min.js
-        vendor/LaveroAdmin/LaveroAdmin.min.css
+        vendor/lavero-admin/lavero-admin.min.js
+        vendor/lavero-admin/lavero-admin.min.css
 
 Manifest successfully generated:
-        vendor/LaveroAdmin/minify-manifest.json
+        vendor/lavero-admin/minify-manifest.json
 ```
-
-This command will generate three files, you can see the effect by looking at the background page source.
 
 ### Cleaning up
 
-Run the command `php artisan admin:minify --clear` to clean up the compressed file generated above and return to the state before compression.
+Run `php artisan admin:minify --clear` to remove generated minified bundles:
 
-```
-$ php artisan admin:minify --clear
-
-Following files are cleared:
-        vendor/LaveroAdmin/LaveroAdmin.min.js
-        vendor/LaveroAdmin/LaveroAdmin.min.css
-        vendor/LaveroAdmin/minify-manifest.json
+```bash
+php artisan admin:minify --clear
 ```
 
 ### Configuration
 
-If your developing and don't want assets to be minified you can exclude them in the configuration: `config/admin.php`:
+Exclude specific files from minification in `config/admin.php`:
 
-```
+```php
 'minify_assets' => [
     // Assets will not be minified.
     'excepts' => [
-        "vendor/lavero-admin/fields/number-input.js"
+        'vendor/lavero-admin/fields/number-input.js',
     ],
 ],
 ```

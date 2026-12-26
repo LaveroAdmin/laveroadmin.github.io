@@ -25,7 +25,7 @@ The above components can be divided into two types: single-select and multi-sele
 
 In the following example, selecting different nationality types will switch to select different linkage form items:
 
-```
+```php
 $form->radio('nationality','Nationality')
     ->options([
         1 =>'Home country',
@@ -47,7 +47,7 @@ In the above example, the method `when(1, $callback)` is equivalent to `when('='
 
 At the same time, these operators are also supported, `=`, `>`, `>=`, `<`, `<=`, `!=`, `in`, `notIn`, the usage is as follows:
 
-```
+```php
 $form->radio('check')->when('>', 1, function () {
 
 })->when('>=', 2, function () {
@@ -65,7 +65,7 @@ How to use `select`, `belongsTo`, `radioButton`, `radioCard` and other component
 
 The multi-select component supports three operators: `=`, `!=`, `has`,
 
-```
+```php
 $form->checkbox('nationality','Nationality')->options([
     1 =>'China',
     2 =>'foreign',

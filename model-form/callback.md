@@ -2,7 +2,7 @@
 
 `model-form` currently has three methods for receiving callback functions:
 
-```
+```php
 // callback after form submission
 $form->submitted(function (Form $form) {
     //...
@@ -21,7 +21,7 @@ $form->saved(function (Form $form) {
 
 If required, you can add additional fields to ignore using the submitted function e.g.
 
-```
+```php
 $form->submitted(function (Form $form) {
     $form->ignore('username');
  });
@@ -29,7 +29,7 @@ $form->submitted(function (Form $form) {
 
 The form data that is currently submitted can be retrieved from the callback parameter `$form`:
 
-```
+```php
 $form->saving(function (Form $form) {
 
     dump($form->username);
@@ -39,7 +39,7 @@ $form->saving(function (Form $form) {
 
 Assign value to a field from anther：
 
-```
+```php
 $form->text('name');
 $form->hidden('slug');
 
@@ -52,7 +52,7 @@ $form->saving(function (Form $form) {
 
 Get data in model
 
-```
+```php
 $form->saved(function (Form $form) {
 
     $form->model()->id;
@@ -62,7 +62,7 @@ $form->saved(function (Form $form) {
 
 Can redirect other urls by returning an instance of `Symfony\Component\HttpFoundation\Response` directly in the callback:
 
-```
+```php
 $form->saving(function (Form $form) {
     // returns a simple response
     // not this is executed before saving, form won't be save;
@@ -88,7 +88,7 @@ $form->saved(function (Form $form) {
 
 Return error or success information on the page:
 
-```
+```php
 use Illuminate\Support\MessageBag;
 
 // redirect back with an error message

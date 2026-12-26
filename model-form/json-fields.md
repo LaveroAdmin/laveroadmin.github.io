@@ -4,7 +4,7 @@ Model form provides the following components to process fields in `JSON` format,
 
 Before using the following components, **must** first set the cast of this field in the model
 
-```
+```php
 class Foo extends Model
 {
     protected $casts = [
@@ -19,7 +19,7 @@ class Foo extends Model
 
 If your field stores the `{"field":"value"}` format , you can use the `keyValue` component:
 
-```
+```php
 $form->keyValue('column_name');
 
 // Set verification rules
@@ -37,7 +37,7 @@ Used to process `JSON` type field data of `mysql` or `object` type data of `mong
 
 Applicable to JSON type fields with fixed key values
 
-```
+```php
 $form->embeds('column_name', function ($form) {
 
     $form->text('key1')->rules('required');
@@ -64,7 +64,7 @@ The method call inside the callback function to construct the form element is th
 
 If your field is used to store a one-dimensional array in the format [[foo], "Bar"], you can use the list component:
 
-```
+```php
 $form->list('column_name');
 
 // Set verification rules
@@ -80,7 +80,7 @@ $form->list('column_name')->sortable();
 
 If a field stores a two-dimensional array in `json` format, you can use the `table` form field:
 
-```
+```php
 $form->table('column_name', function ($table) {
     $table->text('key')->icon("icon-key");
     $table->text('value');
@@ -100,7 +100,7 @@ $form->table('column_name', function ($table) { ...})->sortable();
 
 At the same time, you need to set the accessor and modifier for this field in the model:
 
-```
+```php
 public function getColumnNameAttribute($value)
 {
     return array_values(json_decode($value, true) ?: []);

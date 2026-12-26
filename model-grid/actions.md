@@ -12,7 +12,7 @@ There are three different views (displayers) for the actions. These are:
 
 They can by either set in the `config/admin.php` by:
 
-```
+```php
 /*
 |--------------------------------------------------------------------------
 | The global Grid action display class. (Actions::class, DropdownActions::class or ContextMenuActions::class)
@@ -25,7 +25,7 @@ They can by either set in the `config/admin.php` by:
 
 Or by you set this in a controller by using:
 
-```
+```php
 use LaveroAdmin\Admin\Grid\Displayers\Actions\DropdownActions;
 
 $grid->setActionClass(DropdownActions::class);
@@ -37,7 +37,7 @@ $grid->setActionClass(DropdownActions::class);
 
 You can show them with or without labels
 
-```
+```php
 //
 $grid->actions(function ($actions) {
   $actions->showLabels(true);
@@ -57,7 +57,7 @@ ContextMenu Actions: the action column does not appear in the last column of the
 
 `model-grid` By default, there are three actions `show`,`edit` and `delete`. The actions of a row can be extened using [custom actions](#custom-actions "#custom-actions") which can be turned off in the following way:
 
-```
+```php
 $grid->actions(function ($actions) {
   $actions->disableDelete();
   $actions->disableEdit();
@@ -67,7 +67,7 @@ $grid->actions(function ($actions) {
 
 You can get the data for the current row by `$actions` parameter passed in:
 
-```
+```php
 $protect_ids = [1, 2];
 $grid->actions(function ($actions) use ($protect_ids) {
   // the array of data for the current row
@@ -88,13 +88,13 @@ $grid->actions(function ($actions) use ($protect_ids) {
 Suppose you want to add a `copy` action to the article list. After clicking and copying the data of this line, run the following command to generate the action class:
 Also known as: duplicate / dublicate
 
-```
+```bash
 php artisan admin:action Replicate --grid-row --name="copy"
 ```
 
 The above command will generate the class file `app/Admin/Actions/Replicate.php`:
 
-```
+```php
 <?php
 
 namespace App\Admin\Actions;
@@ -118,7 +118,7 @@ class Replicate extends RowAction
 
 The commit of the action will handle by the `handle` method in the class, so we only need to simply modify the logic of the `handle` method:
 
-```
+```php
 public function handle(Model $model)
 {
     // Here the model's `replicate` method is called to copy the data, then call the `save` method to save it.
@@ -133,7 +133,7 @@ The first parameter `$model` of the `handle` method is the Eloquent model of the
 
 The final step is to add to the grid:
 
-```
+```php
 use App\Admin\Actions\Post\Replicate;
 
 $grid->actions(function ($actions) {
@@ -150,7 +150,7 @@ This is added to the buttons or action drop-down menu:
 
 For example, the above copy action, after clicking, you need to pop up a dialog box to confirm the action, add a dialog method to the class:
 
-```
+```php
     public function dialog()
     {
         $this->question('Are you sure to copy this row?', 'This will copy all the data into a new entity', ['icon'=>'question','confirmButtonText'=>'Yes']);
@@ -165,7 +165,7 @@ In this way, after clicking Copy, the following confirmation box will pop up, an
 
 If your `row action` just click to jump to another page:
 
-```
+```php
 <?php
 
 namespace App\Admin\Actions;
@@ -190,7 +190,7 @@ class ViewComments extends RowAction
 
 Save as `App/Admin/Actions/ViewComments.php` and add to the grid:
 
-```
+```php
 use App\Admin\Actions\ViewComments;
 
 $grid->actions(function ($actions) {
@@ -206,7 +206,7 @@ Suppose that the 'list' has a report action. After clicking, you need to pop up 
 
 You can add the form() method to your actions class:
 
-```
+```php
 public function form()
 {
     $types = [
@@ -226,7 +226,7 @@ When the action is clicked, a `form` form pops up:
 
 In the `handle` method, we need to add a second parameter to get the form value:
 
-```
+```php
 use Illuminate\Http\Request;
 
 public function handle(Model $model, Request $request)
@@ -242,7 +242,7 @@ public function handle(Model $model, Request $request)
 
 The current method support for the form reference:
 
-```
+```php
 public function form()
 {
     // disable filling the form with values from the related model
@@ -305,13 +305,13 @@ public function form()
 
 Suppose you want to add a `batch copy` action, first run the following command to generate a batch action class:
 
-```
+```bash
 php artisan admin:action BatchReplicate --grid-batch --name="Batch copy"
 ```
 
 Generate the class file `app/Admin/Actions/BatchReplicate.php`:
 
-```
+```php
 <?php
 
 namespace App\Admin\Actions;
@@ -337,7 +337,7 @@ class BatchReplicate extends BatchAction
 
 Similarly, we only need to simply modify the logic of the `handle` method:
 
-```
+```php
 public function handle(Collection $collection)
 {
     // copy the data model for each row
@@ -352,7 +352,7 @@ public function handle(Collection $collection)
 
 Add to the batch action:
 
-```
+```php
 use App\Admin\Actions\BatchReplicate;
 
 $grid->batchActions(function ($batch) {
@@ -374,7 +374,7 @@ If you want to put the button for the batch action in the tool area instead of t
 
 *Note: row values are not passed into the form like with forms on row-actions.*
 
-```
+```php
 <?php
 
 namespace App\Admin\Actions\Page;
@@ -414,7 +414,7 @@ The value of `$selector` corresponds to the button CSS selector in the `html` me
 
 Then add it to the toolbar of the form:
 
-```
+```php
 use App\Admin\Actions\Page\ReportPage;
 
 $grid->tools(function (Grid\Tools $tools) {
@@ -432,13 +432,13 @@ Suppose you need to add an 'Import Data` button to the header of the form. After
 
 Create a normal action class by running the following command:
 
-```
+```bash
 php artisan admin:action Page\\ImportPage --name="import page"
 ```
 
 The generated class file `app/Admin/Actions/Page/ImportPage.php`:
 
-```
+```php
 <?php
 
 namespace App\Admin\Actions\Page;
@@ -468,7 +468,7 @@ HTML;
 
 Modify this class to provide the ability to upload files and add logic to process the data:
 
-```
+```php
 <?php
 
 namespace App\Admin\Actions\Page;
@@ -512,13 +512,13 @@ HTML;
 
 Here's an example of the simplest return:
 
-```
+```php
 return $this->response()->success('Success!');
 ```
 
 After the action class is processed, return a `Success! The success of ``s tips, here are a few other types of returns:
 
-```
+```php
 // Handling errors
 Try {
     // Processing logic...
@@ -537,7 +537,7 @@ return $this->response()->warning('warning information...');
 
 Refresh the page after returning:
 
-```
+```php
 return $this->response()
   ->success('Success!')
   ->refresh();
@@ -545,7 +545,7 @@ return $this->response()
 
 Redirect to other pages after returning:
 
-```
+```php
 return $this->response()
   ->success('Success!')
   ->redirect('/admin/your-uri');
@@ -553,7 +553,7 @@ return $this->response()
 
 Download the file after returning:
 
-```
+```php
 return $this->response()
   ->success('Success!')
   ->download('http://www.xxx.com/file.zip');
@@ -561,7 +561,7 @@ return $this->response()
 
 The toastr message is displayed at the top center by default. You can modify its display position in the following ways:
 
-```
+```php
 // display on top right
 return $this->response()->topRight()->success('Success!')->refresh();
 
@@ -573,7 +573,7 @@ The display position control methods are `topCenter`,`topLeft`, `topRight`,`bott
 
 The toastr message disappears after 5 seconds by default. You can control the disappearance time by the `timeout` method:
 
-```
+```php
  // disappears after 3 seconds
  return $this->response()->success('Success!')->timeout(3000)->refresh();
 
@@ -585,7 +585,7 @@ The toastr message disappears after 5 seconds by default. You can control the di
 
 If you need to do the permission control after the action is submitted and before being processed, add an `authorize` method to the operation class by referring to the following method:
 
-```
+```php
 public function authorize($user, $model)
 {
     return false;

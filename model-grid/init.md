@@ -4,7 +4,7 @@ The initial setting function of the table can be used to set the defautl table g
 
 For example, if you need to disable some operations in all tables, you can add the following code in `app/Admin/bootstrap.php`:
 
-```
+```php
 use LaveroAdmin\Admin\Grid;
 
 Grid::init(function (Grid $grid) {

@@ -12,12 +12,29 @@ The template files will be copied to `resources/views/vendor/admin/`, where you 
 
 ---
 
-### How do I enable or configure Dark Mode?
+### How do I customize the Lemon & Slate theme colors?
 
-LaveroAdmin comes with built-in dark mode out of the box:
-- Users can toggle dark mode via the user profile menu or top navigation switch.
-- The user's preference is saved in `localStorage` and automatically synchronized across sessions.
-- By default, if no preference has been manually chosen, LaveroAdmin respects the operating system's `prefers-color-scheme` setting.
+LaveroAdmin ships with the `skin-lemon` theme using CSS custom properties. You can override primary accents, sidebar colors, or surface tones via custom CSS registered in `app/Admin/bootstrap.php`:
+
+```php
+// In app/Admin/bootstrap.php
+use LaveroAdmin\Admin\Facades\Admin;
+
+Admin::css('/css/custom-theme.css');
+```
+
+In `public/css/custom-theme.css`:
+
+```css
+:root,
+.skin-lemon {
+    --primary-color: #10b981;
+    --primary-hover: #059669;
+    --primary-text: #ffffff;
+    --menu-bg: #0f172a;
+    --main-bg: #f8fafc;
+}
+```
 
 ---
 
@@ -26,36 +43,20 @@ LaveroAdmin comes with built-in dark mode out of the box:
 2FA is natively supported in LaveroAdmin using standard Time-based One-Time Passwords (TOTP):
 1. Navigate to your user profile settings at `http://your-host/admin/auth/setting`.
 2. Under the **Two-Factor Authentication** section, click **Enable 2FA**.
-3. Scan the generated QR code with any TOTP authenticator app (Google Authenticator, Microsoft Authenticator, 1Password, Authy).
-4. Enter the 6-digit confirmation code and save your emergency recovery codes.
+3. Scan the locally generated SVG QR code with any TOTP authenticator app (Google Authenticator, Microsoft Authenticator, 1Password, Authy).
+4. Enter the 6-digit confirmation code and save your hashed emergency recovery codes.
+5. Disabling 2FA later requires confirming your current password.
 
----
-
-### How can I customize brand colors and skins?
-
-LaveroAdmin's design system is built using CSS Custom Properties (CSS variables):
-- You can override primary colors, sidebar background, text colors, and border radiuses in `config/admin.php` or via custom CSS:
-```php
-// In app/Admin/bootstrap.php
-use LaveroAdmin\Admin\Facades\Admin;
-
-Admin::css('/css/custom-theme.css');
-```
-In your CSS:
-```css
-:root {
-    --bs-primary: #10b981; /* Custom brand green */
-    --bs-primary-rgb: 16, 185, 129;
-}
-```
+Make sure `'auth/2fa'` is present in `config/admin.php` under `auth.excepts`.
 
 ---
 
 ### How does data export work for large tables?
 
-LaveroAdmin uses `phpoffice/phpspreadsheet` for high-fidelity Excel (.xlsx) and CSV exports:
+LaveroAdmin uses `phpoffice/phpspreadsheet` for high-fidelity Excel (`.xlsx`) and CSV exports with automatic formula-injection protection:
 - Model-Grid exports automatically apply currently active filters and sorting.
-- For massive datasets with hundreds of thousands of rows, you can customize the export handler or switch to streamed chunking:
+- For massive datasets, customize the export handler or switch to streamed chunking:
+
 ```php
 $grid->export(function ($export) {
     $export->filename('users-' . date('Y-m-d'));
@@ -73,4 +74,4 @@ You can generate a new extension boilerplate with a single command:
 php artisan admin:extend my-vendor/my-extension
 ```
 
-Check out our full [Extension Development Guide](extensions/development.md) for step-by-step instructions.
+Check out the full [Extension Development Guide](extensions/development.md) for step-by-step instructions.

@@ -4,7 +4,7 @@
 
 The `users` table and the above `posts` table are one-to-one associations, which are associated by the `posts.author_id` field. The `users` table structure is as follows:
 
-```
+```text
 users
     id      - integer
     name    - string
@@ -18,7 +18,7 @@ posts
 
 The model is defined as:
 
-```
+```php
 class User extends Model
 {
 }
@@ -34,7 +34,7 @@ class Post extends Model
 
 Then you can show the details of the user to which `post` belongs in the following way:
 
-```
+```php
 $show->author('Author information', function ($author) {
 
     $author->setResource('/admin/users');
@@ -55,7 +55,7 @@ The associated data for a one-to-many or many-to-many relationship will be prese
 
 The `posts` table and the comment table `comments` are one-to-many relationships (a `post` has multiple `comments`), associated with the `comments.post_id` field.
 
-```
+```text
 comments
     id      - integer
     post_id - integer
@@ -64,7 +64,7 @@ comments
 
 The model is defined as:
 
-```
+```php
 class Post extends Model
 {
     public function comments()
@@ -80,7 +80,7 @@ class Comment extends Model
 
 Then the display of the comment is implemented by the following code:
 
-```
+```php
 $show->comments('Comments', function ($comments) {
 
     $comments->resource('/admin/comments');
@@ -106,7 +106,7 @@ Since: v1.0.23
 
 To create comments that can be linked to multible table you can create a morphable 'comments' table.
 
-```
+```text
 comments
     id               - integer
     commentable_id   - integer
@@ -117,7 +117,7 @@ comments
 
 The models are defined as:
 
-```
+```php
 class Post extends Model
 {
     public function comments()
@@ -137,7 +137,7 @@ class Comment extends Model
 
 Then the display of the comment is implemented by the following code:
 
-```
+```php
 $show->comments('comments', function ($author) {
     $author->setResource('/admin/comments');
 

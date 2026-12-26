@@ -22,7 +22,7 @@ At first open `http://localhost/admin/auth/permissions`, fill up slug field with
 
 In your AdminController action:
 
-```
+```php
 use LaveroAdmin\Admin\Auth\Permission;
 use LaveroAdmin\Admin\Layout\Content;
 
@@ -42,7 +42,7 @@ class PageController extends AdminController
 
 If you want to control the page elements of the user's display, then you need to first define permissions, such as `delete-image` and `view-title-column`, respectively, to control the permissions to delete pictures and display a column in grid, then assign these two permissions to roles, add following code to the grid：
 
-```
+```php
 $grid->actions(function ($actions) {
 
     // The roles with this permission will not able to see the delete button in actions column.
@@ -61,25 +61,25 @@ if (Admin::user()->can('view-title-column')) {
 
 Get current user object.
 
-```
+```php
 Admin::user();
 ```
 
 Get current user id.
 
-```
+```php
 Admin::user()->id;
 ```
 
 Get user's roles.
 
-```
+```php
 Admin::user()->roles;
 ```
 
 Get user's permissions.
 
-```
+```php
 Admin::user()->permissions;
 ```
 
@@ -87,31 +87,31 @@ Admin::user()->permissions;
 
 User is role.
 
-```
+```php
 Admin::user()->isRole('developer');
 ```
 
 User has permission.
 
-```
+```php
 Admin::user()->can('create-post');
 ```
 
 User don't has permission.
 
-```
+```php
 Admin::user()->cannot('delete-post');
 ```
 
 Is user super administrator.
 
-```
+```php
 Admin::user()->isAdministrator();
 ```
 
 Is user in one of roles.
 
-```
+```php
 Admin::user()->inRoles(['editor', 'developer']);
 ```
 
@@ -119,7 +119,7 @@ Admin::user()->inRoles(['editor', 'developer']);
 
 You can use permission middleware in the routes to control the routing permission
 
-```
+```php
 // Allow roles `administrator` and `editor` access the routes under group.
 Route::group([
     'middleware' => 'admin.permission:allow,administrator,editor',

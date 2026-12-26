@@ -10,7 +10,7 @@ The grid has a couple of methods, allowing you to click on the data in the table
 
 ### Text input
 
-```
+```php
 $grid->column('title')->text();
 ```
 
@@ -18,7 +18,7 @@ $grid->column('title')->text();
 
 ### Textarea input
 
-```
+```php
 $grid->column('title')->textarea());
 ```
 
@@ -28,7 +28,7 @@ $grid->column('title')->textarea());
 
 The second parameter is the option selected by select
 
-```
+```php
 $grid->column('title')->select([1 => 'option1', 2 => 'option2', 3 => 'option3']);
 ```
 
@@ -36,7 +36,7 @@ $grid->column('title')->select([1 => 'option1', 2 => 'option2', 3 => 'option3'])
 
 ### Date selection
 
-```
+```php
 $grid->column('birth')->date();
 ```
 
@@ -44,7 +44,7 @@ $grid->column('birth')->date();
 
 ### Date and time selection
 
-```
+```php
 $grid->column('published_at')->datetime($options = []);
 // $options passes settings object to flatpickr (date selector);
 ```
@@ -53,7 +53,7 @@ $grid->column('published_at')->datetime($options = []);
 
 ### Time selection
 
-```
+```php
 $grid->column('time')->time();
 ```
 
@@ -63,7 +63,7 @@ $grid->column('time')->time();
 
 Set the column to the `radio` component and set the same `radio` for these fields in the `form` method.
 
-```
+```php
 $grid->column('options')->radio([
                 1 => 'Sed ut perspiciatis unde omni',
                 2 => 'voluptatem accusantium doloremque',
@@ -78,7 +78,7 @@ $grid->column('options')->radio([
 
 Set this column to the `checkbox` component and also set the same `checkbox` for these fields in the `form` method.
 
-```
+```php
 $grid->column('options')->checkbox([
                 1 => 'Sed ut perspiciatis unde omni',
                 2 => 'voluptatem accusantium doloremque',
@@ -99,7 +99,7 @@ The grid also has options to switch values in the table itself, Single or groupe
 
 Quickly turn the column into a switch component, using the following:
 
-```
+```php
 $grid->column('status')->switch();
 
 // set text, color, and stored values
@@ -118,7 +118,7 @@ $grid->column('status')->switch($states);
 
 Quickly turn the column into a switch component group, using the following:
 
-```
+```php
 $states = [
                 'on' => ['text' => 'YES'],
                 'off' => ['text' => 'NO'],

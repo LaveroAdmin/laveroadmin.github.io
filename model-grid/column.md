@@ -6,19 +6,19 @@
 
 The column object's `setAttributes()` method is used to add HTML attributes to each row of the current column. A useful scene is to add style to the current column.
 
-```
+```php
 $grid->column('title')->setAttributes(['style' => 'color:red;']);
 ```
 
 The `style()` method is based on the `setAttributes()` method, adding styles directly, such as limiting the width of the column:
 
-```
+```php
 $grid->column('desc')->style('max-width:200px;word-break:break-all;');
 ```
 
 ## List order / orderBY
 
-```
+```php
 $grid->model()->orderBy('id', 'desc');
 ```
 
@@ -26,7 +26,7 @@ $grid->model()->orderBy('id', 'desc');
 
 If the table has more fields and squeezes the display of the column, you can use the `fixColumns` method to set the fixed column.
 
-```
+```php
 $grid->fixColumns(3, -2);
 ```
 
@@ -36,19 +36,19 @@ The first parameter indicates the first three columns fixed from the beginning, 
 
 ## Set column width
 
-```
+```php
 $grid->column('title')->width(200);
 ```
 
 ## Set column color
 
-```
+```php
 $grid->column('title')->color('#ffff00');
 ```
 
 ## Setting header help information
 
-```
+```php
 $grid->column('title')->help('This column is...');
 ```
 
@@ -56,7 +56,7 @@ A question mark question mark icon will appear on the right side of the header o
 
 ## Default hidden column
 
-```
+```php
 $grid->column('created_at')->hide();
 ```
 
@@ -66,7 +66,7 @@ This column will be hidden by default and can be turned on in the column selecto
 
 Use the `sortable()` method to set the current column to a sortable sequence. This allows you to sort / order a column.
 
-```
+```php
 $grid->setSortColumns(false); // disable sorting for all columns
 
 $grid->column('created_at')->sortable();
@@ -88,7 +88,7 @@ If the current output data is a string, you can call the method of class `Illumi
 
 For example, the following column shows the string value of the `title` field:
 
-```
+```php
 $grid->column('title',__('Title'));
 ```
 
@@ -96,13 +96,13 @@ Call `Str::limit()` on `title` colum.
 
 Can call `Str::limit()` method on the output string of the `title` column.
 
-```
+```php
 $grid->column('title')->limit(30);
 ```
 
 Continue to call `Illuminate\Support\Str` method:
 
-```
+```php
 $grid->title()->ucfirst()->limit(30);
 
 $grid->title()->ucfirst()->substr(1, 10)->limit(30);
@@ -114,7 +114,7 @@ If the current output data is a array, you can call the method of class `Illumin
 
 For example, the `tags` column is an array of data retrieved from a one-to-many relationship:
 
-```
+```php
 $grid->tags();
 
 array (
@@ -137,7 +137,7 @@ array (
 
 Call the `Collection::pluck()` method to get the `name` column from the array
 
-```
+```php
 $grid->tags()->pluck('name');
 
 array (
@@ -148,7 +148,7 @@ array (
 
 The output data is still a array after above, so you can call methods of `Illuminate\Support\Collection` continue.
 
-```
+```php
 $grid->tags()->pluck('name')->map('ucwords');
 
 array (
@@ -159,7 +159,7 @@ array (
 
 Outputs the array as a string
 
-```
+```php
 $grid->tags()->pluck('name')->map('ucwords')->implode('-');
 
 "Php-Python"
@@ -171,7 +171,7 @@ In the above two types of method calls, as long as the output of the previous st
 
 For example, the `images` field is a JSON-formatted string type that stores a multiple-picture address array:
 
-```
+```php
 $grid->images();
 
 "['foo.jpg', 'bar.png']"
@@ -194,7 +194,7 @@ There are two ways to extend the column function, the first one is through the a
 
 Add following code to `app/Admin/bootstrap.php`:
 
-```
+```php
 use LaveroAdmin\Admin\Grid\Column;
 
 Column::extend('color', function ($value, $color) {
@@ -204,7 +204,7 @@ Column::extend('color', function ($value, $color) {
 
 Use this extension in `model-grid`:
 
-```
+```php
 $grid->title()->color('#ccc');
 ```
 
@@ -212,7 +212,7 @@ If the column display logic is more complex, can implements with a extension cla
 
 Extension class `app/Admin/Extensions/Popover.php`:
 
-```
+```php
 <?php
 
 namespace App\Admin\Extensions;
@@ -245,7 +245,7 @@ EOT;
 
 And then redister extension in `app/Admin/bootstrap.php`：
 
-```
+```php
 use LaveroAdmin\Admin\Grid\Column;
 use App\Admin\Extensions\Popover;
 
@@ -254,6 +254,6 @@ Column::extend('popover', Popover::class);
 
 Use the extension in `model-grid`：
 
-```
+```php
 $grid->desciption()->popover('right');
 ```

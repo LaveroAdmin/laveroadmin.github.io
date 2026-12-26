@@ -2,7 +2,7 @@
 
 You can add addional content to the header and footer of the grid.
 
-```
+```php
 $grid->header(function ($query) {
     return 'header';
 });
@@ -20,7 +20,7 @@ For example, to insert a pie chart in the table header of the user data module t
 
 First query the status ratio data:
 
-```
+```php
 $grid->header(function ($query) {
     $status = $query->select(DB::raw('count(status) as count, status'))
                 ->groupBy('status')->get()->pluck('count', 'status')->toArray();
@@ -31,7 +31,7 @@ $grid->header(function ($query) {
 
 To show charts you can use [chartjs](https://www.chartjs.org/ "https://www.chartjs.org/"), by adding chartjs in `app/Admin/bootstrap.php`
 
-```
+```php
 // the file chart.min.js is places in public/admin-assets/ folder.
 //Note that using a folder names admin in public will break the default admin url
 Admin::js('/admin-assets/chart.min.js');
@@ -39,7 +39,7 @@ Admin::js('/admin-assets/chart.min.js');
 
 To build the chart, the view file `resources/views/admin/chart/status.blade.php` is as follows
 
-```
+```blade
 <canvas id="doughnut" width="200" height="200"></canvas>
 <script>
     var config = {
@@ -78,7 +78,7 @@ The effect is as follows:
 
 A more common scenario is to display statistical information at the foot of the data table. For example, to add revenue statistics to the footer of the order table, you can refer to the following code:
 
-```
+```php
 $grid->footer(function ($query) {
 
     // Query the total pages with status 1

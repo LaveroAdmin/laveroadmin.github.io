@@ -6,7 +6,7 @@ The built-in `map` and `editor` fields requires the front-end files via cdn, and
 
 Locate the file `app/Admin/bootstrap.php`. If the file does not exist, update `LaveroAdmin` and create this file.
 
-```
+```php
 <?php
 
 use LaveroAdmin\Admin\Form;
@@ -29,7 +29,7 @@ Download and unzip the [codemirror](http://codemirror.net/ "http://codemirror.ne
 
 Create a new field class `app/Admin/Extensions/Form/PHPEditor.php`:
 
-```
+```php
 <?php
 
 namespace App\Admin\Extensions\Form;
@@ -86,7 +86,7 @@ EOT;
 
 Create a view file `resources/views/admin/fields/php-editor.blade.php`:
 
-```
+```blade
 @include("admin::form._header")
     <textarea class="form-control {{$class}}" id="{{$id}}" name="{{$name}}" placeholder="{{ $placeholder }}" {!! $attributes !!} >{{ old($column, $value) }}</textarea>
 @include("admin::form._footer")
@@ -94,7 +94,7 @@ Create a view file `resources/views/admin/fields/php-editor.blade.php`:
 
 Finally, find the file `app/Admin/bootstrap.php`, if the file does not exist, update `LaveroAdmin`, and then create this file, add the following code:
 
-```
+```php
 <?php
 
 use App\Admin\Extensions\Form\PHPEditor;
@@ -105,7 +105,7 @@ Form::extend('php', PHPEditor::class);
 
 And then you can use PHP editor in [model-form](README.md):
 
-```
+```php
 $form->php('code');
 ```
 
@@ -115,7 +115,7 @@ In this way, you can add any form fields you want to add.
 
 To make your new form field have a chainability you
 
-```
+```php
 <?php
 
 namespace App\Admin\Extensions\Form;
@@ -145,7 +145,7 @@ class CustomField extends Field
 
 In bootstrap.php
 
-```
+```php
 <?php
 
 use App\Admin\Extensions\Form\CustomField;
@@ -157,6 +157,6 @@ Form::extend('customfield', CustomField::class);
 
 For example; this will allow you to use the following:
 
-```
+```php
 $form->customfield('column','label')->options(["direction"=>'left','total'=>10]);
 ```

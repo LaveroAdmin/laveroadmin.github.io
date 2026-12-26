@@ -65,3 +65,17 @@ You can configure official, custom, and local repositories in `config/admin.php`
 ```
 
 Click **"Refresh Sources"** in the Marketplace toolbar to flush repository caches and instantly load new packages.
+
+## Security & ZIP Upload Limits
+
+ZIP installation enforces zip-slip path traversal protection, entry-count limits, and total uncompressed size limits. Configure these options in `config/admin.php`:
+
+```php
+'extensions' => [
+    'marketplace' => [
+        'allow_zip_upload'           => true,
+        'max_zip_entries'            => 5000,
+        'max_zip_uncompressed_bytes' => 150 * 1024 * 1024, // 150 MB
+    ],
+],
+```

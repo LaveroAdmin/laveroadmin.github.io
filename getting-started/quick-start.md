@@ -4,7 +4,7 @@
 
 There is special helper to easly create tables, models & controllers, this is the most easy way to get your admin pages ready. You can install the helpers with composer
 
-```
+```bash
 $ composer require laveroadmin/helpers
 
 $ php artisan admin:import helpers
@@ -16,7 +16,7 @@ $ php artisan admin:import helpers
 
 To get started without the helpers, lets take look at an existing table. Let's use `users` table come with `Laravel` for example,the structure of table is:
 
-```
+```text
 users
     id          - integer
     name        - string
@@ -36,7 +36,7 @@ You can follow these steps to setup `CURD` interfaces of table `users`:
 
 Use the following command to create a controller for `App\Models\User` model
 
-```
+```bash
 php artisan admin:controller \\App\\Models\\User
 ```
 
@@ -46,7 +46,7 @@ The above command will create the controller in `app/Admin/Controllers/UserContr
 
 Add a route in `app/Admin/routes.php`：
 
-```
+```php
 $router->resource('demo/users', UserController::class);
 ```
 
@@ -60,7 +60,7 @@ Open `http://your-host/admin/auth/menu`, add menu link and refresh the page, the
 
 The controller `app/Admin/Controllers/UserController.php` created by the `admin:make` command is as follows:
 
-```
+```php
 <?php
 
 namespace App\Admin\Controllers;

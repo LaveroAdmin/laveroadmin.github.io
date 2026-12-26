@@ -6,7 +6,7 @@ This feature is used to extend the detail field display. This can be implemented
 
 First define the extension class:
 
-```
+```php
 <?php
 
 namespace App\Admin\Extensions\Show;
@@ -25,7 +25,7 @@ class UnSerialize extends AbstractField
 
 Then register the extension class in `app/Admin/bootstrap.php`
 
-```
+```php
 use LaveroAdmin\Admin\Show;
 use App\Admin\Extensions\Show\UnSerialize;
 
@@ -34,7 +34,7 @@ Show::extend('unserialize', UnSerialize::class);
 
 Then use this extension in the controller
 
-```
+```php
 $show->column()->unserialize('xxx');
 ```
 
@@ -42,7 +42,7 @@ The arguments passed to the `unserialize()` method are passed to the `UnSerializ
 
 You can see several common properties in the parent class `LaveroAdmin\Admin\Show\AbstractField`.
 
-```
+```php
     /**
      * Field value.
      *

@@ -1,10 +1,10 @@
 # Configuration
 
-After the installation is complete, two configuration files are generated for configuring the management background, `config/admin.php` and `app/Admin/bootstrap.php`
+After the installation is complete, two configuration files are generated for configuring the admin panel: `config/admin.php` and `app/Admin/bootstrap.php`.
 
 ## config/admin.php
 
-```
+```php
 <?php
 
 return [
@@ -14,8 +14,7 @@ return [
     | LaveroAdmin name
     |--------------------------------------------------------------------------
     |
-    | This value is the name of LaveroAdmin, This setting is displayed on the
-    | login page.
+    | This value is the name of LaveroAdmin, displayed on the login page.
     |
     */
     'name' => 'LaveroAdmin',
@@ -25,42 +24,39 @@ return [
     | LaveroAdmin logo
     |--------------------------------------------------------------------------
     |
-    | The logo of all admin pages. You can also set it as an image by using a
-    | `img` tag, eg '<img src="http://logo-url" alt="Admin logo">'.
+    | The logo of all admin pages. You can also set it as an image by using an
+    | `img` tag, e.g. '<img src="https://example.com/logo.png" alt="Admin logo">'.
     |
     */
-    'logo' => '<b>Lavero</b> admin',
+    'logo' => '<b>Lavero</b>Admin',
 
     /*
     |--------------------------------------------------------------------------
-    | LaveroAdmin mini logo
+    | Lavero-admin mini logo
     |--------------------------------------------------------------------------
     |
-    | The logo of all admin pages when the sidebar menu is collapsed. You can
-    | also set it as an image by using a `img` tag, eg
-    | '<img src="http://logo-url" alt="Admin logo">'.
+    | The logo of all admin pages when the sidebar menu is collapsed.
     |
     */
     'logo-mini' => '<b>LA</b>',
 
     /*
     |--------------------------------------------------------------------------
-    | LaveroAdmin bootstrap setting
+    | Lavero-admin bootstrap setting
     |--------------------------------------------------------------------------
     |
-    | This value is the path of LaveroAdmin bootstrap file.
+    | This value is the path of the LaveroAdmin bootstrap file.
     |
     */
     'bootstrap' => app_path('Admin/bootstrap.php'),
 
     /*
     |--------------------------------------------------------------------------
-    | LaveroAdmin route settings
+    | Lavero-admin route settings
     |--------------------------------------------------------------------------
     |
     | The routing configuration of the admin page, including the path prefix,
-    | the controller namespace, and the default middleware. If you want to
-    | access through the root path, just set the prefix to empty string.
+    | the controller namespace, and the default middleware.
     |
     */
     'route' => [
@@ -74,23 +70,19 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | LaveroAdmin install directory
+    | Lavero-admin install directory
     |--------------------------------------------------------------------------
     |
     | The installation directory of the controller and routing configuration
-    | files of the administration page. The default is `app/Admin`, which must
-    | be set before running `artisan admin::install` to take effect.
+    | files. Must be set before running `php artisan admin:install`.
     |
     */
     'directory' => app_path('Admin'),
 
     /*
     |--------------------------------------------------------------------------
-    | LaveroAdmin html title
+    | Lavero-admin html title
     |--------------------------------------------------------------------------
-    |
-    | Html title for all pages.
-    |
     */
     'title' => 'Admin',
 
@@ -99,25 +91,21 @@ return [
     | Access via `https`
     |--------------------------------------------------------------------------
     |
-    | If your page is going to be accessed via https, set it to `true`.
+    | When `true`, HTTPS is forced for admin routes via Middleware\Bootstrap.
     |
     */
     'https' => env('ADMIN_HTTPS', false),
 
     /*
     |--------------------------------------------------------------------------
-    | LaveroAdmin auth setting
+    | Lavero-admin auth setting
     |--------------------------------------------------------------------------
-    |
-    | Authentication settings for all admin pages. Include an authentication
-    | guard and a user provider setting of authentication driver.
-    |
-    | You can specify a controller for `login` `logout` and other auth routes.
-    |
     */
     'auth' => [
 
         'controller' => App\Admin\Controllers\AuthController::class,
+
+        'guard' => 'admin',
 
         'guards' => [
             'admin' => [
@@ -139,25 +127,27 @@ return [
         // Redirect to the specified URI when user is not authorized.
         'redirect_to' => 'auth/login',
 
+        // Protect against brute force attacks
+        'throttle_logins'   => true,
+        'throttle_attempts' => 5,
+        'throttle_timeout'  => 900, // in seconds
+
         // The URIs that should be excluded from authorization.
         'excepts' => [
             'auth/login',
             'auth/logout',
+            'auth/2fa',
         ],
     ],
 
     /*
     |--------------------------------------------------------------------------
-    | LaveroAdmin upload setting
+    | Lavero-admin upload setting
     |--------------------------------------------------------------------------
-    |
-    | File system configuration for form upload files and images, including
-    | disk and upload path.
-    |
     */
     'upload' => [
 
-        // Disk in `config/filesystem.php`.
+        // Disk in `config/filesystems.php`.
         'disk' => 'admin',
 
         // Image and file upload path under the disk above.
@@ -165,15 +155,19 @@ return [
             'image' => 'images',
             'file'  => 'files',
         ],
+
+        // Image driver for Intervention Image v4.
+        // null for auto-detect (GD or Imagick), or driver class name e.g. \Intervention\Image\Drivers\Gd\Driver::class
+        'image_driver' => null,
+
+        // Extensions denied on file uploads. Set to null to use core defaults.
+        'denied_extensions' => null,
     ],
 
     /*
     |--------------------------------------------------------------------------
-    | LaveroAdmin database settings
+    | Lavero-admin database settings
     |--------------------------------------------------------------------------
-    |
-    | Here are database settings for LaveroAdmin builtin model & tables.
-    |
     */
     'database' => [
 
@@ -196,7 +190,7 @@ return [
         'menu_table' => 'admin_menu',
         'menu_model' => LaveroAdmin\Admin\Auth\Database\Menu::class,
 
-        // Pivot table for table above.
+        // Pivot tables for the tables above.
         'operation_log_table'    => 'admin_operation_log',
         'user_permissions_table' => 'admin_user_permissions',
         'role_users_table'       => 'admin_role_users',
@@ -208,227 +202,138 @@ return [
     |--------------------------------------------------------------------------
     | User operation log setting
     |--------------------------------------------------------------------------
-    |
-    | By setting this option to open or close operation log in LaveroAdmin.
-    |
     */
     'operation_log' => [
 
         'enable' => true,
 
         /*
-         * Only logging allowed methods in the list
+         * Only log allowed HTTP methods in the list.
          */
         'allowed_methods' => ['GET', 'HEAD', 'POST', 'PUT', 'DELETE', 'CONNECT', 'OPTIONS', 'TRACE', 'PATCH'],
 
         /*
          * Routes that will not log to database.
-         *
-         * All method to path like: admin/auth/logs
-         * or specific method to path like: get:admin/auth/logs.
          */
         'except' => [
-            'admin/auth/logs*',
+            env('ADMIN_ROUTE_PREFIX', 'admin').'/auth/logs*',
+        ],
+
+        /*
+         * Replace input fields that should not be logged.
+         */
+        'filter_input' => [
+            'token'                 => '*****-filtered-out-*****',
+            'password'              => '*****-filtered-out-*****',
+            'password_confirmation' => '*****-filtered-out-*****',
+            'current_password'      => '*****-filtered-out-*****',
+            'password_remember'     => '*****-filtered-out-*****',
+            'secret'                => '*****-filtered-out-*****',
+            'two_factor_secret'     => '*****-filtered-out-*****',
+            'recovery_codes'        => '*****-filtered-out-*****',
+            'code'                  => '*****-filtered-out-*****',
+            'api_key'               => '*****-filtered-out-*****',
+            'private_key'           => '*****-filtered-out-*****',
+        ],
+
+        /*
+         * Additional key names or substrings redacted recursively via SensitiveDataRedactor.
+         */
+        'secret_fields' => [
+            'password',
+            'password_confirmation',
+            'current_password',
+            'token',
+            '_token',
+            'password_remember',
+            'secret',
+            'two_factor_secret',
+            'recovery_codes',
+            'code',
+            'api_key',
+            'private_key',
         ],
     ],
 
-    /*
-    |--------------------------------------------------------------------------
-    | User default avatar
-    |--------------------------------------------------------------------------
-    |
-    | Set a default avatar for newly created users.
-    |
-    */
-    'default_avatar' => '/vendor/LaveroAdmin/AdminLTE/dist/img/user2-160x160.jpg',
-
-    /*
-    |--------------------------------------------------------------------------
-    | Admin map field provider
-    |--------------------------------------------------------------------------
-    |
-    | Supported: "tencent", "google", "yandex".
-    |
-    */
-    'map_provider' => 'google',
-
-    /*
-    |--------------------------------------------------------------------------
-    | Application Skin
-    |--------------------------------------------------------------------------
-    |
-    | This value is the skin of admin pages.
-    | @see  https://adminlte.io/docs/2.4/layout
-    |
-    | Supported:
-    |    "skin-blue", "skin-blue-light", "skin-yellow", "skin-yellow-light",
-    |    "skin-green", "skin-green-light", "skin-purple", "skin-purple-light",
-    |    "skin-red", "skin-red-light", "skin-black", "skin-black-light".
-    |
-    */
-    'skin' => 'skin-blue-light',
-
-    /*
-    |--------------------------------------------------------------------------
-    | Application layout
-    |--------------------------------------------------------------------------
-    |
-    | This value is the layout of admin pages.
-    | @see  https://adminlte.io/docs/2.4/layout
-    |
-    | Supported: "fixed", "layout-boxed", "layout-top-nav", "sidebar-collapse",
-    | "sidebar-mini".
-    |
-    */
-    'layout' => ['sidebar-mini', 'sidebar-collapse'],
-
-    /*
-    |--------------------------------------------------------------------------
-    | Login page background image
-    |--------------------------------------------------------------------------
-    |
-    | This value is used to set the background image of login page.
-    |
-    */
-    'login_background_image' => '',
-
-    /*
-    |--------------------------------------------------------------------------
-    | Show version at footer
-    |--------------------------------------------------------------------------
-    |
-    | Whether to display the version number of LaveroAdmin at the footer of
-    | each page
-    |
-    */
-    'show_version' => true,
-
-    /*
-    |--------------------------------------------------------------------------
-    | Show environment at footer
-    |--------------------------------------------------------------------------
-    |
-    | Whether to display the environment at the footer of each page
-    |
-    */
-    'show_environment' => true,
-
-    /*
-    |--------------------------------------------------------------------------
-    | Menu bind to permission
-    |--------------------------------------------------------------------------
-    |
-    | whether enable menu bind to a permission
-    */
-    'menu_bind_permission' => true,
-
-    /*
-    |--------------------------------------------------------------------------
-    | Indicates whether to check route permission.
-    |--------------------------------------------------------------------------
-    */
     'check_route_permission' => true,
 
-    /*
-    |--------------------------------------------------------------------------
-    | Indicates whether to check menu roles.
-    |--------------------------------------------------------------------------
-    */
-    'check_menu_roles'       => true,
+    'check_menu_roles' => true,
 
-    /*
-    |--------------------------------------------------------------------------
-    | Enable default breadcrumb
-    |--------------------------------------------------------------------------
-    |
-    | Whether enable default breadcrumb for every page content.
-    */
+    'default_avatar' => '/vendor/lavero-admin/lavero-admin/gfx/user.svg',
+
+    // Supported: "openstreetmaps", "tencent", "google", "yandex".
+    'map_provider' => 'openstreetmaps',
+
+    // Default Lemon & Slate theme skin.
+    'skin' => 'skin-lemon',
+
+    // Supported: "fixed", "layout-boxed", "layout-top-nav", "sidebar-collapse", "sidebar-mini".
+    'layout' => ['sidebar-mini', 'sidebar-collapse'],
+
+    'login_background_image' => '',
+
+    'show_version' => true,
+
+    'show_environment' => true,
+
+    'menu_bind_permission' => true,
+
     'enable_default_breadcrumb' => true,
 
-    /*
-    |--------------------------------------------------------------------------
-    | Enable/Disable assets minify
-    |--------------------------------------------------------------------------
-    */
     'minify_assets' => [
-
-        // Assets will not be minified.
-        'excepts' => [
-
-        ],
-
+        'excepts' => [],
     ],
 
-    /*
-    |--------------------------------------------------------------------------
-    | Enable/Disable sidebar menu search
-    |--------------------------------------------------------------------------
-    */
     'enable_menu_search' => true,
 
-    /*
-    |--------------------------------------------------------------------------
-    | Alert message that will displayed on top of the page.
-    |--------------------------------------------------------------------------
-    */
+    // Sidebar menu caching (automatically invalidated on menu writes).
+    'menu_cache_enabled' => env('ADMIN_MENU_CACHE', true),
+    'menu_cache_key'     => 'admin_menu_nodes',
+    'menu_cache_ttl'     => 3600,
+
+    'enable_user_panel' => false,
+
     'top_alert' => '',
 
-    /*
-    |--------------------------------------------------------------------------
-    | The global Grid action display class.
-    |--------------------------------------------------------------------------
-    */
-    'grid_action_class' => \LaveroAdmin\Admin\Grid\Displayers\DropdownActions::class,
+    // Actions::class, DropdownActions::class, or ContextMenuActions::class
+    'grid_action_class' => \LaveroAdmin\Admin\Grid\Displayers\Actions\Actions::class,
 
-    /*
-    |--------------------------------------------------------------------------
-    | Extension Directory
-    |--------------------------------------------------------------------------
-    |
-    | When you use command `php artisan admin:extend` to generate extensions,
-    | the extension files will be generated in this directory.
-    */
     'extension_dir' => app_path('Admin/Extensions'),
 
-    /*
-    |--------------------------------------------------------------------------
-    | Settings for extensions.
-    |--------------------------------------------------------------------------
-    |
-    | You can find all available extensions here
-    | https://github.com/LaveroAdmin.
-    |
-    */
-    'extensions' => [
-
-    ],
+    'extensions' => [],
 ];
 ```
 
 ## app/Admin/bootstrap.php
 
-In this file you can extend or remove your components or introduce front-end resources
+In this file you can extend or remove components and load custom front-end resources:
 
-```
+```php
 <?php
 
 /**
  * LaveroAdmin - admin builder based on Laravel.
- * @author  Aleksandr Kireev <hello@bespredel.name>
  *
  * Bootstraper for Admin.
  *
- * Here you can remove builtin form field:
+ * Remove builtin form fields:
  * LaveroAdmin\Admin\Form::forget(['map', 'editor']);
  *
- * Or extend custom form field:
+ * Extend custom form field:
  * LaveroAdmin\Admin\Form::extend('php', PHPEditor::class);
  *
- * Or require js and css assets:
+ * Require js and css assets:
  * Admin::css('/packages/prettydocs/css/styles.css');
  * Admin::js('/packages/prettydocs/js/main.js');
- *
  */
 
 LaveroAdmin\Admin\Form::forget(['map', 'editor']);
 ```
+
+## HTTPS Enforcement
+
+Setting `'https' => true` (or `ADMIN_HTTPS=true` in `.env`) enforces HTTPS **only inside admin routes** via `LaveroAdmin\Admin\Middleware\Bootstrap`. Non-admin application routes are unaffected.
+
+## Laravel Octane Support
+
+LaveroAdmin automatically resets static per-request state (registered assets, inline scripts/styles, grid columns, and action selectors) between requests by calling `Admin::resetState()` on both Laravel Octane's `RequestTerminated` event and Laravel's `terminating()` callback. No extra configuration is required.

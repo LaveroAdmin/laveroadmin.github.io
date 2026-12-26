@@ -6,7 +6,7 @@
 
 groups fields into a fieldset
 
-```
+```php
 $form->fieldset('Basic info', function ($form) {
 
     $form->text('title', __('Title'));
@@ -25,7 +25,7 @@ $form->fieldset('Basic info', function ($form) {
 
 Groups fields into a tab
 
-```
+```php
 $form->tab('Basic info', function ($form) {
 
     $form->text('Step', __('Step'));
@@ -48,7 +48,7 @@ $form->tab('Basic info', function ($form) {
 
 Similar to the left and right column layouts shown above, you can refer to the following code to achieve
 
-```
+```php
 $form = new Form(new Document);
 
 // The first column occupies 1/2 of the page width

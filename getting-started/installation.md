@@ -1,26 +1,31 @@
 # Installation
 
-First, install laravel, and make sure that the database connection settings are correct.
+## Requirements
 
-```
+- PHP `>= 8.0`
+- Laravel `^7.0 | ^8.0 | ^9.0 | ^10.0 | ^11.0 | ^12.0 | ^13.0`
+
+First, install Laravel, and make sure that the database connection settings are correct.
+
+```bash
 composer require laveroadmin/laveroadmin
 ```
 
-Then run these commands to publish assets and config：
+Then run this command to publish assets and configuration:
 
-```
+```bash
 php artisan vendor:publish --provider="LaveroAdmin\Admin\AdminServiceProvider"
 ```
 
-After run command you can find config file in `config/admin.php`, in this file you can change the install directory,db connection or table names.
+After running the command you can find the config file in `config/admin.php`, where you can change the install directory, database connection, or table names.
 
-At last run following command to finish install.
+At last run the following command to finish installation:
 
-```
+```bash
 php artisan admin:install
 ```
 
-Open `http://your-host/admin/` in browser,use username `admin` and password `admin` to login.
+Open `http://your-host/admin/` in your browser and use username `admin` and password `admin` to log in.
 
 ## Generated files
 
@@ -28,27 +33,27 @@ After the installation is complete, the following files are generated in the pro
 
 ### Configuration file
 
-After the installation is complete,all configurations are in the `config/admin.php` file.
+All configuration lives in the `config/admin.php` file.
 
 ### Admin files
 
-After install,you can find directory`app/Admin`,and then most of our develop work is under this directory.
+After installing, you will find the `app/Admin` directory where most development work takes place:
 
-```
+```text
 app/Admin
 ├── Controllers
-│         ├── ExampleController.php
-│         └── HomeController.php
+│   ├── ExampleController.php
+│   └── HomeController.php
 ├── bootstrap.php
 └── routes.php
 ```
 
 `app/Admin/routes.php` is used to define routes.
 
-`app/Admin/bootstrap.php` is bootstrapper for LaveroAdmin, more usages see comments inside it.
+`app/Admin/bootstrap.php` is the bootstrapper for LaveroAdmin — see comments inside it for usage examples.
 
-The `app/Admin/Controllers` directory is used to store all the controllers, The `HomeController.php` file under this directory is used to handle home request of admin,The `ExampleController.php` file is a controller example.
+The `app/Admin/Controllers` directory stores admin controllers. `HomeController.php` handles the admin dashboard, and `ExampleController.php` provides a starter controller example.
 
 ### Static assets
 
-The front-end static files are in the `/public/packages/admin` directory.
+The front-end static files are published to the `/public/vendor/lavero-admin` directory.

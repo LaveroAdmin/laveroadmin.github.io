@@ -6,11 +6,11 @@ You need to complete the upload configuration before using the image upload func
 
 Using local upload, the image upload directory is configured in `upload.image` in the file `config/admin.php`. If the directory does not exist, you need to create the directory and open the write permission.
 
-Various methods such as compression, cropping, and watermarking can be used, and you need to install [intervention/image](https://image.intervention.io/v2 "https://image.intervention.io/v2") first.
+Various methods such as compression, cropping, and watermarking can be used with [Intervention Image v4](https://image.intervention.io/).
 
-For more usage methods, please refer to [[Intervention](https://image.intervention.io/v2 "https://image.intervention.io/v2")]:
+For more usage methods, please refer to [Intervention Image](https://image.intervention.io/):
 
-```
+```php
 $form->image('column', 'label');
 
 // Modify the image upload path and file name
@@ -51,21 +51,21 @@ $form->image('column', 'label')->options(["confirm_delete"=>false]);
 
 Generate thumbnails after uploading pictures
 
-```
+```php
 // Generate thumbnails while uploading pictures
 $form->image('column', 'label')->thumbnail('small', $width = 300, $height = 300);
 
 // or multiple thumbnails
 $form->image('column', 'label')->thumbnail([
-    'small' => [100, 100],
-    'small' => [200, 200],
-    'small' => [300, 300],
+    'small'  => [100, 100],
+    'medium' => [200, 200],
+    'large'  => [300, 300],
 ]);
 ```
 
 Custom thumbnail functions passing Instanstance of Intervention Image
 
-```
+```php
 // custom crop function
 $form->image('column', 'label')->thumbnailFunction('small', function ($image) {
     $image->fit(300, 300, function ($constraint) {
@@ -77,7 +77,7 @@ $form->image('column', 'label')->thumbnailFunction('small', function ($image) {
 
 Use thumbnails in models
 
-```
+```php
 class Photo extends Model
 {
     use \LaveroAdmin\Admin\Traits\Resizable;
@@ -91,7 +91,7 @@ $photo->thumbnail('small','photo_column');
 
 Using local upload, the file upload directory is configured in `upload.file` in the file `config/admin.php`. If the directory does not exist, you need to create the directory and open the write permission.
 
-```
+```php
 $form->file('column', 'label');
 
 // Modify the file upload path and file name
@@ -129,7 +129,7 @@ $form->file('column', 'label')->options(["confirm_delete"=>false]);
 
 ## Multi-picture/file upload
 
-```
+```php
 // multiImage & multiFile share the same logic
 $form->multipleImage('column', 'label');
 
@@ -167,7 +167,7 @@ The data submitted when uploading multiple pictures/files is an array of file pa
 
 You can alter the storage mechanism of the Modelby:
 
-```
+```php
 public function setPicturesAttribute($pictures)
 {
     if (is_array($pictures)) {
@@ -187,7 +187,7 @@ Of course, you can also specify any other format.
 
 Assuming that each article in the articles table has multiple attachments, and the attachments are stored in the `path` field of the attachments table, then it can be handled as follows
 
-```
+```text
 articles
     id-integer
     title-string
@@ -201,7 +201,7 @@ attachments
 
 The model is:
 
-```
+```php
 class Article extends Model
 {
     public function attachments()
@@ -217,7 +217,7 @@ class Attachment extends Model
 
 Use in form:
 
-```
+```php
 $form->multipleFile('attachments','Attachments')->pathColumn('path')->sortColumn('order')->removable();
 ```
 
@@ -225,7 +225,7 @@ The first parameter of the `multipleFile` method uses the relationship name `att
 
 ## Storage path/file name
 
-```
+```php
 // Modify the upload directory. Please note; this path is relative to the root of the used storage
 $form->image('picture')->move('public/upload/image1/');
 
@@ -246,7 +246,7 @@ Before using file upload, you must first complete the necessary configuration, c
 
 First add storage configuration, `config/filesystems.php` add a `disk`:
 
-```
+```php
 'disks' => [
     ...,
 
@@ -263,7 +263,7 @@ Set the upload path to `public/uploads` (public\_path('uploads')).
 
 Then select the uploaded `disk` and open `config/admin.php` to find:
 
-```
+```php
 'upload' => [
 
     'disk' =>'admin',
@@ -285,7 +285,7 @@ First install [zgldh/qiniu-laravel-storage] ([https://github.com/zgldh/qiniu-lar
 
 Also configure the disk, add an item in `config/filesystems.php`:
 
-```
+```php
 'disks' => [
     ...,
     'qiniu' => [
@@ -306,7 +306,7 @@ Also configure the disk, add an item in `config/filesystems.php`:
 
 Then modify the upload configuration of `LaveroAdmin`, open `config/admin.php` and find:
 
-```
+```php
 'upload' => [
 
     'disk' =>'qiniu',
@@ -319,3 +319,16 @@ Then modify the upload configuration of `LaveroAdmin`, open `config/admin.php` a
 ```
 
 `disk` select `qiniu` configured above.
+
+## Upload Security & SVG Sanitization
+
+LaveroAdmin validates uploaded file extensions against a built-in deny list of executable and active-content extensions. You can customize this list in `config/admin.php`:
+
+```php
+'upload' => [
+    // Set to null to use core defaults, or provide an explicit array of extensions.
+    'denied_extensions' => null,
+],
+```
+
+Uploaded SVG files are automatically sanitized using `DOMDocument` to strip `<script>` tags, inline event handlers (`on*`), and unsafe external/script URIs. In addition, `MultipleFile::destroy()` verifies that deleted file paths actually belong to the record being updated.

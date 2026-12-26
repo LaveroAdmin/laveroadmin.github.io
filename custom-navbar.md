@@ -2,7 +2,7 @@
 
 You can add the html element to the top navigation bar, open `app/Admin/bootstrap.php`：
 
-```
+```php
 use LaveroAdmin\Admin\Facades\Admin;
 
 Admin::navbar(function (\LaveroAdmin\Admin\Widgets\Navbar $navbar) {
@@ -26,7 +26,7 @@ method `left` nad `right` is used to add the contents of the left and right side
 
 For example, add a search bar on the left, first create a view `resources/views/admin/search-bar.blade.php`：
 
-```
+```html
 <style>
 
     .search-form {
@@ -62,7 +62,7 @@ For example, add a search bar on the left, first create a view `resources/views/
 
 Then add it to the head navigation bar:
 
-```
+```php
 $navbar->left(view('admin.search-bar'));
 ```
 
@@ -70,7 +70,7 @@ $navbar->left(view('admin.search-bar'));
 
 You can only add the `<li>` tag on the right side of the navigation, such as adding some prompt icons, creating a new rendering class `app/Admin/Extensions/Nav/Links.php`
 
-```
+```php
 <?php
 
 namespace App\Admin\Extensions\Nav;
@@ -109,13 +109,13 @@ HTML;
 
 Then add it to the head navigation bar:
 
-```
+```php
 $navbar->right(new \App\Admin\Extensions\Nav\Links());
 ```
 
 Or use the following html to add a drop-down menu:
 
-```
+```html
 <style>
     .notify-menu{
         line-height:2rem;

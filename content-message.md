@@ -4,7 +4,7 @@
 
 Call the following method on the page, which will call the [toastify](https://github.com/apvarun/toastify-js "https://github.com/apvarun/toastify-js") component and add a floating notification in the top right corner of the page.
 
-```
+```php
 admin_toastr('Message...', 'success');
 
 admin_toastr('Message...', 'info');
@@ -16,7 +16,7 @@ admin_toastr('Message...', 'error');
 
 You can also pass the third parameter and add the options to toastr. For more parameters, refer to [toastify](https://github.com/apvarun/toastify-js "https://github.com/apvarun/toastify-js")
 
-```
+```php
 admin_toastr('Message...', 'success', ['duration' => 5000]);
 ```
 
@@ -24,7 +24,7 @@ admin_toastr('Message...', 'success', ['duration' => 5000]);
 
 > **Display:** Renders standard Bootstrap alert banners (`success`, `info`, `warning`, `danger`) at the top of the content area with optional dismiss button.
 
-```
+```php
 <?php
 
 namespace App\Admin\Controllers;
@@ -44,7 +44,7 @@ class PostController extends Controller
 
 Add several other types of messages
 
-```
+```php
 $content->withWarning('Title', 'messages..');
 
 $content->withInfo('Title', 'messages..');
@@ -54,7 +54,7 @@ $content->withSuccess('Title', 'messages..');
 
 You can also use the following functions, the effect is the same
 
-```
+```php
 admin_success($title, $message);
 
 admin_warning($title, $message);

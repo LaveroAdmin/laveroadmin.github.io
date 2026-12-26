@@ -2,7 +2,7 @@
 
 The `LaveroAdmin\Admin\Form` class is used to generate a data model-based form. For example, there is a`movies` table in the database
 
-```
+```text
 movies
     id          - integer
     title       - string
@@ -17,7 +17,7 @@ movies
 
 The corresponding data model is `App\Models\Movie`, and the following code can generate the`movies` data form:
 
-```
+```php
 use App\Models\Movie;
 use LaveroAdmin\Admin\Form;
 use LaveroAdmin\Admin\Facades\Admin;
@@ -59,7 +59,7 @@ $form->display('updated_at', 'Updated time');
 
 The top right corner of the form has two button tools by default. You can modify it in the following way:
 
-```
+```php
 $form->tools(function (Form\Tools $tools) {
 
     // Disable `List` btn.
@@ -80,7 +80,7 @@ $form->tools(function (Form\Tools $tools) {
 
 Use the following method to remove the elements of the form foot
 
-```
+```php
 $form->footer(function ($footer) {
 
     // disable reset btn
@@ -105,37 +105,37 @@ $form->footer(function ($footer) {
 
 Disable submit btn:
 
-```
+```php
 $form->disableSubmit();
 ```
 
 Disable reset btn:
 
-```
+```php
 $form->disableReset();
 ```
 
 Ignore fields to store
 
-```
+```php
 $form->ignore('column1', 'column2', 'column3');
 ```
 
 Set width for label and field
 
-```
+```php
 $form->setWidth(10, 2);
 ```
 
 Set form action
 
-```
+```php
 $form->setAction('admin/users');
 ```
 
 Determine if the current form page is creating or updating
 
-```
+```php
 $form->isCreating();
 
 $form->isEditing();
@@ -143,7 +143,7 @@ $form->isEditing();
 
 Submit confirmation
 
-```
+```php
 $form->confirm('Are you sure you want to save this page?', 'edit');
 
 $form->confirm('Are you sure you want create this page？', 'create');

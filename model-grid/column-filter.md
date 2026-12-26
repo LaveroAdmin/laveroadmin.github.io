@@ -8,7 +8,7 @@ There are three types of filters:
 
 ## String comparison query
 
-```
+```php
 $grid->column('code')->filter();
 ```
 
@@ -16,7 +16,7 @@ The above call can add a `input` type filter to the header of the `code` column.
 
 If you need a like query:
 
-```
+```php
 $grid->column('title')->filter('like');
 ```
 
@@ -24,7 +24,7 @@ $grid->column('title')->filter('like');
 
 If the field is a time, date related field, you can use the following method
 
-```
+```php
 // uses flatPickr
 $grid->column('date')->filter('date');
 $grid->column('datetime')->filter('datetime');
@@ -39,7 +39,7 @@ $grid->column('time')->filter('time');
 
 Suppose you need to filter one or more status data in the table data through the `status` field. It is very convenient to use `Multiple select query`.
 
-```
+```php
 $grid->column('status')->filter([
     0 => 'Unknown',
     1 => 'Ordered',
@@ -54,7 +54,7 @@ $grid->column('status')->filter([
 
 Suppose you need to filter out data in a price range by using the `price` field.
 
-```
+```php
 $grid->column('price')->filter('range');
 ```
 
@@ -62,7 +62,7 @@ $grid->column('price')->filter('range');
 
 Or filtering of time and date range
 
-```
+```php
 $grid->column('date')->filter('range', 'date');
 
 $grid->column('time')->filter('range', 'time');

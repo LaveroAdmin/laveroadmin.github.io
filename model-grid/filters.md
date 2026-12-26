@@ -4,7 +4,7 @@
 
 `model-grid`Provides a set of data filters:
 
-```
+```php
 $grid->filter(function($filter){
 
     // Remove the default id filter
@@ -21,7 +21,7 @@ $grid->filter(function($filter){
 
 Adjust the style of the filter query panel, from the original pop-up modal to the embedded table header, click the filter button to expand the display, the default is not expanded, you can let it expand by default in the following way:
 
-```
+```php
 // Operate on the `$grid` instance
 $grid->expandFilter();
 
@@ -33,7 +33,7 @@ $filter->expand();
 
 You can define your most commonly used query as a query scope, which will appear in the drop-down menu of the filter button. Here are a few examples:
 
-```
+```php
 $filter->scope('male', 'Male')->where('gender', 'm');
 
 // Multiple conditional query
@@ -61,7 +61,7 @@ Currently supported filter types are the following:
 
 `sql: ... WHERE`column`= ""$input""`：
 
-```
+```php
 $filter->equal('column', $label);
 ```
 
@@ -69,7 +69,7 @@ $filter->equal('column', $label);
 
 `sql: ... WHERE`column`!= ""$input""`：
 
-```
+```php
 $filter->notEqual('column', $label);
 ```
 
@@ -77,7 +77,7 @@ $filter->notEqual('column', $label);
 
 `sql: ... WHERE`column`LIKE "%"$input"%"`：
 
-```
+```php
 $filter->like('column', $label);
 ```
 
@@ -85,7 +85,7 @@ $filter->like('column', $label);
 
 `sql: ... WHERE`column`ILIKE "%"$input"%"`：
 
-```
+```php
 $filter->ilike('column', $label);
 ```
 
@@ -93,7 +93,7 @@ $filter->ilike('column', $label);
 
 Equal to like query
 
-```
+```php
 $filter->contains('title');
 ```
 
@@ -101,7 +101,7 @@ $filter->contains('title');
 
 Query title field data starting with input
 
-```
+```php
 $filter->startsWith('title');
 ```
 
@@ -109,7 +109,7 @@ $filter->startsWith('title');
 
 Query title field data ending with input
 
-```
+```php
 $filter->endsWith('title');
 ```
 
@@ -117,7 +117,7 @@ $filter->endsWith('title');
 
 `sql: ... WHERE`column`> "$input"`：
 
-```
+```php
 $filter->gt('column', $label);
 ```
 
@@ -125,7 +125,7 @@ $filter->gt('column', $label);
 
 `sql: ... WHERE`column`< "$input"`：
 
-```
+```php
 $filter->lt('column', $label);
 ```
 
@@ -133,7 +133,7 @@ $filter->lt('column', $label);
 
 `sql: ... WHERE`column`BETWEEN "$start" AND "$end"`：
 
-```
+```php
 $filter->between('column', $label);
 
 // set datetime field type
@@ -147,7 +147,7 @@ $filter->between('column', $label)->time();
 
 `sql: ... WHERE`column`in (...$inputs)`：
 
-```
+```php
 $filter->in('column', $label)->multipleSelect(['key' => 'value']);
 ```
 
@@ -155,7 +155,7 @@ $filter->in('column', $label)->multipleSelect(['key' => 'value']);
 
 `sql: ... WHERE`column`not in (...$inputs)`：
 
-```
+```php
 $filter->notIn('column', $label)->multipleSelect(['key' => 'value']);
 ```
 
@@ -163,7 +163,7 @@ $filter->notIn('column', $label)->multipleSelect(['key' => 'value']);
 
 `sql: ... WHERE DATE(`column`) = "$input"`：
 
-```
+```php
 $filter->date('column', $label);
 ```
 
@@ -171,7 +171,7 @@ $filter->date('column', $label);
 
 `sql: ... WHERE DAY(`column`) = "$input"`：
 
-```
+```php
 $filter->day('column', $label);
 ```
 
@@ -179,7 +179,7 @@ $filter->day('column', $label);
 
 `sql: ... WHERE MONTH(`column`) = "$input"`：
 
-```
+```php
 $filter->month('column', $label);
 ```
 
@@ -187,7 +187,7 @@ $filter->month('column', $label);
 
 `sql: ... WHERE YEAR(`column`) = "$input"`：
 
-```
+```php
 $filter->year('column', $label);
 ```
 
@@ -197,7 +197,7 @@ You can use `where` to build more complex query filtering
 
 `sql: ... WHERE`title`LIKE "%$input" OR`content`LIKE "%$input"`：
 
-```
+```php
 $filter->where(function ($query) {
 
     $query->where('title', 'like', "%{$this->input}%")
@@ -208,7 +208,7 @@ $filter->where(function ($query) {
 
 `sql: ... WHERE`rate`>= 6 AND`created\_at`= {$input}`:
 
-```
+```php
 $filter->where(function ($query) {
 
     $query->whereRaw("`rate` >= 6 AND `created_at` = {$this->input}");
@@ -218,7 +218,7 @@ $filter->where(function ($query) {
 
 Relationship query, query the corresponding relationship `profile` field:
 
-```
+```php
 $filter->where(function ($query) {
 
     $query->whereHas('profile', function ($query) {
@@ -232,13 +232,13 @@ $filter->where(function ($query) {
 
 The default field type is text input, set placeholder for text input:
 
-```
+```php
 $filter->equal('column')->placeholder('Please input...');
 ```
 
 You can also restrict the user input format by using some of the following methods:
 
-```
+```php
 $filter->equal('column')->url();
 
 $filter->equal('column')->email();
@@ -266,7 +266,7 @@ $filter->equal('column')->inputmask($options = [], $icon = 'pencil');
 
 ### Select
 
-```
+```php
 $filter->equal('column')->select(['key' => 'value'...]);
 
 // Or from the api to obtain data, api format reference model-form `select` component
@@ -277,7 +277,7 @@ $filter->equal('column')->select('api/users');
 
 Generally used in conjunction with `in` and`notIn` need to query the array of two types of inquiries can also be used in the `type` type of query:
 
-```
+```php
 $filter->in('column')->multipleSelect(['key' => 'value'...]);
 
 // // Or from the api to obtain data, api format reference model-form `multipleSelect` component
@@ -288,7 +288,7 @@ $filter->in('column')->multipleSelect('api/users');
 
 The more common scenario is the selection of categories
 
-```
+```php
 $filter->equal('released')->radio([
     ''   => 'All',
     0    => 'Unreleased',
@@ -300,7 +300,7 @@ $filter->equal('released')->radio([
 
 The more common scene is do the scope query with `whereIn`:
 
-```
+```php
 $filter->in('gender')->checkbox([
     'm'    => 'Male',
     'f'    => 'Female',
@@ -311,7 +311,7 @@ $filter->in('gender')->checkbox([
 
 > Use date and time components,`$options` parameter and value reference [flatpickr](https://flatpickr.js.org/options/ "https://flatpickr.js.org/options/")
 
-```
+```php
 $filter->equal('column')->datetime($options);
 
 // `date()` equals to `datetime(['format' => 'YYYY-MM-DD'])`
@@ -323,7 +323,7 @@ $filter->equal('column')->time();
 
 > below functions just a regular text field
 
-```
+```php
 // `day()` equals to `datetime(['format' => 'DD'])`
 $filter->equal('column')->day();
 
@@ -338,7 +338,7 @@ $filter->equal('column')->year();
 
 You can use the `$this->input` to trigger complex custom queries:
 
-```
+```php
 $filter->where(function ($query) {
     switch ($this->input) {
         case 'yes':
@@ -360,7 +360,7 @@ $filter->where(function ($query) {
 
 If there are too many filters, the page will be pulled long, which will affect the look and feel of the page. This version will support the multi-column layout of the filter. For example, 6 filters are displayed in two columns.
 
-```
+```php
     $grid->filter(function ($filter) {
         $filter->expand();
 
@@ -402,7 +402,7 @@ The first parameter of the `column` method sets the column width, which can be s
 
 Sometimes you need to set multiple filtering methods for the same field, you can do it in the following way.
 
-```
+```php
 $filter->group('rate', function ($group) {
                 $group->gt('greater than');
                 $group->lt('less than');
@@ -414,7 +414,7 @@ $filter->group('rate', function ($group) {
 
 There are several ways to call
 
-```
+```php
 // equals
 $group->equal();
 

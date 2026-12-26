@@ -2,73 +2,73 @@
 
 ## CSV Export
 
-`model-grid` has built-in export of csv format files. By default, the data displayed in the list is exported to csv format files.
+`model-grid` has built-in export to CSV files powered by the grid exporter. By default, the data displayed in the list is exported with currently active filters and sorting applied.
 
-Using the default csv export, there are the following methods available. If you want to export the whole table with all the columns please refer to laravel-excel export function below.
-
-```
+```php
 $grid->export(function ($export) {
 
     // Filename for export, the default is `table name.csv`
     $export->filename('Filename.csv');
 
-    // Exclude colums from the export
-    $export->except(['column1', 'column2' ...]);
+    // Exclude columns from the export
+    $export->except(['column1', 'column2']);
 
-    // The method is used to specify which columns can only be exported.
-    $export->only(['column3', 'column4' ...]);
+    // Specify which columns should be exported
+    $export->only(['column3', 'column4']);
 
-    // In many cases, certain columns will be modified and displayed on the page.
-    // For example, after using the `$grid->column('name')->label()` the value is modified
-    // If you need the original content stored in the database, use the `originalValue` method.
-    $export->originalValue(['column1', 'column2' ...]);
+    // Export raw database values instead of display-modified values
+    $export->originalValue(['column1', 'column2']);
 
-    // Finally, if you want to customize the export content of certain columns, use the `column` method
+    // Customize the export content of specific columns
     $export->column('column_5', function ($value, $original) {
-        // modify value here, or modify orginal (db) value
         return $value;
-    )};
+    });
 });
 ```
 
-You can disable the export function by using
+You can disable export on a grid with:
 
-```
+```php
 $grid->disableExport();
 ```
 
+### CSV Formula-Injection Protection
+
+LaveroAdmin automatically neutralizes spreadsheet formula injection in exported CSV cells by escaping leading formula-triggering characters (`=`, `+`, `-`, `@`, `\t`, `\r`) so exported spreadsheets cannot execute unintended formulas when opened in Excel or LibreOffice.
+
 ## Excel Export
 
-You can export to excel using `Laravel-Excel 3.1`, first install [Laravel-Excel](https://docs.laravel-excel.com/3.1/getting-started/installation.html "https://docs.laravel-excel.com/3.1/getting-started/installation.html").
+You can export to Excel (`.xlsx`) using `phpoffice/phpspreadsheet` or `maatwebsite/excel`.
 
-```
+```bash
 composer require maatwebsite/excel
 ```
 
-Then create an export class:
+Create an export class:
 
-```
+```php
 <?php
-Namespace App\Admin\Extensions;
 
-Use LaveroAdmin\Admin\Grid\Exporters\ExcelExporter;
+namespace App\Admin\Extensions;
+
+use LaveroAdmin\Admin\Grid\Exporters\ExcelExporter;
 
 class PageExporter extends ExcelExporter
 {
     protected $fileName = 'Article list.xlsx';
 
     protected $columns = [
-        'id' => 'ID',
-        'title' => 'title',
-        'body' => 'body',
+        'id'    => 'ID',
+        'title' => 'Title',
+        'body'  => 'Body',
     ];
 }
 ```
 
-Then use this export class in the Grid:
+Then attach this export class to the Grid:
 
-```
-Use App\Admin\Extensions\PageExporter;
+```php
+use App\Admin\Extensions\PageExporter;
 
 $grid->exporter(new PageExporter());
 ```

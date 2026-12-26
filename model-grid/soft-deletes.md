@@ -2,7 +2,7 @@
 
 First refer to the Laravel documentation to implement [soft delete](https://laravel.com/docs/8.x/eloquent#soft-deleting "https://laravel.com/docs/8.x/eloquent#soft-deleting") on the model:
 
-```
+```php
 <?php
 
 namespace App\Models;
@@ -18,7 +18,7 @@ class Post extends Model
 
 In this way, the data displayed in the grid list is data that has not been deleted.
 
-```
+```php
 $grid = new Grid(new Post);
 
 $grid->id('ID')->sortable();
@@ -33,7 +33,7 @@ return $grid;
 
 Next we need to add an entry that allows us to see the soft deleted data. Here we can use the scope filter of model-grid
 
-```
+```php
 $grid->filter(function() {
 
     // Range filter, call the model's `onlyTrashed` method to query the soft deleted data.
@@ -52,7 +52,7 @@ According to the following method, we can add a restore action to each row of da
 
 At first we define the action class `app/Admin/Actions/Post/Restore.php`:
 
-```
+```php
 <?php
 
 namespace App\Admin\Actions\Post;
@@ -81,7 +81,7 @@ class Restore extends RowAction
 
 Add to row actions:
 
-```
+```php
 use App\Admin\Actions\Post\Restore;
 
 $grid->actions (function ($actions) {
@@ -97,7 +97,7 @@ $grid->actions (function ($actions) {
 
 First define the action class `app/Admin/Actions/Post/BatchRestore.php`:
 
-```
+```php
 <?php
 
 namespace App\Admin\Actions\Post;
@@ -125,7 +125,7 @@ class BatchRestore extends BatchAction
 
 Add to batch operation:
 
-```
+```php
 use App\Admin\Actions\Post\BatchRestore;
 
 $grid->batchActions (function($batch) {

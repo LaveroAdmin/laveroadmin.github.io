@@ -2,7 +2,7 @@
 
 Class `LaveroAdmin\Admin\Grid` is used to generate tables based on the data model,for example,we have a table `movies` in database:
 
-```
+```text
 movies
     id          - integer
     title       - string
@@ -17,7 +17,7 @@ movies
 
 And the model of this table is `App\Models\Movie`,The following code can generate the data grid for table `movies`:
 
-```
+```php
 use App\Models\Movie;
 use LaveroAdmin\Admin\Grid;
 use LaveroAdmin\Admin\Facades\Admin;
@@ -64,7 +64,7 @@ $grid->filter(function ($filter) {
 
 #### Add a column
 
-```
+```php
 // Add the column directly through the field name `username`
 $grid->username('Username');
 
@@ -80,7 +80,7 @@ $grid->columns('email', 'username' ...);
 
 #### Modify the source data
 
-```
+```php
 $grid->model()->where('id', '>', 100);
 
 $grid->model()->whereIn('id', [1, 2, 3]);
@@ -96,14 +96,14 @@ $grid->model()->take(100);
 
 #### Sets the number of lines displayed per page
 
-```
+```php
 // The default is 20 per page
 $grid->paginate(15);
 ```
 
 #### Modify the display output of column
 
-```
+```php
 $grid->text()->display(function($text) {
     return str_limit($text, 30, '...');
 });
@@ -124,7 +124,7 @@ $grid->column('column_not_in_table')->display(function () {
 
 The closure passed to method `display()` is bind to row data object, you can use other column data in current row.
 
-```
+```php
 $grid->column('first_name');
 $grid->column('last_name');
 
@@ -136,61 +136,61 @@ $grid->column('full_name')->display(function () {
 
 #### Enable double click to edit
 
-```
+```php
 $grid->enableDblClick();
 ```
 
 #### Fixed table header at the top of the screen
 
-```
+```php
 $grid->fixHeader();
 ```
 
 #### Disable the create button
 
-```
+```php
 $grid->disableCreateButton();
 ```
 
 #### Disable Pagination
 
-```
+```php
 $grid->disablePagination();
 ```
 
 #### Disable data filter
 
-```
+```php
 $grid->disableFilter();
 ```
 
 #### Disable the export button
 
-```
+```php
 $grid->disableExport();
 ```
 
 #### Disable row selector
 
-```
+```php
 $grid->disableRowSelector();
 ```
 
 #### Disable row actions
 
-```
+```php
 $grid->disableActions();
 ```
 
 #### Disable column selector
 
-```
+```php
 $grid->disableColumnSelector();
 ```
 
 #### Set options for perPage selector
 
-```
+```php
 $grid->perPages([10, 20, 30, 40, 50]);
 ```
 
@@ -200,7 +200,7 @@ $grid->perPages([10, 20, 30, 40, 50]);
 
 The `users` table and the `profiles` table are generated one-to-one relation through the `profiles.user_id` field.
 
-```
+```text
 uers
     id      - integer
     name    - string
@@ -215,7 +215,7 @@ profiles
 
 The corresponding data model are:
 
-```
+```php
 class User extends Model
 {
     public function profile()
@@ -235,7 +235,7 @@ class Profile extends Model
 
 You can associate them in a grid with the following code:
 
-```
+```php
 $grid = new Grid(new User);
 
 $grid->id('ID')->sortable();
@@ -258,7 +258,7 @@ $grid->updated_at();
 
 The `posts` and `comments` tables generate a one-to-many association via the `comments.post_id` field
 
-```
+```text
 posts
     id      - integer
     title   - string
@@ -272,7 +272,7 @@ comments
 
 The corresponding data model are:
 
-```
+```php
 class Post extends Model
 {
     public function comments()
@@ -292,7 +292,7 @@ class Comment extends Model
 
 You can associate them in a grid with the following code:
 
-```
+```php
 $grid = new Grid(new Post);
 
 $grid->column('id', 'id')->sortable();
@@ -307,7 +307,7 @@ $grid->column('comments', 'Comments count')->display(function ($comments) {
 return $grid;
 ```
 
-```
+```php
 $grid = new Grid(new Comment);
 $grid->column('id');
 $grid->column('post.title');
@@ -320,7 +320,7 @@ return $grid;
 
 The `users` and`roles` tables produce a many-to-many relationship through the pivot table `role_user`
 
-```
+```text
 users
     id       - integer
     username - string
@@ -339,7 +339,7 @@ role_users
 
 The corresponding data model are:
 
-```
+```php
 class User extends Model
 {
     public function roles()
@@ -359,7 +359,7 @@ class Role extends Model
 
 You can associate them in a grid with the following code:
 
-```
+```php
 $grid = new Grid(new User);
 
 $grid->id('ID')->sortable();

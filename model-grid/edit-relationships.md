@@ -4,7 +4,7 @@
 
 To manage relationships directly in the grid view you first need to make a `Selectable`.
 
-```
+```php
 <?php
 
 namespace App\Admin\Selectable;
@@ -70,7 +70,7 @@ In the list selection class, the `$model` attribute is used to specify the model
 
 Here is how to use use this Selectable in combination with the belongsTo method:
 
-```
+```php
 use App\Admin\Selectable\UsersSelect;
 
 $grid->column('user_id','Project Owner')
@@ -85,7 +85,7 @@ Use `belongsToMany` method instead of `multipleSelect` to select many-to-many re
 
 Take the following project table and user table as examples, each project has a belongs to multiple relation with users (collaborators)
 
-```
+```text
 projects
     id-integer
     title-string
@@ -105,7 +105,7 @@ project_user
 
 model:
 
-```
+```php
 class Project extends Model
 {
     public function collaborators()
@@ -121,7 +121,7 @@ class User extends Model
 
 Grid part:
 
-```
+```php
 use App\Admin\Selectable\UsersSelect;
 
 $grid->column('collaborators','Collaborators')

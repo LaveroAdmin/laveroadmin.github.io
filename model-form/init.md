@@ -4,7 +4,7 @@ With the initial setting function of the form you can set the properties of the 
 
 For example, if you need to disable some operations in all forms, you can add the following code in `app/Admin/bootstrap.php`:
 
-```
+```php
 Form::init(function (Form $form) {
 
     $form->disableEditingCheck();

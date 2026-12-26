@@ -4,7 +4,7 @@
 
 The model form supports data processing related to multiple models such as one-to-one, one-to-many, and many-to-many. Please use lowercase relation functions in your models for example:
 
-```
+```text
 // Structure
 pages
     id-integer
@@ -35,7 +35,7 @@ $form->textarea('pageinfo.info', __('Page info'));
 
 The `users` table and the `profiles` table are associated one-to-one with the `profiles.user_id` field
 
-```
+```text
 users
     id-integer
     name-string
@@ -50,7 +50,7 @@ profiles
 
 The corresponding data model is:
 
-```
+```php
 class User extends Model
 {
     public function profile()
@@ -72,7 +72,7 @@ class Profile extends Model
 
 The following code can directly edit the age and gender fields in the profile of the associated model in the form of the User model
 
-```
+```php
 $form = new Form(new User);
 
 $form->text('name');
@@ -87,7 +87,7 @@ $form->text('profile.gender');
 
 Similarly, the reverse relationship can also directly edit the data in the attribution model `User` in the form of the `Profile` model
 
-```
+```php
 $form = new Form(new Profile);
 
 $form->text('age');
@@ -108,7 +108,7 @@ The usage method of `MorphOne` association is the same as the above `HasOne` and
 
 Two of `painters` and `paintings` establish a one-to-many relationship through `painter_id`:
 
-```
+```text
 painters
   id-integer
   username-string
@@ -124,7 +124,7 @@ paintings
 
 The model of the table is:
 
-```
+```php
 class Painter extends Model
 {
     public function paintings()
@@ -144,7 +144,7 @@ class Painting extends Model
 
 Use the following form to build the code to edit the main table and field fields:
 
-```
+```php
 // Subtable fields
 $form->hasMany('paintings', function (Form\NestedForm $form) {
     $form->text('title');
@@ -171,7 +171,7 @@ The use of polymorphic relation is to re-use one table structure that hold relat
 
 `posts` and `pages` in relation to `comments`. So the comments table contains both comments for posts and pages. The data is for this is being stored in commentable\_id & commentable\_type fields automaticly.
 
-```
+```text
 posts
   id-integer
   content-text
@@ -189,7 +189,7 @@ comments
 
 The models are as following:
 
-```
+```php
 class Post extends Model
 {
     public function comments()
@@ -217,7 +217,7 @@ class Comment extends Model
 
 Use the following form to build the code to edit the field in either the PageController of PostController:
 
-```
+```php
 $form->morphMany('comments', function (Form\NestedForm $form) {
     $form->textarea('body');
 });
@@ -240,7 +240,7 @@ HasMany with Resourceable also know as Linked resources can be used to... ADD FU
 
 The `users` table and the `roles` table are related through the middle table `role_user` many-to-many, a user can have multiple roles, and a role can also belong to multiple users
 
-```
+```text
 users
     id-integer
     name-string
@@ -256,7 +256,7 @@ role_user
 
 The corresponding data model is:
 
-```
+```php
 class User extends Model
 {
     public function roles()
@@ -278,7 +278,7 @@ Then there are two components `multipleSelect` and `checkbox` which support the 
 
 For example, select the role in the user's form:
 
-```
+```php
 $form = new Form(new User);
 
 $form->multipleSelect('roles','Role')->options(Role::all()->pluck('name','id'));
@@ -286,7 +286,7 @@ $form->multipleSelect('roles','Role')->options(Role::all()->pluck('name','id'));
 
 Or select the user in the role form:
 
-```
+```php
 $form = new Form(new Role);
 
 $form->multipleSelect('users','User')->options(User::all()->pluck('name','id'));
@@ -294,7 +294,7 @@ $form->multipleSelect('users','User')->options(User::all()->pluck('name','id'));
 
 The same usage of `checkbox`:
 
-```
+```php
 $form = new Form(new User);
 
 $form->checkbox('roles','role')->options(Role::all()->pluck('name','id'));
@@ -306,7 +306,7 @@ The attribution relationship selection lets easely select related elements.
 
 Take the following article table and user table as examples, each article belongs to a user (author)
 
-```
+```text
 page
     id-integer
     user_id-integer
@@ -322,7 +322,7 @@ users
 
 model:
 
-```
+```php
 class Article extends Model
 {
     public function author()
@@ -338,7 +338,7 @@ class User extends Model
 
 If you want to select the user in the form of the page, you can use the `select` component
 
-```
+```php
 $form->select('author_id')->options(User::all()->pluck('name','id'));
 ```
 
@@ -352,7 +352,7 @@ Also use the table structure and model in the above example, using the following
 
 First define the list selection class:
 
-```
+```php
 <?php
 
 namespace App\Admin\Selectable;
@@ -387,7 +387,7 @@ The `make` method is used to build the list, please refer to [model-grid documen
 
 Here is how to use it in the form:
 
-```
+```php
 use App\Admin\Selectable\UsersSelect;
 
 $form->belongsTo('user_id', UsersSelect::class,'Author');
@@ -403,7 +403,7 @@ Use `belongsToMany` method instead of `multipleSelect` to select many-to-many re
 
 Take the following project table and user table as examples, each project has a belongs to multiple relation with users (collaborators)
 
-```
+```text
 projects
     id-integer
     title-string
@@ -423,7 +423,7 @@ project_user
 
 model:
 
-```
+```php
 class Project extends Model
 {
     public function collaborators()
@@ -439,7 +439,7 @@ class User extends Model
 
 Here is how to use it in the form:
 
-```
+```php
 // Select the class using the list defined in the example above
 use App\Admin\Selectable\UsersSelect;
 
@@ -454,7 +454,7 @@ The effect is as follows:
 
 As long as the attribution selector is used in the form, it can also be used in the list page to achieve in-line editing
 
-```
+```php
 // Select the class using the list defined in the example above
 use App\Admin\Selectable\UsersSelect;
 
@@ -467,7 +467,7 @@ $grid->column('collaborators','Collaborators')
 
 Note that when used in a list, **its recommanded** to add a `display` method to the list selection class `App\Admin\Selectable\Users` to define the display of these two columns in the list:
 
-```
+```php
 class UsersSelect extends Selectable
 {
     ...

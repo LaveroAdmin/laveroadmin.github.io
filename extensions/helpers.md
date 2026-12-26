@@ -1,43 +1,49 @@
 # Helpers
 
-Added support for developers, available in development to help improve efficiency, currently providing `scaffolding`, `database command line` and `artisan command line`three tools, if there are better other utilities The idea of welcome to provide advice.
+Developer utilities for LaveroAdmin providing a **Scaffold** generator, **Database terminal**, **Artisan terminal**, and **Route list** inspector.
 
-Installation:
+## Installation
 
-```
+```bash
 composer require laveroadmin/helpers
-
 php artisan admin:import helpers
 ```
 
-> Part of the function of the tool will create or delete files in the project, there may be some file or directory permissions errors, the problem needs to be resolved. Another part of the database and artisan command can not be used in the web environment.
+> [!NOTE]
+> Some tools create or modify files in your project (make sure directory permissions allow writes). Certain interactive console commands cannot run inside a web request.
 
 ## Scaffold
 
-This Tool can help you build controller, model, migrate files, and run migration files. access by visit `http://localhost/admin/helpers/scaffold`.
+Generate controllers, models, migrations, and optionally run migrations from `http://localhost/admin/helpers/scaffold`. The primary key field is generated automatically.
 
-Which set the migration table structure, the primary key field is automatically generated do not need to fill out.
+## Database Terminal
 
-> **Preview:** *Scaffold*
+Run database queries directly from `http://localhost/admin/helpers/terminal/database` (supports `mysql`, `mongodb`, and `redis`). Switch the active connection in the top-right corner and enter a query in the terminal input.
 
-## Database command line
+## Artisan Terminal
 
-Database command line tool for web integration,Currently supports `mysql`,`mongodb` and `redis`,access by visit `http://localhost/admin/helpers/terminal/database`.
+Run Laravel Artisan commands from `http://localhost/admin/helpers/terminal/artisan`.
 
-Change the database connection in the upper right corner, and then in the bottom of the input box to enter the corresponding database query and then enter, you can get the query results:
+### Blocked Artisan Commands
 
-> **Preview:** *Database*
+By default, destructive or long-running Artisan commands are blocked for safety. You can customize this list in `config/admin.php`:
 
-The use of the database and the operation of the database is consistent, you can run the selected database support query.
+```php
+'extensions' => [
+    'helpers' => [
+        'blocked_artisan_commands' => [
+            'tinker',
+            'db:wipe',
+            'migrate:fresh',
+            'migrate:reset',
+            'down',
+            'env:encrypt',
+            'key:generate',
+        ],
+    ],
+],
+```
 
-## Artisan command line
+## Route List
 
-Web version of `Laravel`'s `artisan` command line,you can run artisan commands in it,access it by visit `http://localhost/admin/helpers/terminal/artisan`.
-
-> **Preview:** *Artisan*
-
-## Route list
-
-This tool can use more intuitive to show all the routes, including uri, http methods and middleware, and also you can query routes. access it by visit`http://localhost/admin/helpers/routes`.
-
-> **Preview:** *Routes*
+Inspect and filter all registered application routes (URI, HTTP methods, name, action, and middleware) at `http://localhost/admin/helpers/routes`.

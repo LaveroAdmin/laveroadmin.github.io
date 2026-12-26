@@ -6,7 +6,7 @@ Use `chartjs` for example, first download [chartjs](http://chartjs.org/ "http://
 
 Then import the component in `app/Admin/bootstrap.php`:
 
-```
+```php
 use LaveroAdmin\Admin\Facades\Admin;
 
 Admin::js('/vendor/chartjs/dist/Chart.min.js');
@@ -14,7 +14,7 @@ Admin::js('/vendor/chartjs/dist/Chart.min.js');
 
 Create a new view file `resources/views/admin/charts/bar.blade.php`
 
-```
+```html
 <canvas id="myChart" width="400" height="400" style="max-height:400px;"></canvas>
 <script>
 (function () {
@@ -59,7 +59,7 @@ Create a new view file `resources/views/admin/charts/bar.blade.php`
 
 And then you can introduce this chart view anywhere on the page:
 
-```
+```php
 public function index()
 {
     return Admin::content(function (Content $content) {

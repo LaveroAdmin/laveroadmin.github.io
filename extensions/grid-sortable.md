@@ -6,7 +6,7 @@ This extension can help you sort by dragging the rows of the data list, the fron
 
 ## Installation
 
-```
+```bash
 composer require laveroadmin/grid-sortable
 ```
 
@@ -14,7 +14,7 @@ composer require laveroadmin/grid-sortable
 
 Define your model
 
-```
+```php
 <?php
 
 use Illuminate\Database\Eloquent\Model;
@@ -34,7 +34,7 @@ class MyModel extends Model implements Sortable
 
 Use in grid
 
-```
+```php
 $grid = new Grid(new MyModel);
 
 $grid->sortable();
@@ -46,7 +46,7 @@ This will add a column to the grid. After dragging one row, a `Save order` butto
 
 The default text for the button is `Save order`. If you use an other language, such as Simplified Chinese, you can add a translation to the `resources/lang/zh-CN.json` file.
 
-```
+```json
 {
     "Save order": "保存排序"
 }

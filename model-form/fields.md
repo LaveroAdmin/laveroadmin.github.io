@@ -6,13 +6,13 @@ There are a lots of form components built into the `model-form` to help you quic
 
 ### Set the value
 
-```
+```php
 $form->text('columnName','fieldLabel')->value('text...');
 ```
 
 ### Set default value
 
-```
+```php
 $form->text('columnName')->default('text...');
 
 // also accepts a closure function
@@ -25,7 +25,7 @@ $form->text('columnName')->default(function ($form){
 
 Sets the value to this value when storing an empty value in the database
 
-```
+```php
 $form->text('columnName')->defaultOnEmpty('value_for_db');
 
 // also accepts a closure function
@@ -36,13 +36,13 @@ $form->text('columnName')->defaultOnEmpty(function ($form){
 
 ### Set help message
 
-```
+```php
 $form->text('columnName')->help('help...');
 ```
 
 ### Set attributes of field element
 
-```
+```php
 $form->text('columnName')->attribute(['data-title' => 'title...']);
 
 $form->text('columnName')->attribute('data-title', 'title...');
@@ -50,37 +50,37 @@ $form->text('columnName')->attribute('data-title', 'title...');
 
 ### Set placeholder
 
-```
+```php
 $form->text('columnName')->placeholder('Please input...');
 ```
 
 ### Set required
 
-```
+```php
 $form->text('columnName')->required();
 ```
 
 ### Setting pattern
 
-```
+```php
 $form->text('columnName')->pattern('[A-z]{3}');
 ```
 
 ### Setting readonly
 
-```
+```php
 $form->text('columnName')->readonly();
 ```
 
 since: v1.0.23 now also accecepts false to turn readonly off.
 
-```
+```php
 $form->text('columnName')->readonly($boolean);
 ```
 
 Can be nicely used in combination with the default/value for settings values from the query string
 
-```
+```php
 $form
     ->number('comment_id', __('Comment id'))
     ->default((request()->comment_id ?? ''))
@@ -89,7 +89,7 @@ $form
 
 ### Setting disable
 
-```
+```php
 $form->text('columnName')->disable();
 ```
 
@@ -97,13 +97,13 @@ $form->text('columnName')->disable();
 
 since: v1.0.23
 
-```
+```php
 $form->text('columnName')->disabled($boolean);
 ```
 
 ### Setting autofocus
 
-```
+```php
 $form->text('columnName')->autofocus();
 ```
 
@@ -111,7 +111,7 @@ $form->text('columnName')->autofocus();
 
 Creates as page wide section title for the field label
 
-```
+```php
 $form->text('columnName')->showAsSection();
 ```
 
@@ -119,7 +119,7 @@ $form->text('columnName')->showAsSection();
 
 If the form contains too many fields, will lead to form page is too long, in which case you can use the tab to separate the form:
 
-```
+```php
 $form->tab('Basic info', function ($form) {
 
     $form->text('title');
@@ -146,7 +146,7 @@ $form->tab('Basic info', function ($form) {
 
 > **Preview:** *Text*
 
-```
+```php
 $form->text($column, [$label]);
 
 // Add a submission validation rule
@@ -166,7 +166,7 @@ $form->text('code')->inputmask(['mask' => '99-9999999']);
 
 > **Preview:** *Textarea*
 
-```
+```php
 $form->textarea('column','label')->rows(10);
 ```
 
@@ -176,7 +176,7 @@ Inline
 
 > **Preview:** *Radio*
 
-```
+```php
 $form->radio('column','label')->options(['1' => 'Option 1', '2' => 'Option 2','3' => 'Option 3'])->default('1');
 ```
 
@@ -184,7 +184,7 @@ Stacked
 
 > **Preview:** *Radio stacked*
 
-```
+```php
 $form->radio('column','label')->options(['1' => 'Option 1', '2' => 'Option 2','3' => 'Option 3'])->default('1')->stacked();
 ```
 
@@ -196,7 +196,7 @@ $form->radio('column','label')->options(['1' => 'Option 1', '2' => 'Option 2','3
 
 The `options()` method is used to set options:
 
-```
+```php
 $form->checkbox('column','label')->options([1 => 'foo', 2 => 'bar', 'val' => 'Option name']);
 
 $form->checkbox('column','label')->options([1 => 'foo', 2 => 'bar', 'val' => 'Option name'])->stacked();
@@ -211,19 +211,19 @@ $form->checkbox('column','label')->options(function () {
 
 > **Preview:** *Select*
 
-```
+```php
 $form->select('column','label')->options([1 => 'foo', 2 => 'bar', 'val' => 'Option name']);
 ```
 
 Using a related model (don't use with large datasets, then use ajax)
 
-```
+```php
 $form->select('relation_id', __("relation label"))->options(ModelName::all()->pluck('title', 'id'));
 ```
 
 If have too many options, you can load option by ajax:
 
-```
+```php
 $form->select('user_id')->options(function ($id) {
     $user = User::find($id);
 
@@ -235,7 +235,7 @@ $form->select('user_id')->options(function ($id) {
 
 The controller method for api `/admin/api/users` is:
 
-```
+```php
 use App\Models\User;
 use Illuminate\Support\Facades\Request;
 ...
@@ -248,7 +248,7 @@ public function users(Request $request)
 
 The json returned from api `/admin/api/users`:
 
-```
+```json
 [
     {"id":1,"text":"User 1"},
     {"id":2,"text":"User 2"},
@@ -261,7 +261,7 @@ The json returned from api `/admin/api/users`:
 
 `select` component supports one-way linkage of parent-child relationship:
 
-```
+```php
 $form->select('province')->options(...)->load('city', '/api/city');
 
 $form->select('city');
@@ -269,7 +269,7 @@ $form->select('city');
 
 Where `load('city', '/api/city');` means that, after the current select option is changed, the current option will call the api `/api/city` via the argument`q` api returns the data to fill the options for the city selection box, where api `/api/city` returns the data format that must match:
 
-```
+```json
 [
     {"id": 1,"text": "foo"},
     {"id": 2,"text": "bar"},
@@ -279,7 +279,7 @@ Where `load('city', '/api/city');` means that, after the current select option i
 
 The code for the controller action is as follows:
 
-```
+```php
 public function city(Request $request)
 {
     $provinceId = $request->get('q');
@@ -291,13 +291,13 @@ public function city(Request $request)
 
 > **Preview:** *Multipleselect*
 
-```
+```php
 $form->multipleSelect('column','label')->options([1 => 'foo', 2 => 'bar', 'val' => 'Option name', 'two' => 'Option Two']);
 ```
 
 You can store value of multiple select in two ways, one is `many-to-many` relation.
 
-```
+```php
 class Post extends Models
 {
     public function tags()
@@ -313,7 +313,7 @@ The second is to store the option array into a single field. If the field is a s
 
 For example, the field `tags` is stored as a string and separated by a comma `,`, then its accessors and modifiers are defined as follows:
 
-```
+```php
 class Post extends Model
 
     public function getTagsAttribute($value)
@@ -330,7 +330,7 @@ class Post extends Model
 
 If have too many options, you can load option by ajax
 
-```
+```php
 $form->select('user_id')->options(function ($ids) {
     // please note that the options have a different format as the ajax result.
     return User::find($ids)->pluck("name","id");
@@ -339,7 +339,7 @@ $form->select('user_id')->options(function ($ids) {
 
 The controller method for api `/admin/api/users` is:
 
-```
+```php
 public function users(Request $request)
 {
     $q = $request->get('q');
@@ -354,7 +354,7 @@ public function users(Request $request)
 
 The usage is as same as mutipleSelect.
 
-```
+```php
 $form->listbox('column','label')->options([1 => 'foo', 2 => 'bar', 'val' => 'Option name']);
 
 // Set height
@@ -365,7 +365,7 @@ $form->listbox('column','label')->height(200);
 
 > **Preview:** *Email*
 
-```
+```php
 $form->email('column','label');
 ```
 
@@ -373,7 +373,7 @@ $form->email('column','label');
 
 > **Preview:** *Password*
 
-```
+```php
 $form->password('column','label');
 
 // added in V1.0.19
@@ -387,7 +387,7 @@ Please note that passwords in this field are **not secure** by default
 
 > **Preview:** *Url*
 
-```
+```php
 $form->url('column','label');
 ```
 
@@ -395,7 +395,7 @@ $form->url('column','label');
 
 > **Preview:** *Ip*
 
-```
+```php
 $form->ip('column','label');
 ```
 
@@ -403,7 +403,7 @@ $form->ip('column','label');
 
 > **Preview:** *Phonenumber*
 
-```
+```php
 $form->phonenumber('column','label')->options(['mask' => '999 9999 9999']);
 ```
 
@@ -411,7 +411,7 @@ $form->phonenumber('column','label')->options(['mask' => '999 9999 9999']);
 
 > **Preview:** *Color*
 
-```
+```php
 $form->color('title', 'color')->default('#ccc')->alpha(false)->format('hex');
 //format can be: hex / rgb / hsl / mixed
 // or use options:
@@ -424,7 +424,7 @@ $form->color('title', 'color')->options(["alpha"=>false,"format"=>"hex]);
 Date & time inputs are based on the [FlatPickr](https://flatpickr.js.org/ "https://flatpickr.js.org/") with a bit of custom styling.
 Take a look at the options: [https://flatpickr.js.org/options/](https://flatpickr.js.org/options/ "https://flatpickr.js.org/options/") to see what settings can be passed with the `->options({})` function
 
-```
+```php
 $form->time('column','label')->options({'format':'HH:mm:ss'});
 $form->date('column','label')->options({'enableTime':false});
 ```
@@ -433,7 +433,7 @@ $form->date('column','label')->options({'enableTime':false});
 
 > **Preview:** *Time*
 
-```
+```php
 $form->time('column','label');
 
 // Set the time format, more formats reference http://momentjs.com/docs/#/displaying/format/
@@ -444,7 +444,7 @@ $form->time('column','label')->format('HH:mm:ss');
 
 > **Preview:** *Date*
 
-```
+```php
 $form->date('column','label');
 
 // Date format setting, more format please see http://momentjs.com/docs/#/displaying/format/
@@ -456,7 +456,7 @@ $form->date('column','label')->format('d-m-Y');
 
 > **Preview:** *Datetime*
 
-```
+```php
 $form->datetime('column','label');
 
 // Set the date format, more format reference http://momentjs.com/docs/#/displaying/format/
@@ -469,7 +469,7 @@ $form->datetime('column','label')->format('YYYY-MM-DD HH:mm:ss');
 
 `$startTime`、`$endTime`is the start and end time fields:
 
-```
+```php
 $form->timeRange($startTime, $endTime, 'Time Range');
 ```
 
@@ -479,7 +479,7 @@ $form->timeRange($startTime, $endTime, 'Time Range');
 
 `$startDate`、`$endDate`is the start and end date fields:
 
-```
+```php
 $form->dateRange($startDate, $endDate, 'Date Range');
 ```
 
@@ -489,13 +489,13 @@ $form->dateRange($startDate, $endDate, 'Date Range');
 
 `$startDateTime`、`$endDateTime` is the start and end datetime fields:
 
-```
+```php
 $form->datetimeRange($startDateTime, $endDateTime, 'DateTime Range');
 ```
 
 ## Currency input
 
-```
+```php
 $form->currency('column','label');
 
 // set the unit symbol
@@ -504,7 +504,7 @@ $form->currency('column','label')->symbol('￥');
 
 ## Number input
 
-```
+```php
 $form->number('column','label');
 
 // set max value
@@ -516,7 +516,7 @@ $form->number('column','label')->min(10);
 
 ## Rate input
 
-```
+```php
 $form->rate('column','label');
 ```
 
@@ -524,7 +524,7 @@ $form->rate('column','label');
 
 Can be used to select the type of digital fields, such as age:
 
-```
+```php
 $form->slider('column','label')->attributes(['max' => 100, 'min' => 1, 'step' => 1]);
 ```
 
@@ -540,7 +540,7 @@ The rich text editing components are maintained outside this project, you can ac
 
 ## Hidden field
 
-```
+```php
 $form->hidden($column);
 ```
 
@@ -550,7 +550,7 @@ $form->hidden($column);
 
 `On` and `Off` pairs of switches with the values `1` and`0`:
 
-```
+```php
 $form->switch('column','label');
 ```
 
@@ -562,7 +562,7 @@ The map field refers to the network resource, and if there is a problem with the
 
 Used to select the latitude and longitude, provide 2 table columns for this field.
 
-```
+```php
 $form->map('column_latitude', 'column_longitude', 'label');
 
 // set default lat lng
@@ -583,13 +583,13 @@ $form->map('column_latitude', 'column_longitude', 'label')->default([
 
 Only display the fields and without any action:
 
-```
+```php
 $form->display('column','label');
 ```
 
 ## Divider
 
-```
+```php
 $form->divider();
 
 // OR
@@ -601,7 +601,7 @@ $form->divider('Title');
 
 insert html,the argument passed in could be objects which impletements `Htmlable`、`Renderable`, or has method `__toString()`
 
-```
+```php
 $form->html('html contents');
 ```
 
@@ -611,7 +611,7 @@ $form->html('html contents');
 
 Insert the comma (,) separated string `tags`
 
-```
+```php
 $form->tags('column','label');
 ```
 
@@ -621,7 +621,7 @@ $form->tags('column','label');
 
 Select the `font-awesome` icon.
 
-```
+```php
 $form->icon('column','label');
 ```
 
@@ -629,6 +629,6 @@ $form->icon('column','label');
 
 > **Preview:** *Timezone*
 
-```
+```php
 $form->timezone('conlumn','label');
 ```

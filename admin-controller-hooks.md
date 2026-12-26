@@ -12,7 +12,7 @@ There are 3 available hooks for the admin controller:
 
 You can use them like this:
 
-```
+```php
 <?php
 
 namespace App\Admin\Controllers;
@@ -57,7 +57,7 @@ class PageController extends AdminController
 
 The thrait below with add the duration of the form editing and the saved model to a log file. Now it becomes really easy to use functionality on other AdminControllers as we. But this functionality can me used for a wide varity of cases.
 
-```
+```php
 <?php
 
 namespace App\Admin\Controllers;
@@ -83,7 +83,7 @@ class PageController extends AdminController
 
 App/Admin/Traits/HookExample.php
 
-```
+```php
 <?php
 
 namespace App\Admin\Traits;

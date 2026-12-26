@@ -6,7 +6,7 @@
 
 Use the `php artisan admin` command to display the current version of `LaveroAdmin` and list all available admin commands.
 
-```
+```bash
 $ php artisan admin
 
 LaveroAdmin version 1.0
@@ -35,7 +35,7 @@ Available commands:
 
 This command is used to create the admin controller, passing in a model, it will build the required code of the three `grid`, `form` and `show` pages according to the fields of the model corresponding table.
 
-```
+```bash
 $ php artisan admin:make \\App\\Models\\Post
 
 //with controller name
@@ -55,7 +55,7 @@ If you add the option `--output` or `-O`, the code will be printed without creat
 
 These two commands are used to install and uninstall the LaveroAdmin package, where `admin:install` will create several files or directories in the project.
 
-```
+```text
 .
 ├── app/Admin/
 ├── config/admin.php
@@ -73,7 +73,7 @@ Running `artisan admin:uninstall` will delete these files or directories
 
 This command is used to create an admin user. After filling in the username and password interactively and selecting the role, a user can be created.
 
-```
+```bash
 $ php artisan admin:create-user
 
  Please enter a username to login:
@@ -84,7 +84,7 @@ $ php artisan admin:create-user
 
 This command is used to reset the password for the specified user and operate according to the prompt of the command.
 
-```
+```bash
 $ php artisan admin:reset-password
 
  Please enter a username who needs to reset his password:

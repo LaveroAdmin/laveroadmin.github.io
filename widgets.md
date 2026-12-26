@@ -4,7 +4,7 @@
 
 `LaveroAdmin\Admin\Widgets\Box` used to generate box components:
 
-```
+```php
 use LaveroAdmin\Admin\Widgets\Box;
 
 $box = new Box('Box Title', 'Box content', 'Box footer');
@@ -30,7 +30,7 @@ The `$content` parameter is the content element of the Box, which can be either 
 
 `LaveroAdmin\Admin\Widgets\Collapse` class used to generate folding components:
 
-```
+```php
 use LaveroAdmin\Admin\Widgets\Collapse;
 
 $collapse = new Collapse();
@@ -48,7 +48,7 @@ The `Collapse::add($title, $content)` method is used to add a collapsed item to 
 
 `LaveroAdmin\Admin\Widgets\Form` class is used to quickly build a form：
 
-```
+```php
 $form = new Form();
 
 $form->action('example');
@@ -78,7 +78,7 @@ echo $form->render();
 
 The `LaveroAdmin\Admin\Widgets\InfoBox` class is used to generate the information presentation block:
 
-```
+```php
 use LaveroAdmin\Admin\Widgets\InfoBox;
 
 $infoBox = new InfoBox('New Users', 'users', 'success', '/admin/users', '1024');
@@ -102,7 +102,7 @@ Refer to the section on the `InfoBox` in the`index()`method of the home page lay
 
 The `LaveroAdmin\Admin\Widgets\Tab` class is used to generate the tab components:
 
-```
+```php
 use LaveroAdmin\Admin\Widgets\Tab;
 
 $tab = new Tab();
@@ -120,7 +120,7 @@ The `Tab::ad ($title, $content)` method is used to add a tab, `$title` for the o
 
 `LaveroAdmin\Admin\Widgets\Table` class is used to generate forms：
 
-```
+```php
 use LaveroAdmin\Admin\Widgets\Table;
 
 // table 1
