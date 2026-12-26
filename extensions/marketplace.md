@@ -28,7 +28,7 @@ Open `http://localhost/admin/marketplace`.
 - **Extensions Catalog**: Filter by category (*Tools*, *Content*, *System*, *Security*), repository source, or search by keywords.
 - **Installed Status**: Track installed versions of packages and identify missing extensions.
 - **Interactive Actions**:
-  - One-click Install, Update, and Remove via Composer CLI (when `proc_open` is available) **or** pure-PHP ZIP archive extraction (`storage/app/lavero-extensions`) on shared hosting without Composer.
+  - One-click Install, Update, and Remove via Composer CLI (when `proc_open` is available) **or** pure-PHP ZIP extraction on shared hosting without Composer. ZIP packages are written to `app/Admin/Extensions` (`config('admin.extension_dir')`). If that directory cannot be created or written, installation falls back to `storage/app/lavero-extensions`. Copies already stored in either directory are loaded on boot; the next update moves a storage copy into `app/Admin/Extensions` when that directory is writable.
   - Upload `.zip` extension archives directly from the Marketplace UI.
   - Automatic version comparison (`Update to vX.Y.Z` badge when a newer version is available).
   - Re-import assets and migrations (`migrate --force` + `admin:import`).

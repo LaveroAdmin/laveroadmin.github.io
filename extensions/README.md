@@ -14,7 +14,7 @@ LaveroAdmin features a rich, plug-and-play extension ecosystem. Extensions allow
 | **Marketplace** | `laveroadmin/marketplace` | Extension marketplace & lifecycle manager | [Read docs](marketplace.md) |
 | **Queue Manager** | `laveroadmin/queue-manager` | Queue monitoring, failed jobs retry/forget, and batch tracking | [Read docs](queue-manager.md) |
 | **Activity Log** | `laveroadmin/activity-log` | Audit trail and user action history powered by Spatie Activitylog | [Read docs](activity-log.md) |
-| **Translations** | `laveroadmin/translations` | Dual-column editor for PHP and JSON localization files | [Read docs](translations.md) |
+| **Translations** | `laveroadmin/translations` | Unified PHP/JSON lang files editor and multilingual Eloquent content manager (migration generator, single-switcher Form Builder UI, Grid integration, fallback, Content Locales UI, SEO) | [Read docs](translations.md) |
 | **Media Manager** | `laveroadmin/media-manager` | File explorer and media manager for storage disks | [Read docs](media-manager.md) |
 | **Config Manager** | `laveroadmin/config` | Dynamic settings form builder and key-value configuration manager stored in database | [Read docs](config.md) |
 | **Scheduling** | `laveroadmin/scheduling` | Crontab and scheduled tasks manager and inspector | [Read docs](scheduling.md) |
@@ -38,7 +38,7 @@ LaveroAdmin features a rich, plug-and-play extension ecosystem. Extensions allow
 ### Option A: Via Marketplace (Recommended)
 
 When you install an extension through **Marketplace** (`Admin -> Marketplace`), it **automatically**:
-1. Downloads and installs the package (via Composer or ZIP archive).
+1. Downloads and installs the package (via Composer, or as a ZIP into `app/Admin/Extensions`, falling back to `storage/app/lavero-extensions` when that directory is not writable).
 2. Runs `php artisan migrate --force` to create extension database tables.
 3. Runs `php artisan admin:import <extension-name>` to register admin menu items and permissions.
 
@@ -61,7 +61,7 @@ php artisan admin:import <extension-name>
 | **Plug & Play (No extra steps)** | `cache-manager`, `config`, `forms`, `helpers`, `log-viewer`, `mail-log`, `marketplace`, `notifications`, `scheduling`, `translations` | Works immediately — open the new item in the admin sidebar. |
 | **One-time publish / Artisan step** | `backup`, `activity-log`, `media-manager`, `queue-manager`, `sessions` | `backup`: publish `spatie/laravel-backup` config; `activity-log`: publish Spatie migrations & `migrate`; `media-manager`: ensure `storage:link`; `queue-manager`: create `failed_jobs` / `job_batches` tables if missing; `sessions`: set `SESSION_DRIVER=database` for remote revocation. |
 | **Register Middleware / Handler** | `seo`, `wafu`, `reporter` | `seo`: append `SeoMiddleware` (or `RedirectMiddleware`) to `web` middleware and add `@seoMeta` in layout `<head>`; `wafu`: append `WafuMiddleware` (optional `vendor:publish --tag=wafu-config`); `reporter`: call `Reporter::report($e)` in your exception handler. |
-| **Use in Forms / Grids / Blade** | `ckeditor`, `tiptap`, `grid-sortable`, `menus` | Call `$form->ckeditor('field')`, `$form->tiptap('field')`, `$grid->sortable()`, or `site_menu('header')` in your controllers/views. |
+| **Use in Forms / Grids / Blade** | `ckeditor`, `tiptap`, `grid-sortable`, `menus`, `translations` | Call `$form->ckeditor('field')`, `$form->tiptap('field')`, `$grid->sortable()`, `site_menu('header')`, or `$form->text('title')->translatable()` / `$form->translatable(...)` in your controllers/views. |
 
 ---
 

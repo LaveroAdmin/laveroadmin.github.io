@@ -14,11 +14,12 @@ php artisan admin:import wafu
 ## Features
 
 - **Security Events (`wafu/events`)**: View and filter detected security events in real-time, inspect suspicious payloads, attack types (SQLi, XSS, Path Traversal, Bot scanners), and HTTP headers. Create **IP blocks**, **IP whitelists**, or **Route exclusions** directly from the events log or event detail page.
+- **Attacker Journal (`wafu/journal`)**: Browse follow-up requests stored in the database. The same block, whitelist, and route-exclusion actions are available on each row.
 - **Blocked IPs (`wafu/blocks`)**: Manage actively blocked IP addresses, view block expiration times, unblock IPs with a single click, or manually add IP blocks with custom durations and reasons.
 - **WAF Settings (`wafu/settings`)**:
   - Master switch, operating mode (`enforce` / `report`), **Automatic IP Blocking** (ban IP after `N` blocked violations within `M` minutes, default `5` in `10` min), trusted proxies, **IP Whitelist**, **Excluded Routes** (with `*` wildcards), **Ignored Input Fields**, and **Redacted Log Fields** (passwords and CSRF tokens are always excluded from inspection and masked as `[REDACTED]` in logs).
   - **Inspection limits** (`max_bytes`, `max_items`, `max_depth`, PCRE match/depth). Oversized input is blocked. A remote ruleset cannot change these bounds.
-  - **Attacker journal**: after a protection module matches, later requests from that client are written to Security Events (`access_log` / `follow`) for a configurable number of minutes.
+  - **Attacker journal** (`wafu/journal`): after a protection module matches, that client is recorded for a configurable number of minutes. Choose **Database** to browse the rows in the admin, or **Laravel log** to write them to the default log channel, or to a named channel such as `daily`. The journal is not appended to a file. Run `php artisan migrate` to create `wafu_journals`. The menu item is added on the next admin request for existing installs.
   - **Remote rules**: enable a signed ruleset URL, choose `remote_wins` or `local_wins`, and press **Update remote rules** to download it immediately. The button saves the form first. A failed download keeps the previous verified cache. Private and loopback URLs are rejected.
   - Per-module rule configuration: enable/disable modules (including HTTP method allowlist and URI allow/deny), set action (`block` 403 / `challenge` 429 / `log`), inspection targets (`query`, `body`, `cookies`, `uri`, `headers`), custom regex patterns, and numeric thresholds for Rate Limit and 404 Abuse.
   - JSON bodies, raw bodies, and upload filenames are included in inspection. Client IP comes from `X-Forwarded-For` only when the direct peer is a trusted proxy. `CF-Connecting-IP` and `X-Real-IP` are ignored.
