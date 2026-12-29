@@ -5,7 +5,7 @@ LaveroAdmin includes a built-in Cookie Consent notification banner, category pre
 ## Features
 
 - **Ready Out of the Box:** Self-contained HTML, scoped CSS, and pure Vanilla JS banner automatically injected into public `200 text/html` responses
-- **Configurable Admin UI:** Manage status, auto-injection, position (`bottom-center`, `bottom-left`, `bottom-right`, `bottom-bar`, `top-bar`), theme (`auto`, `light`, `dark`, `glass`), max width, corner/button radius, shadow, backdrop dimming, custom colors, custom CSS, cookie lifetime, privacy policy URL, excluded paths, custom texts, and live interactive preview at `/{admin}/auth/cookie-consent`
+- **Configurable Admin UI:** Manage status, auto-injection, position (`bottom-center`, `bottom-left`, `bottom-right`, `bottom-bar`, `top-bar`), theme (`auto`, `light`, `dark`, `glass`), max width, corner/button radius, shadow, backdrop dimming, custom colors, custom CSS, optional external stylesheet mode (disables all built-in styles), cookie lifetime, privacy policy URL, excluded paths, custom texts, and live interactive preview at `/{admin}/auth/cookie-consent`
 - **Granular Categories:** Built-in `necessary` (always active), `analytics` (auto-enabled when trackers exist), `advertising` (optional), plus unlimited custom categories
 - **Automatic Analytics Integration:** When `laveroadmin/analytics` is installed with active Yandex Metrika, GA4, or GTM IDs, it automatically registers itself under the `analytics` category and pauses tracking scripts until visitors opt in — showing only clean service names (without counter IDs) on the public site while keeping IDs visible in the admin panel
 - **Smart Cleanup & Reload:** Automatically removes matching cookies across host/root domains on opt-out and reloads the page only when a category with active scripts changes state
@@ -65,6 +65,50 @@ To place parts manually in your layout (manual directives prevent duplicate midd
 ```
 
 Any button or link with `id="openCookieSettingsBtn"` or `data-cookie-consent-open` also opens the banner directly on the categories panel.
+
+## External Stylesheet Mode
+
+To avoid outputting inline `<style>` tags and admin-configured styling on public pages, disable **Use built-in banner styles** in **Admin → Cookie Consent → Window Styles**.
+
+When disabled:
+- The built-in `<style id="lavero-cookie-consent-styles">` and custom `<style id="lavero-cookie-consent-custom-styles">` blocks are omitted.
+- The backdrop element (`#laveroCookieBackdrop`) is not rendered.
+- Inline CSS variables (`style="..."`) and theme/position/shadow modifier classes (`lavero-cookie-banner--*`) are omitted — only the base `.lavero-cookie-banner` class, semantic BEM classes, IDs, ARIA attributes, and Vanilla JS logic remain.
+- Previously saved style settings in the admin panel are preserved if you re-enable built-in styles later.
+
+You can check the current mode in Blade via `CookieConsent::isStylesEnabled()`:
+
+```blade
+@unless(\LaveroAdmin\Admin\Facades\CookieConsent::isStylesEnabled())
+    <link rel="stylesheet" href="{{ asset('css/cookie-banner.css') }}">
+@endunless
+```
+
+Main selectors and state hooks to style in your CSS:
+
+```css
+.lavero-cookie-banner { /* base container */ }
+.lavero-cookie-banner.is-visible { /* active visible state */ }
+.lavero-cookie-banner[hidden],
+.lavero-cookie-banner__settings[hidden],
+.lavero-cookie-banner__btn[hidden] {
+    display: none !important;
+}
+
+.lavero-cookie-banner__body { }
+.lavero-cookie-banner__text { }
+.lavero-cookie-banner__link { }
+.lavero-cookie-banner__settings { }
+.lavero-cookie-banner__option { }
+.lavero-cookie-switch { }
+.lavero-cookie-banner__actions { }
+.lavero-cookie-banner__buttons { }
+.lavero-cookie-banner__btn { }
+.lavero-cookie-banner__btn--primary { }
+.lavero-cookie-banner__btn--secondary { }
+.lavero-cookie-banner__btn--ghost { }
+.cookie-settings-trigger { }
+```
 
 ## Server-Side PHP API
 
