@@ -21,9 +21,9 @@ php artisan admin:import analytics
 | **Content Analytics** | `/{admin}/analytics/content` | Ranked Eloquent content metrics, high-bounce attention list, zero-traffic published items, unmatched URLs, and optional `laveroadmin/seo` status badges |
 | **Traffic & Audience** | `/{admin}/analytics/audience` | Unified channels, sources/mediums, UTM campaigns, Yandex search phrases, devices, browsers, OS, countries, and cities |
 | **Goals & Conversions** | `/{admin}/analytics/goals` | Unified goal performance report + CRUD mapping (`yandex_goal_id`, `yandex_goal_target`, `ga4_event_name`) and 1-click Yandex goal import |
-| **Content Sources** | `/{admin}/analytics/sources` | Register Eloquent models (`Post`, `Product`, `Page`) with URL patterns, status filters, and admin edit links |
+| **Content Sources** | `/{admin}/analytics/sources` | Smart wizard with recursive Eloquent model discovery, column chips, live URL pattern preview against synced analytics, and automatic re-matching on save |
 | **Annotations** | `/{admin}/analytics/annotations` | Manage release, SEO, campaign, content, and incident markers displayed on charts |
-| **Settings & Sync** | `/{admin}/analytics/settings` | Tracking snippets, encrypted API credentials, privacy exclusions, combined strategy, connection tests, and sync audit logs |
+| **Settings & Sync** | `/{admin}/analytics/settings` | Guided onboarding (quick-paste auto-fill, Yandex counter finder, OAuth link generator, drag-and-drop GA4 JSON key), live script preview, configurable alert thresholds, DB storage stats, 1-click pruning, and sync audit logs |
 
 ## Configuration
 
