@@ -267,6 +267,12 @@ return [
     // Default Lemon & Slate theme skin.
     'skin' => 'skin-lemon',
 
+    // Default color theme: "light", "dark", or "auto" (follows OS preference).
+    'theme' => 'light',
+
+    // Show the Light / Dark / System theme switcher in the header.
+    'theme_switcher' => true,
+
     // Supported: "fixed", "layout-boxed", "layout-top-nav", "sidebar-collapse", "sidebar-mini".
     'layout' => ['sidebar-mini', 'sidebar-collapse'],
 

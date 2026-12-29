@@ -10,6 +10,21 @@ LaveroAdmin ships a unified **Lemon & Slate** design system in core (`resources/
 - **16px Vertical Rhythm:** Separate sibling page blocks (subnav, toolbar, KPI rows, table cards) using `--la-space-4` (`16px`) via `mb-3` / `g-3` or `.la-stack`.
 - **Theme-Safe Chrome:** Never hardcode `#ffffff`, `#f8f9fa`, or `#1e1e1e` inside extension templates — always consume `--la-*` CSS custom properties so `[data-bs-theme="dark"]` renders automatically.
 
+### Theme Switcher (Light / Dark / System)
+
+The header ships a built-in theme switcher dropdown (`Light`, `Dark`, `System`) controlled by `config('admin.theme', 'light')` and `config('admin.theme_switcher', true)`. Preferences persist in `localStorage` under `lavero-admin-theme`, apply synchronously in `<head>` to prevent FOUC, follow OS `prefers-color-scheme` in `auto` mode, and sync across open tabs.
+
+```js
+// Programmatic API
+admin.theme.apply('dark');  // 'light' | 'dark' | 'auto'
+admin.theme.toggle();       // flips between light and dark
+
+// Listen for theme changes (e.g. to update charts)
+document.addEventListener('lavero:theme-change', (e) => {
+    console.log(e.detail.preference, e.detail.theme);
+});
+```
+
 ---
 
 ## CSS Custom Properties (`--la-*`)
