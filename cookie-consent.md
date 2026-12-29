@@ -5,9 +5,9 @@ LaveroAdmin includes a built-in Cookie Consent notification banner, category pre
 ## Features
 
 - **Ready Out of the Box:** Self-contained HTML, scoped CSS, and pure Vanilla JS banner automatically injected into public `200 text/html` responses
-- **Configurable Admin UI:** Manage status, auto-injection, position (`bottom-center`, `bottom-left`, `bottom-right`), theme (`auto`, `light`, `dark`, `glass`), cookie lifetime, privacy policy URL, excluded paths, custom texts, and live preview at `/{admin}/auth/cookie-consent`
+- **Configurable Admin UI:** Manage status, auto-injection, position (`bottom-center`, `bottom-left`, `bottom-right`, `bottom-bar`, `top-bar`), theme (`auto`, `light`, `dark`, `glass`), max width, corner/button radius, shadow, backdrop dimming, custom colors, custom CSS, cookie lifetime, privacy policy URL, excluded paths, custom texts, and live interactive preview at `/{admin}/auth/cookie-consent`
 - **Granular Categories:** Built-in `necessary` (always active), `analytics` (auto-enabled when trackers exist), `advertising` (optional), plus unlimited custom categories
-- **Automatic Analytics Integration:** When `laveroadmin/analytics` is installed with active Yandex Metrika, GA4, or GTM IDs, it automatically registers itself under the `analytics` category and pauses tracking scripts until visitors opt in
+- **Automatic Analytics Integration:** When `laveroadmin/analytics` is installed with active Yandex Metrika, GA4, or GTM IDs, it automatically registers itself under the `analytics` category and pauses tracking scripts until visitors opt in — showing only clean service names (without counter IDs) on the public site while keeping IDs visible in the admin panel
 - **Smart Cleanup & Reload:** Automatically removes matching cookies across host/root domains on opt-out and reloads the page only when a category with active scripts changes state
 - **Full Localization:** English and Russian (`en` / `ru`) with optional text overrides from the admin UI
 
