@@ -13,13 +13,12 @@ php artisan migrate
 
 ## Managing Tokens
 
-1. Open **User Settings** (`/admin/auth/setting`).
-2. Scroll to the **API Tokens** card.
-3. Enter a descriptive label (for example, `MCP Claude Desktop`), optional comma-separated abilities (defaults to `*` for full access), and expiration (`Never`, `7`, `30`, `90`, or `365` days).
-4. Click **Create token**.
-5. Copy the generated `lav_...` token immediately — only its prefix (`lav_xxxx...`) and SHA-256 hash are stored in the database.
+1. Open **User Settings** (`/admin/auth/setting`) and switch to the **API Tokens & MCP** tab (or click the API Tokens counter pill in the profile hero).
+2. Enter a descriptive label (for example, `MCP Claude Desktop`), pick abilities using the quick preset chips (`*`, `mcp:read`, `mcp:write`, `read`, `write`) or enter comma-separated scopes manually, and select an expiration (`Never`, `7`, `30`, `90`, or `365` days).
+3. Click **Create token**.
+4. Immediately use **Copy token**, **Copy Header**, or **Copy MCP JSON** (ready-to-paste `laravel/mcp` client snippet pre-filled with your site URL and token). Only the masked prefix (`lav_xxxx...`) and SHA-256 hash are stored in the database.
 
-Revoking a token deletes it immediately, invalidating any MCP server or client using it.
+Revoking a single token or clicking **Revoke all** deletes the tokens immediately, invalidating any MCP server or client using them.
 
 ## Using with `laravel/mcp`
 
