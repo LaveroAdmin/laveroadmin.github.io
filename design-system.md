@@ -137,7 +137,36 @@ Available dot colors: `.la-dot--combined` (`#10b981`), `.la-dot--ym` (`#fc3f1d`)
 </nav>
 ```
 
-### Card Tabs (`.la-tabs`)
+### Tabs (`.nav-tabs` & `.la-tabs`)
+
+Standard Bootstrap `.nav-tabs` are globally styled in LaveroAdmin core to match the Cookie Consent tabs: `8px` top corner radius, `0.25rem` gap, muted slate inactive labels, a subtle rounded hover border, and a crisp active tab sitting flush on the `1px` bottom hairline. Both light and `[data-bs-theme="dark"]` themes are handled automatically via `--la-*` tokens, and tabs scroll horizontally on mobile (`<= 767.98px`).
+
+**Inside a card header (preferred for tabbed pages):**
+
+```html
+<div class="card">
+    <div class="card-header">
+        <ul class="nav nav-tabs card-header-tabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-general" type="button" role="tab">
+                    <i class="icon-sliders-h"></i>General
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-logs" type="button" role="tab">
+                    <i class="icon-history"></i>Logs
+                    <span class="la-badge la-badge--neutral la-tabular">4</span>
+                </button>
+            </li>
+        </ul>
+    </div>
+    <div class="card-body tab-content">...</div>
+</div>
+```
+
+**Standalone inside `.card-body`:** use `<ul class="nav nav-tabs mb-4" role="tablist">` without custom tab CSS overrides.
+
+**Minimal underline tabs (`.la-tabs`):**
 
 ```html
 <div class="la-tabs" role="tablist">
