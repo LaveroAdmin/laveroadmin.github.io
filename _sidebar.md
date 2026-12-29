@@ -85,6 +85,7 @@
 * [Custom authentication](custom-authentication.md)
 * [Personal API Tokens](api-tokens.md)
 * [Passkeys (WebAuthn)](passkeys.md)
+* [Active Sessions](admin-sessions.md)
 * [Custom Navbar](custom-navbar.md)
 * [Custom chart](custom-chart.md)
 * [FAQ](faq.md)
