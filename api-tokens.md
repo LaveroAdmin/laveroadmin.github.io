@@ -21,7 +21,62 @@ php artisan migrate
 
 Revoking a token deletes it immediately, invalidating any MCP server or client using it.
 
-## Protecting Routes & MCP Endpoints
+## Using with `laravel/mcp`
+
+Register your web MCP server in `routes/ai.php` with the `admin.api` middleware (it resolves `$request->user()` and `Admin::guard()->user()` and returns `WWW-Authenticate: Bearer` on `401`):
+
+```php
+use App\Mcp\Servers\AdminServer;
+use Laravel\Mcp\Facades\Mcp;
+
+// Any valid, non-expired admin API token:
+Mcp::web('/mcp/admin', AdminServer::class)
+    ->middleware(['admin.api']);
+
+// Or require a specific ability:
+Mcp::web('/mcp/admin-ro', AdminServer::class)
+    ->middleware(['admin.api:mcp:read']);
+```
+
+Inside a `laravel/mcp` tool handler, check the authenticated admin user and token abilities via `$request->user()` (or `Admin::user()`):
+
+```php
+use Laravel\Mcp\Request;
+use Laravel\Mcp\Response;
+use Laravel\Mcp\Server\Tool;
+
+class ListUsersTool extends Tool
+{
+    public function handle(Request $request): Response
+    {
+        $user = $request->user();
+
+        if (!$user || !$user->tokenCan('mcp:read')) {
+            return Response::error('Forbidden: missing mcp:read ability.');
+        }
+
+        // Run logic on behalf of $user...
+        return Response::text('Authenticated as ' . $user->username);
+    }
+}
+```
+
+### MCP Client Configuration Example
+
+```json
+{
+    "mcpServers": {
+        "lavero-admin": {
+            "url": "https://your-site.com/mcp/admin",
+            "headers": {
+                "Authorization": "Bearer lav_your_generated_token_here"
+            }
+        }
+    }
+}
+```
+
+## Protecting Custom Routes
 
 Use the built-in `admin.api` middleware alias (`LaveroAdmin\Admin\Middleware\AuthenticateApiToken`):
 
