@@ -1,0 +1,145 @@
+# Analytics (Yandex & Google)
+
+Full-featured Yandex Metrika and Google Analytics 4 (GA4/GTM) integration for Laravel & LaveroAdmin. Synchronizes metrics over REST APIs without heavy external SDKs, provides combined and side-by-side comparative analytics, automated insights, unified conversion goals, and correlates traffic directly with Eloquent site content.
+
+## Installation
+
+```bash
+composer require laveroadmin/analytics
+php artisan migrate
+php artisan admin:import analytics
+```
+
+`AnalyticsServiceProvider` automatically registers `AnalyticsMiddleware` when `admin.extensions.analytics.auto_middleware` is `true` (default).
+
+## Admin Sections
+
+| Menu Item | Route | Description |
+| :--- | :--- | :--- |
+| **Overview** | `/{admin}/analytics` | Combined KPIs, period deltas, SVG trend chart with annotations, Site Health Score (0–100), automated insights, channels, devices, top pages, and GA4 realtime counter |
+| **YM vs GA Compare** | `/{admin}/analytics/compare` | Side-by-side Yandex Metrika vs GA4 matrix, coverage counters, overlay chart, and page-level discrepancy audit |
+| **Content Analytics** | `/{admin}/analytics/content` | Ranked Eloquent content metrics, high-bounce attention list, zero-traffic published items, unmatched URLs, and optional `laveroadmin/seo` status badges |
+| **Traffic & Audience** | `/{admin}/analytics/audience` | Unified channels, sources/mediums, UTM campaigns, Yandex search phrases, devices, browsers, OS, countries, and cities |
+| **Goals & Conversions** | `/{admin}/analytics/goals` | Unified goal performance report + CRUD mapping (`yandex_goal_id`, `yandex_goal_target`, `ga4_event_name`) and 1-click Yandex goal import |
+| **Content Sources** | `/{admin}/analytics/sources` | Register Eloquent models (`Post`, `Product`, `Page`) with URL patterns, status filters, and admin edit links |
+| **Annotations** | `/{admin}/analytics/annotations` | Manage release, SEO, campaign, content, and incident markers displayed on charts |
+| **Settings & Sync** | `/{admin}/analytics/settings` | Tracking snippets, encrypted API credentials, privacy exclusions, combined strategy, connection tests, and sync audit logs |
+
+## Configuration
+
+Optional configuration in `config/admin.php`:
+
+```php
+'extensions' => [
+    'analytics' => [
+        'enable'          => true,
+        'auto_middleware' => true,
+    ],
+],
+```
+
+### Combined Aggregation Strategies
+
+- **`smart` (default):** Uses `max(YM, GA)` for volume metrics to avoid double-counting shared visitors and visit-weighted averages for bounce rate and session duration.
+- **`average`:** Uses the arithmetic mean across active providers for volume metrics and visit-weighted averages for rates.
+- **`sum`:** Sums volume metrics across providers (useful when counters cover distinct segments).
+- **`primary_fallback`:** Uses the configured primary provider (`yandex` or `google`) and falls back to the secondary when missing.
+
+### Google Analytics 4 Authentication
+
+Supports two pure-PHP authentication modes without Google gRPC/protobuf SDKs:
+1. **Service Account JSON (`RS256` JWT):** Upload or paste the JSON key (encrypted at rest using Laravel `Crypt`). Requires PHP `ext-openssl`.
+2. **OAuth2 Refresh Token:** Provide `client_id`, `client_secret`, and `refresh_token`.
+
+## Tracking Injection & JS Bridge
+
+With auto-injection enabled, scripts are inserted automatically on public `200 text/html` responses. To place them manually (disabling auto-injection in settings):
+
+```blade
+<head>
+    <meta charset="utf-8">
+    @analyticsScripts
+</head>
+<body>
+    @analyticsBody
+</body>
+```
+
+Fire unified goals/events across both Yandex Metrika and GA4:
+
+```javascript
+window.LaveroAnalytics.goal('lead_form', { value: 100 });
+window.LaveroAnalytics.event('cta_click', { section: 'pricing' });
+window.LaveroAnalytics.ecommerce({ purchase: { products: [] } });
+```
+
+Queue server-side events from controllers:
+
+```php
+analytics()->reachGoal('purchase', ['value' => 4500]);
+analytics()->trackEvent('signup_completed');
+```
+
+## Content Correlation & Admin Integration
+
+Register Eloquent content sources in **Analytics -> Content Sources** or in `AppServiceProvider::boot()`:
+
+```php
+use LaveroAdmin\Admin\Analytics\Analytics;
+
+Analytics::registerContentSource('posts', [
+    'label'              => 'Blog Posts',
+    'model_class'        => \App\Models\Post::class,
+    'url_pattern'        => '/blog/{slug}',
+    'title_column'       => 'title',
+    'date_column'        => 'published_at',
+    'status_column'      => 'is_published',
+    'status_value'       => '1',
+    'admin_edit_pattern' => 'posts/{id}/edit',
+]);
+```
+
+Use `HasAnalyticsColumns` on any `AdminController` to attach Grid views column (batch-preloaded without N+1), Detail summary card with SVG sparkline, and Form `topPanel()` strip:
+
+```php
+use LaveroAdmin\Admin\Analytics\Traits\HasAnalyticsColumns;
+
+class PostController extends AdminController
+{
+    use HasAnalyticsColumns;
+}
+```
+
+Use `HasAnalytics` on Eloquent models for direct lookups:
+
+```php
+use LaveroAdmin\Admin\Analytics\Traits\HasAnalytics;
+
+class Post extends Model
+{
+    use HasAnalytics;
+}
+
+$stats = $post->analyticsStats(30);
+```
+
+Render a summary card on the main admin dashboard:
+
+```php
+$content->row(\LaveroAdmin\Admin\Analytics\Analytics::dashboardWidget(30));
+```
+
+## Console Commands
+
+```bash
+php artisan analytics:sync --provider=all --days=30
+php artisan analytics:match-content
+php artisan analytics:prune --days=400
+```
+
+Schedule in `routes/console.php`:
+
+```php
+Schedule::command('analytics:sync')->hourly();
+Schedule::command('analytics:prune')->daily();
+```

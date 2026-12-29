@@ -14,6 +14,7 @@ LaveroAdmin features a rich, plug-and-play extension ecosystem. Extensions allow
 | **Marketplace** | `laveroadmin/marketplace` | Extension marketplace & lifecycle manager | [Read docs](/extensions/marketplace.md) |
 | **Queue Manager** | `laveroadmin/queue-manager` | Queue monitoring, failed jobs retry/forget, and batch tracking | [Read docs](/extensions/queue-manager.md) |
 | **Activity Log** | `laveroadmin/activity-log` | Audit trail and user action history powered by Spatie Activitylog | [Read docs](/extensions/activity-log.md) |
+| **Analytics (Yandex & Google)** | `laveroadmin/analytics` | Yandex Metrika & GA4/GTM tracking, API sync, combined & comparative metrics, insights, goals, and Eloquent content correlation | [Read docs](/extensions/analytics.md) |
 | **Translations** | `laveroadmin/translations` | Unified PHP/JSON lang files editor and multilingual Eloquent content manager (migration generator, single-switcher Form Builder UI, Grid integration, fallback, Content Locales UI, SEO) | [Read docs](/extensions/translations.md) |
 | **Media Manager** | `laveroadmin/media-manager` | File explorer and media manager for storage disks | [Read docs](/extensions/media-manager.md) |
 | **Config Manager** | `laveroadmin/config` | Dynamic settings form builder and key-value configuration manager stored in database | [Read docs](/extensions/config.md) |
@@ -59,7 +60,7 @@ php artisan admin:import <extension-name>
 | Setup Type | Extensions | What to Do After Marketplace Install |
 | :--- | :--- | :--- |
 | **Plug & Play (No extra steps)** | `cache-manager`, `config`, `forms`, `helpers`, `log-viewer`, `mail-log`, `marketplace`, `notifications`, `scheduling`, `translations` | Works immediately — open the new item in the admin sidebar. |
-| **One-time publish / Artisan step** | `backup`, `activity-log`, `media-manager`, `queue-manager`, `sessions` | `backup`: publish `spatie/laravel-backup` config; `activity-log`: publish Spatie migrations & `migrate`; `media-manager`: ensure `storage:link`; `queue-manager`: create `failed_jobs` / `job_batches` tables if missing; `sessions`: set `SESSION_DRIVER=database` for remote revocation. |
+| **One-time publish / Artisan step** | `analytics`, `backup`, `activity-log`, `media-manager`, `queue-manager`, `sessions` | `analytics`: enter YM/GA4 credentials in Settings & schedule `analytics:sync`; `backup`: publish `spatie/laravel-backup` config; `activity-log`: publish Spatie migrations & `migrate`; `media-manager`: ensure `storage:link`; `queue-manager`: create `failed_jobs` / `job_batches` tables if missing; `sessions`: set `SESSION_DRIVER=database` for remote revocation. |
 | **Register Middleware / Handler** | `seo`, `wafu`, `reporter` | `seo`: append `SeoMiddleware` (or `RedirectMiddleware`) to `web` middleware and add `@seoMeta` in layout `<head>`; `wafu`: append `WafuFirewallMiddleware` (optional `vendor:publish --tag=wafu-config`); `reporter`: call `Reporter::report($e)` in your exception handler. |
 | **Use in Forms / Grids / Blade** | `ckeditor`, `tiptap`, `grid-sortable`, `menus`, `translations` | Call `$form->ckeditor('field')`, `$form->tiptap('field')`, `$grid->sortable()`, `site_menu('header')`, or `$form->text('title')->translatable()` / `$form->translatable(...)` in your controllers/views. |
 

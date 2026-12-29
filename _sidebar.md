@@ -65,6 +65,7 @@
   * [Marketplace](extensions/marketplace.md)
   * [Queue manager](extensions/queue-manager.md)
   * [Activity log](extensions/activity-log.md)
+  * [Analytics (Yandex & Google)](extensions/analytics.md)
   * [Translations](extensions/translations.md)
   * [SEO & Redirects](extensions/seo.md)
   * [Site Menus](extensions/menus.md)
