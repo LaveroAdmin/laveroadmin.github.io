@@ -14,7 +14,7 @@ php artisan admin:import helpers
 
 ## Scaffold
 
-Generate controllers, models, migrations, and optionally run migrations from `http://localhost/admin/helpers/scaffold`. The primary key field is generated automatically.
+Generate controllers, models, migrations, and optionally run migrations from `http://localhost/admin/helpers/scaffold`. The primary key field is generated automatically, and fields can be reordered via drag-and-drop using the standard 6-dot grip handle.
 
 ## Database Terminal
 

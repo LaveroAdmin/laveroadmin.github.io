@@ -1,22 +1,26 @@
 # Task scheduling
 
-This tool is a web interface for manage Laravel's scheduled tasks
-
-> **Preview:** *Schedualing*
+Web interface for managing Laravel scheduled tasks, triggering manual runs, toggling task availability, and viewing execution history.
 
 ## Installation
 
 ```bash
-$ composer require laveroadmin/scheduling
-
-$ php artisan admin:import scheduling
+composer require laveroadmin/scheduling
+php artisan admin:import scheduling
 ```
 
-Then open `http://localhost/admin/scheduling`
+Then open `http://localhost/admin/scheduling`.
+
+## Features
+
+- **Task Overview:** Responsive table showing each task command, cron expression, readable schedule, next run time, last run status/duration, and description.
+- **Manual Run:** Trigger any scheduled task directly from the panel and inspect its output in the unified console viewer.
+- **Enable / Disable Toggle:** Pause or re-enable individual tasks without modifying application code.
+- **Full Localization:** All labels, headers, and statuses are translated in English and Russian (`en` / `ru`).
 
 ## Add tasks
 
-Open `app/Console/Kernel.php`, try adding two scheduled tasks:
+Open `app/Console/Kernel.php` (or `routes/console.php` on Laravel 11+) and register scheduled tasks:
 
 ```php
 class Kernel extends ConsoleKernel
@@ -30,9 +34,10 @@ class Kernel extends ConsoleKernel
 }
 ```
 
-And then you can see the tasks with details in the page, and you can also directly run these two tasks in the page.
-
 ## Debugging
 
-If console shows errors like: `sh: : command not found`
-Try adding PHP\_BINARY your .env like this: `PHP_BINARY=/path/to/your/php/binaray/`
+If console shows errors like `sh: : command not found`, set `PHP_BINARY` in your `.env`:
+
+```bash
+PHP_BINARY=/path/to/your/php/binary
+```
