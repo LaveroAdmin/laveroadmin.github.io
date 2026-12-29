@@ -16,7 +16,7 @@ php artisan admin:import analytics
 
 | Menu Item | Route | Description |
 | :--- | :--- | :--- |
-| **Overview** | `/{admin}/analytics` | Combined KPIs, period deltas, SVG trend chart with annotations, Site Health Score (0–100), automated insights, channels, devices, top pages, and GA4 realtime counter |
+| **Overview** | `/{admin}/analytics` | Unified top sub-navigation, 6-KPI strip with SVG sparklines & `▲/▼` deltas, smooth gradient SVG chart with metric/comparison toggles, event annotation chips, Site Health score breakdown, New vs Returning donut, channels/devices, searchable & sortable top pages with Webvisor/Click Map/Scroll Map links, and GA4 realtime counter |
 | **YM vs GA Compare** | `/{admin}/analytics/compare` | Side-by-side Yandex Metrika vs GA4 matrix, coverage counters, overlay chart, and page-level discrepancy audit |
 | **Content Analytics** | `/{admin}/analytics/content` | Ranked Eloquent content metrics, high-bounce attention list, zero-traffic published items, unmatched URLs, and optional `laveroadmin/seo` status badges |
 | **Traffic & Audience** | `/{admin}/analytics/audience` | Unified channels, sources/mediums, UTM campaigns, Yandex search phrases, devices, browsers, OS, countries, and cities |
