@@ -76,6 +76,7 @@
   * [Sessions & Audit](extensions/sessions.md)
   * [TipTap Editor](extensions/tiptap.md)
 * [Console commands](commands.md)
+* [Cookie Consent](cookie-consent.md)
 * [Content message](content-message.md)
 * [Widgets](widgets.md)
 * [CSS/JavaScript](frontend.md)

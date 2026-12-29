@@ -1,0 +1,143 @@
+# Cookie Consent
+
+LaveroAdmin includes a built-in Cookie Consent notification banner, category preference manager, and automatic integration with `laveroadmin/analytics`. It works out of the box with zero jQuery, no Vite/npm build step required on the host frontend, full light/dark/glass themes, and mobile safe-area support.
+
+## Features
+
+- **Ready Out of the Box:** Self-contained HTML, scoped CSS, and pure Vanilla JS banner automatically injected into public `200 text/html` responses
+- **Configurable Admin UI:** Manage status, auto-injection, position (`bottom-center`, `bottom-left`, `bottom-right`), theme (`auto`, `light`, `dark`, `glass`), cookie lifetime, privacy policy URL, excluded paths, custom texts, and live preview at `/{admin}/auth/cookie-consent`
+- **Granular Categories:** Built-in `necessary` (always active), `analytics` (auto-enabled when trackers exist), `advertising` (optional), plus unlimited custom categories
+- **Automatic Analytics Integration:** When `laveroadmin/analytics` is installed with active Yandex Metrika, GA4, or GTM IDs, it automatically registers itself under the `analytics` category and pauses tracking scripts until visitors opt in
+- **Smart Cleanup & Reload:** Automatically removes matching cookies across host/root domains on opt-out and reloads the page only when a category with active scripts changes state
+- **Full Localization:** English and Russian (`en` / `ru`) with optional text overrides from the admin UI
+
+## Existing Installations
+
+Fresh `php artisan admin:install` runs include the menu item and permission automatically. On existing installations upgraded to LaveroAdmin `>= 1.3.0`:
+
+```bash
+php artisan migrate
+```
+
+Then add a menu item in **Admin → Menu**:
+- **Parent:** `Admin`
+- **Title:** `Cookie Consent`
+- **Icon:** `icon-cookie`
+- **URI:** `auth/cookie-consent`
+
+And include `/auth/cookie-consent` in your `auth.management` permission if needed.
+
+## Configuration
+
+Optional settings in `config/admin.php`:
+
+```php
+'cookie_consent' => [
+    'enable'          => env('ADMIN_COOKIE_CONSENT', true),
+    'auto_middleware' => env('ADMIN_COOKIE_CONSENT_AUTO_MIDDLEWARE', true),
+    'cookie_name'     => 'cookie_consent',
+    'legacy_cookie'   => 'cookie_consent_accepted',
+    'cookie_days'     => 365,
+    'table'           => 'admin_cookie_consent_settings',
+],
+```
+
+## Automatic Injection vs. Manual Blade Directives
+
+By default, `CookieConsentMiddleware` injects head scripts, body scripts, and the banner automatically on public HTML pages (skipping admin routes, AJAX/PJAX, non-200, and configured `exclude_paths`).
+
+To place parts manually in your layout (manual directives prevent duplicate middleware injection):
+
+```blade
+<head>
+    @cookieConsentHead
+</head>
+<body>
+    @cookieConsentBody
+
+    <footer>
+        @cookieSettingsButton
+        {{-- or with custom text: @cookieSettingsButton('Manage cookies') --}}
+    </footer>
+
+    @cookieBanner
+</body>
+```
+
+Any button or link with `id="openCookieSettingsBtn"` or `data-cookie-consent-open` also opens the banner directly on the categories panel.
+
+## Server-Side PHP API
+
+```php
+use LaveroAdmin\Admin\Facades\CookieConsent;
+
+$state = CookieConsent::parse();
+// ['decided' => bool, 'necessary' => true, 'analytics' => bool, 'advertising' => bool, ...]
+
+if (CookieConsent::allowsAnalytics()) {
+    // Emit custom analytics logic
+}
+
+if (CookieConsent::allows('functional')) {
+    // Emit custom category logic
+}
+```
+
+### Registering Custom Categories or Providers
+
+Extensions or host apps can register categories or providers inside `ServiceProvider::boot()`:
+
+```php
+use LaveroAdmin\Admin\CookieConsent\CookieConsent;
+
+CookieConsent::registerProvider('analytics', 'my-tracker', [
+    'name'               => 'My Tracker',
+    'description'        => 'Custom first-party analytics.',
+    'active'             => static fn (): bool => true,
+    'services'           => static fn (): array => ['My Tracker'],
+    'cookie_patterns'    => ['^_mt_'],
+    'settings_url'       => static fn (): string => admin_url('my-tracker'),
+    'respecting_consent' => true,
+]);
+
+CookieConsent::registerCategory('chat', [
+    'title'           => 'Live Chat',
+    'description'     => 'Loads the support chat widget.',
+    'enabled'         => true,
+    'cookie_patterns' => ['^chat_'],
+    'head_code'       => '',
+    'body_code'       => '',
+]);
+```
+
+## Client-Side JavaScript API
+
+The banner exposes `window.cookieConsent`, `window.LaveroCookieConsent`, and dispatches `cookie-consent-updated` whenever preferences are saved:
+
+```js
+window.addEventListener('cookie-consent-updated', function (event) {
+    console.log('Consent updated:', event.detail);
+});
+
+// Open preferences panel programmatically
+window.LaveroCookieConsent.open(true);
+```
+
+## Automatic `laveroadmin/analytics` Integration
+
+Starting with `laveroadmin/analytics` `v1.3.0`:
+- Active Yandex Metrika, GA4, and GTM counters are automatically registered under the `analytics` cookie category in LaveroAdmin.
+- Active tracker badges appear in both **Admin → Cookie Consent** and the visitor banner settings panel.
+- Tracking script injection respects `CookieConsent::allowsAnalytics()` automatically when **Respect LaveroAdmin Cookie Consent** is enabled (ON by default in **Analytics → Settings & Sync → Scripts & Privacy**).
+- If GA4 Consent Mode v2 is enabled, initial `analytics_storage` / `ad_storage` defaults follow the visitor's saved consent state.
+
+## Note on Laravel `EncryptCookies`
+
+LaveroAdmin reads the raw HTTP `Cookie` header as a fallback if `cookie_consent` is not exempted from encryption, so client-side JSON consent works immediately. Optionally, add both cookies to `EncryptCookies::$except`:
+
+```php
+protected $except = [
+    'cookie_consent',
+    'cookie_consent_accepted',
+];
+```

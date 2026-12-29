@@ -53,7 +53,13 @@ Supports two pure-PHP authentication modes without Google gRPC/protobuf SDKs:
 
 ## Tracking Injection & JS Bridge
 
-With auto-injection enabled, scripts are inserted automatically on public `200 text/html` responses. To place them manually (disabling auto-injection in settings):
+With auto-injection enabled, scripts are inserted automatically on public `200 text/html` responses.
+
+### Automatic LaveroAdmin Cookie Consent Integration
+
+When running on LaveroAdmin `>= 1.3.0`, active Yandex Metrika, GA4, and GTM trackers are automatically registered inside the **Analytics** category of the built-in [Cookie Consent](../cookie-consent.md) manager. With **Respect LaveroAdmin Cookie Consent** enabled (default ON under **Settings & Sync → Scripts & Privacy**), tracking scripts wait until the visitor allows analytics cookies, and GA4 Consent Mode v2 defaults stay synced with saved consent choices.
+
+To place tracking scripts manually (disabling auto-injection in settings):
 
 ```blade
 <head>
