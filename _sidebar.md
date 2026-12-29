@@ -80,6 +80,7 @@
 * [Content message](content-message.md)
 * [Widgets](widgets.md)
 * [CSS/JavaScript](frontend.md)
+* [Design System & UI Kit](design-system.md)
 * [Permissions](permission.md)
 * [Custom authentication](custom-authentication.md)
 * [Custom Navbar](custom-navbar.md)
