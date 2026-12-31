@@ -20,7 +20,7 @@ LaveroAdmin features a rich, plug-and-play extension ecosystem. Extensions allow
 | **Config Manager** | `laveroadmin/config` | Dynamic settings form builder and key-value configuration manager stored in database | [Read docs](/extensions/config.md) |
 | **Scheduling** | `laveroadmin/scheduling` | Crontab and scheduled tasks manager and inspector | [Read docs](/extensions/scheduling.md) |
 | **Reporter** | `laveroadmin/reporter` | Exception tracker and error reporter | [Read docs](/extensions/reporter.md) |
-| **WAFU Firewall** | `laveroadmin/wafu` | Web application firewall rules, IP blocklists, and threat logging | [Read docs](/extensions/wafu.md) |
+| **WAFU Firewall** | `laveroadmin/wafu` | Web application firewall, security center with posture checks, rule suggestions, rule management, and threat logging | [Read docs](/extensions/wafu.md) |
 | **Grid Sortable** | `laveroadmin/grid-sortable` | Drag & drop sorting for Model-Grid rows | [Read docs](/extensions/grid-sortable.md) |
 | **CKEditor** | `laveroadmin/ckeditor` | CKEditor 5 WYSIWYG editor integration for Model-Form | [Read docs](/extensions/ckeditor.md) |
 | **SEO & Redirects** | `laveroadmin/seo` | Full SEO suite: global & per-URL meta tags, `sitemap.xml` builder, wildcard/regex redirects, 404 monitor, and `robots.txt` analyzer | [Read docs](/extensions/seo.md) |
