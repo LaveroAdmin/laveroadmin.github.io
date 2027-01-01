@@ -39,3 +39,13 @@ Open `http://localhost/admin/backup`.
 - **Cleanup Policy Execution**: Run `backup:clean` to remove old backups based on Spatie retention rules.
 - **Archive Actions**: One-click download and deletion with confirmation dialogs and safe disk/path validation.
 - **Console Output**: Interactive terminal preview displaying command output directly in the panel.
+
+## Publishing Resources
+
+Publish extension resources safely for customization (also available via the **Publish** button in **Admin → Marketplace**):
+
+```bash
+php artisan admin:publish backup
+php artisan vendor:publish --tag=lavero-admin-backup-views
+php artisan vendor:publish --tag=lavero-admin-backup-lang
+```

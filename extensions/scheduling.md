@@ -41,3 +41,13 @@ If console shows errors like `sh: : command not found`, set `PHP_BINARY` in your
 ```bash
 PHP_BINARY=/path/to/your/php/binary
 ```
+
+## Publishing Resources
+
+Publish extension resources safely for customization (also available via the **Publish** button in **Admin → Marketplace**):
+
+```bash
+php artisan admin:publish scheduling
+php artisan vendor:publish --tag=lavero-admin-scheduling-views
+php artisan vendor:publish --tag=lavero-admin-scheduling-lang
+```

@@ -149,3 +149,14 @@ Schedule in `routes/console.php`:
 Schedule::command('analytics:sync')->hourly();
 Schedule::command('analytics:prune')->daily();
 ```
+
+## Publishing Resources
+
+Publish extension resources safely for customization (also available via the **Publish** button in **Admin → Marketplace**):
+
+```bash
+php artisan admin:publish analytics
+php artisan vendor:publish --tag=lavero-admin-analytics-views
+php artisan vendor:publish --tag=lavero-admin-analytics-lang
+php artisan vendor:publish --tag=lavero-admin-analytics-migrations
+```

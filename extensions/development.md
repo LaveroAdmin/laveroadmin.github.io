@@ -192,24 +192,67 @@ Then set the `$assets` property in the extension class `src/PHPInfo.php`
     public $assets = __DIR__.'/../resources/assets';
 ```
 
-Then set the release directory in the `handle` method of `src/PHPInfoServiceProvider.php`
+### Publishing Views, Translations, Assets, and Migrations
+
+Every LaveroAdmin extension should register standardized publish tags (`lavero-admin-<name>-views`, `-lang`, `-assets`, `-config`, `-migrations`) unconditionally in `boot()` (not wrapped in `runningInConsole()`) so both `php artisan admin:publish <name>` and the Marketplace web UI can publish them.
 
 ```php
-if ($this->app->runningInConsole() && $assets = $extension->assets()) {
-    $this->publishes(
-        [$assets => public_path('vendor/lavero-admin-ext/phpinfo')],
-        'phpinfo'
-    );
+protected function registerPublishing(PHPInfo $extension, string $namespace): void
+{
+    $langPath = function_exists('lang_path')
+        ? lang_path('vendor/'.$namespace)
+        : resource_path('lang/vendor/'.$namespace);
+
+    if ($views = $extension->views()) {
+        $this->publishes([
+            $views => resource_path('views/vendor/'.$namespace),
+        ], $namespace.'-views');
+    }
+
+    if (is_dir(__DIR__.'/../resources/lang')) {
+        $this->publishes([
+            __DIR__.'/../resources/lang' => $langPath,
+        ], $namespace.'-lang');
+    }
+
+    if ($assets = $extension->assets()) {
+        $this->publishes([
+            $assets => public_path('vendor/lavero-admin-ext/phpinfo'),
+        ], [$namespace.'-assets', 'phpinfo']);
+    }
+
+    if ($migrations = $extension->migrations()) {
+        $this->publishes([
+            $migrations => database_path('migrations'),
+        ], $namespace.'-migrations');
+    }
+}
+```
+
+When publishing migrations, register only unpublished migration files via `callAfterResolving('migrator', ...)` so user-edited copies in `database/migrations/` are never shadowed by vendor files while future package migrations continue to run automatically:
+
+```php
+protected function loadUnpublishedMigrations(string $directory): void
+{
+    $this->callAfterResolving('migrator', static function ($migrator) use ($directory): void {
+        foreach (glob($directory.'/*.php') ?: [] as $file) {
+            if (!file_exists(database_path('migrations/'.basename($file)))) {
+                $migrator->path($file);
+            }
+        }
+    });
 }
 ```
 
 After the installation is complete, run:
 
 ```bash
-php artisan vendor:publish --provider=LaveroAdmin\PHPInfo\PHPInfoServiceProvider
+php artisan admin:publish phpinfo
+# or selectively:
+php artisan vendor:publish --tag=lavero-admin-phpinfo-views
+php artisan vendor:publish --tag=lavero-admin-phpinfo-lang
+php artisan vendor:publish --tag=lavero-admin-phpinfo-assets
 ```
-
-and the asset files will be copied to the `public/vendor/lavero-admin-ext/phpinfo` directory.
 
 We need to add these two files into the page when `LaveroAdmin` is started. You need to add the following code in the `handle` method of `src/PHPInfoServiceProvider.php`.
 

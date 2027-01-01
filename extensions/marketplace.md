@@ -79,3 +79,13 @@ ZIP installation enforces zip-slip path traversal protection, entry-count limits
     ],
 ],
 ```
+
+## Publishing Resources
+
+Publish extension resources safely for customization (also available via the **Publish** button in **Admin → Marketplace**):
+
+```bash
+php artisan admin:publish marketplace
+php artisan vendor:publish --tag=lavero-admin-marketplace-views
+php artisan vendor:publish --tag=lavero-admin-marketplace-lang
+```

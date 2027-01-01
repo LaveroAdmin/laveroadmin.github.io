@@ -66,6 +66,64 @@ php artisan admin:import <extension-name>
 
 ---
 
+## Publishing & Customizing Extension Resources
+
+Every extension with customizable resources registers standardized Laravel publish tags following the pattern `lavero-admin-<extension>-<type>` (`views`, `lang`, `assets`, `config`, `migrations`). You can safely publish and edit files without losing your changes on package updates.
+
+### Via Artisan CLI
+
+List every registered LaveroAdmin core and extension publish tag:
+
+```bash
+php artisan admin:publish --list
+```
+
+Publish all or selected resources for an extension:
+
+```bash
+php artisan admin:publish seo
+php artisan admin:publish seo --views --lang
+php artisan admin:publish analytics --migrations
+php artisan admin:publish ckeditor --assets --force
+```
+
+Or use standard Laravel `vendor:publish`:
+
+```bash
+php artisan vendor:publish --tag=lavero-admin-seo-views
+php artisan vendor:publish --tag=lavero-admin-seo-lang
+php artisan vendor:publish --tag=lavero-admin-seo-migrations
+```
+
+Publish core LaveroAdmin Blade views explicitly when needed (the default `php artisan admin:publish` without flags omits core views for backward compatibility):
+
+```bash
+php artisan admin:publish --views
+php artisan admin:publish --all
+```
+
+### Via Marketplace UI (No SSH Required)
+
+On installed extension cards in **Admin → Marketplace**, click the **Publish** button to choose resource types (`views`, `lang`, `assets`, `config`, `migrations`), optionally overwrite existing edits (`--force`), and run `vendor:publish` directly from the admin panel.
+
+### Where Published Files Live
+
+| Resource | Destination | Notes |
+| :--- | :--- | :--- |
+| **Views** | `resources/views/vendor/<namespace>/` | Laravel automatically prefers your published Blade files |
+| **Language files** | `lang/vendor/<namespace>/<locale>/` | Automatically overrides package translations; editable right inside **Translations → Language Files** as `vendor/<namespace>/<group>` |
+| **Assets** | `public/vendor/<namespace>/` | Static JS/CSS files (`ckeditor` and `reporter` also keep legacy tags `lavero-admin-ckeditor` / `lavero-admin-reporter`) |
+| **Config** | `config/<file>.php` | Currently used by `translations` (`config/translatable.php`) |
+| **Migrations** | `database/migrations/` | Extensions skip their bundled migration when a file with the same filename is already published in `database/migrations/`, while new migrations added in future updates still run automatically |
+
+> [!NOTE]
+> Three extensions use shorter view/translation namespaces than their package key:
+> - `cache-manager` → `resources/views/vendor/lavero-admin-cache/` and `lang/vendor/lavero-admin-cache/`
+> - `log-viewer` → `resources/views/vendor/lavero-admin-logs/` and `lang/vendor/lavero-admin-logs/`
+> - `media-manager` → `resources/views/vendor/lavero-admin-media/` and `lang/vendor/lavero-admin-media/`
+
+---
+
 ## Extension Configuration
 
 Extensions can be customized in `config/admin.php` under the `extensions` key:

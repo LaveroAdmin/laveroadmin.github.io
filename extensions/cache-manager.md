@@ -23,3 +23,13 @@ php artisan admin:import cache-manager
   - Overview and switching across all configured stores in `config/cache.php`
 - **Optimization Commands**:
   - `optimize`, `optimize:clear`, `config:cache`/`clear`, `route:cache`/`clear`, `view:cache`/`clear`, `event:cache`/`clear`, `opcache_reset()`, and confirmed `cache:clear` / `flush()`
+
+## Publishing Resources
+
+Publish extension resources safely for customization (also available via the **Publish** button in **Admin → Marketplace**):
+
+```bash
+php artisan admin:publish cache-manager
+php artisan vendor:publish --tag=lavero-admin-cache-manager-views
+php artisan vendor:publish --tag=lavero-admin-cache-manager-lang
+```

@@ -47,3 +47,13 @@ By default, destructive or long-running Artisan commands are blocked for safety.
 ## Route List
 
 Inspect and filter all registered application routes (URI, HTTP methods, name, action, and middleware) at `http://localhost/admin/helpers/routes`.
+
+## Publishing Resources
+
+Publish extension resources safely for customization (also available via the **Publish** button in **Admin → Marketplace**):
+
+```bash
+php artisan admin:publish helpers
+php artisan vendor:publish --tag=lavero-admin-helpers-views
+php artisan vendor:publish --tag=lavero-admin-helpers-lang
+```

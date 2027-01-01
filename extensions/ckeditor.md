@@ -77,3 +77,14 @@ php artisan optimize:clear
 ## License
 
 Licensed under [The MIT License (MIT)](https://opensource.org/licenses/MIT). CKEditor 5 is bundled under GPL-2.0-or-later.
+
+## Publishing Resources
+
+Publish extension resources safely for customization (also available via the **Publish** button in **Admin → Marketplace**):
+
+```bash
+php artisan admin:publish ckeditor
+php artisan vendor:publish --tag=lavero-admin-ckeditor-views
+php artisan vendor:publish --tag=lavero-admin-ckeditor-lang
+php artisan vendor:publish --tag=lavero-admin-ckeditor-assets
+```

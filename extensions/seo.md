@@ -148,3 +148,14 @@ Or define callables in `config/admin.php`:
     ],
 ],
 ```
+
+## Publishing Resources
+
+Publish extension resources safely for customization (also available via the **Publish** button in **Admin → Marketplace**):
+
+```bash
+php artisan admin:publish seo
+php artisan vendor:publish --tag=lavero-admin-seo-views
+php artisan vendor:publish --tag=lavero-admin-seo-lang
+php artisan vendor:publish --tag=lavero-admin-seo-migrations
+```

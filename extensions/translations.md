@@ -176,3 +176,16 @@ Translations are automatically eager-loaded to prevent N+1 queries, and sorting 
 ## Cookie Consent Integration
 
 When running on LaveroAdmin `>= 1.13.0`, the built-in [Cookie Consent](../cookie-consent.md) manager automatically detects `laveroadmin/translations` and adds a content language switcher for translating banner texts, buttons, privacy policy URL, built-in categories, and custom categories across all enabled content locales.
+
+## Publishing Resources
+
+Publish extension resources safely for customization (also available via the **Publish** button in **Admin → Marketplace**):
+
+```bash
+php artisan admin:publish translations
+php artisan vendor:publish --tag=lavero-admin-translations-config
+php artisan vendor:publish --tag=lavero-admin-translations-views
+php artisan vendor:publish --tag=lavero-admin-translations-lang
+php artisan vendor:publish --tag=lavero-admin-translations-assets
+php artisan vendor:publish --tag=lavero-admin-translations-migrations
+```

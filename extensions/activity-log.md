@@ -60,3 +60,13 @@ Use `Spatie\Activitylog\Traits\LogsActivity` and `Spatie\Activitylog\LogOptions`
 - **Custom Model & Connection**: Resolves table and connection from `activitylog.activity_model` (v5) with fallback to `activitylog.table_name` (v4).
 - **Filters**: Quickly filter records by event type and subject model class.
 - **Log Pruning**: Purge historical records older than 30 days via `activitylog:clean --force`.
+
+## Publishing Resources
+
+Publish extension resources safely for customization (also available via the **Publish** button in **Admin → Marketplace**):
+
+```bash
+php artisan admin:publish activity-log
+php artisan vendor:publish --tag=lavero-admin-activity-log-views
+php artisan vendor:publish --tag=lavero-admin-activity-log-lang
+```

@@ -46,3 +46,13 @@ NotificationService::dispatch(
     'IP 1.2.3.4 was blocked by WAFU'
 );
 ```
+
+## Publishing Resources
+
+Publish extension resources safely for customization (also available via the **Publish** button in **Admin → Marketplace**):
+
+```bash
+php artisan admin:publish notifications
+php artisan vendor:publish --tag=lavero-admin-notifications-lang
+php artisan vendor:publish --tag=lavero-admin-notifications-migrations
+```

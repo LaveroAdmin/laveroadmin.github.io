@@ -29,3 +29,14 @@ Set the database session driver in `.env` to enable active session listing and r
 ```ini
 SESSION_DRIVER=database
 ```
+
+## Publishing Resources
+
+Publish extension resources safely for customization (also available via the **Publish** button in **Admin → Marketplace**):
+
+```bash
+php artisan admin:publish sessions
+php artisan vendor:publish --tag=lavero-admin-sessions-views
+php artisan vendor:publish --tag=lavero-admin-sessions-lang
+php artisan vendor:publish --tag=lavero-admin-sessions-migrations
+```

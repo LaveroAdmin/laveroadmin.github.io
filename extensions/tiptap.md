@@ -25,3 +25,13 @@ php artisan admin:import tiptap
 ```php
 $form->tiptap('content', __('Content'))->height(400);
 ```
+
+## Publishing Resources
+
+Publish extension resources safely for customization (also available via the **Publish** button in **Admin → Marketplace**):
+
+```bash
+php artisan admin:publish tiptap
+php artisan vendor:publish --tag=lavero-admin-tiptap-views
+php artisan vendor:publish --tag=lavero-admin-tiptap-lang
+```

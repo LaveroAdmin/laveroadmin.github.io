@@ -71,3 +71,15 @@ Open `http://localhost/admin/exceptions` to view exceptions.
 ## License
 
 Licensed under [The MIT License (MIT)](https://opensource.org/licenses/MIT).
+
+## Publishing Resources
+
+Publish extension resources safely for customization (also available via the **Publish** button in **Admin → Marketplace**):
+
+```bash
+php artisan admin:publish reporter
+php artisan vendor:publish --tag=lavero-admin-reporter-views
+php artisan vendor:publish --tag=lavero-admin-reporter-lang
+php artisan vendor:publish --tag=lavero-admin-reporter-assets
+php artisan vendor:publish --tag=lavero-admin-reporter-migrations
+```

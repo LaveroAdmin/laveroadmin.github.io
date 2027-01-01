@@ -30,3 +30,13 @@ Open `http://localhost/admin/queue-manager`.
   - Delete individual unrecoverable jobs or flush the entire failed jobs table.
 - **Queue Workers Control**: Send restart signal to running worker processes (`queue:restart`).
 - **Batch Processing**: Progress percentage bar, job counts, and error tracking for batch workflows.
+
+## Publishing Resources
+
+Publish extension resources safely for customization (also available via the **Publish** button in **Admin → Marketplace**):
+
+```bash
+php artisan admin:publish queue-manager
+php artisan vendor:publish --tag=lavero-admin-queue-manager-views
+php artisan vendor:publish --tag=lavero-admin-queue-manager-lang
+```

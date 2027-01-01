@@ -102,3 +102,14 @@ php artisan admin:config:clear
 - Settings are cached with `Cache::rememberForever` and invalidated automatically on save, delete, reorder, tab rename/delete, preset apply, and JSON import.
 - `password` fields are masked in Grid/Show views, excluded from JSON exports by default, and preserved when left blank during form submission.
 - Uploaded `image` files are checked against an image extension allowlist (`jpg`, `jpeg`, `png`, `gif`, `webp`); uploaded `file` attachments are checked against LaveroAdmin's denied-extensions list. Replacing or deleting a file removes the previous copy from the `config/` directory.
+
+## Publishing Resources
+
+Publish extension resources safely for customization (also available via the **Publish** button in **Admin → Marketplace**):
+
+```bash
+php artisan admin:publish config
+php artisan vendor:publish --tag=lavero-admin-config-views
+php artisan vendor:publish --tag=lavero-admin-config-lang
+php artisan vendor:publish --tag=lavero-admin-config-migrations
+```

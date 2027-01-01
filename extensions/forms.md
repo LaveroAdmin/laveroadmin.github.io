@@ -34,3 +34,13 @@ Customize the rate limit for `POST /forms/{slug}/submit` in `config/admin.php`:
     ],
 ],
 ```
+
+## Publishing Resources
+
+Publish extension resources safely for customization (also available via the **Publish** button in **Admin → Marketplace**):
+
+```bash
+php artisan admin:publish forms
+php artisan vendor:publish --tag=lavero-admin-forms-lang
+php artisan vendor:publish --tag=lavero-admin-forms-migrations
+```

@@ -23,3 +23,14 @@ php artisan admin:import menus
     <a href="{{ $item['url'] }}" target="{{ $item['target'] }}">{{ $item['title'] }}</a>
 @endforeach
 ```
+
+## Publishing Resources
+
+Publish extension resources safely for customization (also available via the **Publish** button in **Admin → Marketplace**):
+
+```bash
+php artisan admin:publish menus
+php artisan vendor:publish --tag=lavero-admin-menus-views
+php artisan vendor:publish --tag=lavero-admin-menus-lang
+php artisan vendor:publish --tag=lavero-admin-menus-migrations
+```
