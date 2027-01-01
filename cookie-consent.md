@@ -9,7 +9,7 @@ LaveroAdmin includes a built-in Cookie Consent notification banner, category pre
 - **Granular Categories & Defaults:** Built-in `necessary` (always active), `analytics` (auto-enabled when trackers exist), `advertising` (optional), plus unlimited custom categories. Each optional category can be configured as **Enabled by default** so scripts run immediately until a visitor explicitly opts out.
 - **Automatic Analytics Integration:** When `laveroadmin/analytics` is installed with active Yandex Metrika, GA4, or GTM IDs, it automatically registers itself under the `analytics` category and pauses tracking scripts until visitors opt in — showing only clean service names (without counter IDs) on the public site while keeping IDs visible in the admin panel
 - **Smart Cleanup & Reload:** Automatically removes matching cookies across host/root domains on opt-out and reloads the page only when a category with active scripts changes state
-- **Full Localization:** English and Russian (`en` / `ru`) with optional text overrides from the admin UI
+- **Full Localization:** English and Russian (`en` / `ru`) with optional text overrides from the admin UI and automatic multilingual editing via `laveroadmin/translations`
 
 ## Existing Installations
 
@@ -148,8 +148,8 @@ CookieConsent::registerProvider('analytics', 'my-tracker', [
 ]);
 
 CookieConsent::registerCategory('chat', [
-    'title'           => 'Live Chat',
-    'description'     => 'Loads the support chat widget.',
+    'title'           => ['en' => 'Live Chat', 'ru' => 'Онлайн-чат'], // or plain string
+    'description'     => ['en' => 'Loads the support chat widget.', 'ru' => 'Загружает виджет поддержки.'],
     'enabled'         => true,
     'default_enabled' => false,
     'cookie_patterns' => ['^chat_'],
@@ -170,6 +170,15 @@ window.addEventListener('cookie-consent-updated', function (event) {
 // Open preferences panel programmatically
 window.LaveroCookieConsent.open(true);
 ```
+
+## Automatic `laveroadmin/translations` Integration
+
+When [`laveroadmin/translations`](extensions/translations.md) is installed and enabled:
+- A unified content language switcher toolbar automatically appears inside **Admin → Cookie Consent**, using the active content locales from `LocaleManager` (database or `config/translatable.php`).
+- You can translate the banner message, privacy policy URL, button labels (including **Hide settings** and the footer trigger button), built-in category titles/descriptions, and custom category titles/descriptions per language, complete with completion counters, **Copy from…**, and **Clear** actions.
+- On the public site, `CookieConsent` resolves the active locale automatically (`LocaleManager::current()` when explicitly set, otherwise `app()->getLocale()`, falling back to default locale) and passes it through `getCategories(false, $locale)`, `renderBanner($request, $locale)`, and `renderTrigger($label, $attributes, $locale)`.
+- Resolution order for every text key: explicit per-locale override → default-locale flat override (only when viewing the default locale, so other languages never inherit the wrong language) → built-in localized file for the requested locale → fallback locale override/file.
+- Programmatic categories registered via `CookieConsent::registerCategory()` accept either plain strings or locale-keyed arrays for `title` and `description`.
 
 ## Automatic `laveroadmin/analytics` Integration
 

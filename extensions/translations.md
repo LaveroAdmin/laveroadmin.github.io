@@ -170,3 +170,9 @@ Translations are automatically eager-loaded to prevent N+1 queries, and sorting 
 - `$article->getLocalizedSeoData($locale)`
 - `$article->getAlternateUrls($urlResolver)`
 - `SeoIntegration::applyToManager($article, $locale, $urlResolver)` (soft integration with `laveroadmin/seo`)
+
+---
+
+## Cookie Consent Integration
+
+When running on LaveroAdmin `>= 1.13.0`, the built-in [Cookie Consent](../cookie-consent.md) manager automatically detects `laveroadmin/translations` and adds a content language switcher for translating banner texts, buttons, privacy policy URL, built-in categories, and custom categories across all enabled content locales.
