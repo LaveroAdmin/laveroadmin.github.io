@@ -6,7 +6,7 @@ LaveroAdmin includes a built-in Cookie Consent notification banner, category pre
 
 - **Ready Out of the Box:** Self-contained HTML, scoped CSS, and pure Vanilla JS banner automatically injected into public `200 text/html` responses
 - **Configurable Admin UI:** Manage status, auto-injection, position (`bottom-center`, `bottom-left`, `bottom-right`, `bottom-bar`, `top-bar`), theme (`auto`, `light`, `dark`, `glass`), max width, corner/button radius, shadow, backdrop dimming, custom colors, custom CSS, optional external stylesheet mode (disables all built-in styles), cookie lifetime, privacy policy URL, excluded paths, custom texts, and live interactive preview at `/{admin}/auth/cookie-consent`
-- **Granular Categories:** Built-in `necessary` (always active), `analytics` (auto-enabled when trackers exist), `advertising` (optional), plus unlimited custom categories
+- **Granular Categories & Defaults:** Built-in `necessary` (always active), `analytics` (auto-enabled when trackers exist), `advertising` (optional), plus unlimited custom categories. Each optional category can be configured as **Enabled by default** so scripts run immediately until a visitor explicitly opts out.
 - **Automatic Analytics Integration:** When `laveroadmin/analytics` is installed with active Yandex Metrika, GA4, or GTM IDs, it automatically registers itself under the `analytics` category and pauses tracking scripts until visitors opt in — showing only clean service names (without counter IDs) on the public site while keeping IDs visible in the admin panel
 - **Smart Cleanup & Reload:** Automatically removes matching cookies across host/root domains on opt-out and reloads the page only when a category with active scripts changes state
 - **Full Localization:** English and Russian (`en` / `ru`) with optional text overrides from the admin UI
@@ -36,7 +36,6 @@ Optional settings in `config/admin.php`:
     'enable'          => env('ADMIN_COOKIE_CONSENT', true),
     'auto_middleware' => env('ADMIN_COOKIE_CONSENT_AUTO_MIDDLEWARE', true),
     'cookie_name'     => 'cookie_consent',
-    'legacy_cookie'   => 'cookie_consent_accepted',
     'cookie_days'     => 365,
     'table'           => 'admin_cookie_consent_settings',
 ],
@@ -115,8 +114,12 @@ Main selectors and state hooks to style in your CSS:
 ```php
 use LaveroAdmin\Admin\Facades\CookieConsent;
 
+$defaults = CookieConsent::defaultStates();
+// ['necessary' => true, 'analytics' => bool, 'advertising' => bool, ...]
+
 $state = CookieConsent::parse();
 // ['decided' => bool, 'necessary' => true, 'analytics' => bool, 'advertising' => bool, ...]
+// Before a visitor saves preferences (`decided === false`), values reflect each active category's default state.
 
 if (CookieConsent::allowsAnalytics()) {
     // Emit custom analytics logic
@@ -148,6 +151,7 @@ CookieConsent::registerCategory('chat', [
     'title'           => 'Live Chat',
     'description'     => 'Loads the support chat widget.',
     'enabled'         => true,
+    'default_enabled' => false,
     'cookie_patterns' => ['^chat_'],
     'head_code'       => '',
     'body_code'       => '',
@@ -177,11 +181,10 @@ Starting with `laveroadmin/analytics` `v1.3.0`:
 
 ## Note on Laravel `EncryptCookies`
 
-LaveroAdmin reads the raw HTTP `Cookie` header as a fallback if `cookie_consent` is not exempted from encryption, so client-side JSON consent works immediately. Optionally, add both cookies to `EncryptCookies::$except`:
+LaveroAdmin reads the raw HTTP `Cookie` header as a fallback if `cookie_consent` is not exempted from encryption, so client-side JSON consent works immediately. Optionally, add the cookie to `EncryptCookies::$except`:
 
 ```php
 protected $except = [
     'cookie_consent',
-    'cookie_consent_accepted',
 ];
 ```
