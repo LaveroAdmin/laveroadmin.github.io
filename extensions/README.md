@@ -17,7 +17,7 @@ LaveroAdmin features a rich, plug-and-play extension ecosystem. Extensions allow
 | **Analytics (Yandex & Google)** | `laveroadmin/analytics` | Yandex Metrika & GA4/GTM tracking, API sync, combined & comparative metrics, insights, goals, and Eloquent content correlation | [Read docs](/extensions/analytics.md) |
 | **Translations** | `laveroadmin/translations` | Unified PHP/JSON lang files editor and multilingual Eloquent content manager (migration generator, single-switcher Form Builder UI, Grid integration, fallback, Content Locales UI, SEO) | [Read docs](/extensions/translations.md) |
 | **Media Manager** | `laveroadmin/media-manager` | File explorer and media manager for storage disks | [Read docs](/extensions/media-manager.md) |
-| **Config Manager** | `laveroadmin/config` | Dynamic settings form builder and key-value configuration manager stored in database | [Read docs](/extensions/config.md) |
+| **Config Manager** | `laveroadmin/config` | Visual Form Builder studio, 21 field types, presets, JSON import/export, and cached settings manager | [Read docs](/extensions/config.md) |
 | **Scheduling** | `laveroadmin/scheduling` | Crontab and scheduled tasks manager and inspector | [Read docs](/extensions/scheduling.md) |
 | **Reporter** | `laveroadmin/reporter` | Exception tracker and error reporter | [Read docs](/extensions/reporter.md) |
 | **WAFU Firewall** | `laveroadmin/wafu` | Web application firewall, security center with posture checks, rule suggestions, rule management, and threat logging | [Read docs](/extensions/wafu.md) |
