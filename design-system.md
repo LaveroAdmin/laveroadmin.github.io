@@ -87,6 +87,18 @@ document.addEventListener('lavero:theme-change', (e) => {
 --la-space-6: 24px;
 ```
 
+### Scrollbars (`_scrollbars.scss`)
+
+Custom slim, rounded, arrow-free scrollbars apply globally across light, dark, and always-dark console containers (`.la-console`, `.la-art-console-wrap`, `.la-db-console`). Standard `scrollbar-width` / `scrollbar-color` properties are scoped to Firefox via `@supports (-moz-appearance: none)` so Chromium 121+ continues rendering `::-webkit-scrollbar`.
+
+| Token | Light | Dark | Usage |
+| --- | --- | --- | --- |
+| `--la-scrollbar-size` | `7px` | `7px` | Scrollbar width / height |
+| `--la-scrollbar-track` | `transparent` | `transparent` | Track background |
+| `--la-scrollbar-thumb` | `rgba(100,116,139,.28)` | `rgba(148,163,184,.24)` | Thumb color |
+| `--la-scrollbar-thumb-hover` | `rgba(71,85,105,.48)` | `rgba(148,163,184,.42)` | Thumb hover color |
+| `--la-scrollbar-thumb-active` | `rgba(51,65,85,.65)` | `rgba(190,242,100,.55)` | Thumb active drag color |
+
 ---
 
 ## Button Hierarchy

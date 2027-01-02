@@ -194,6 +194,31 @@ $grid->disableColumnSelector();
 $grid->perPages([10, 20, 30, 40, 50]);
 ```
 
+#### Remember per-user grid preferences
+
+Rows per page (`per_page`) and visible columns (`_columns_`) are remembered automatically per admin user and per grid screen. Click **Reset** in the column selector dropdown to restore default columns.
+
+Preferences are stored in the `admin_user_preferences` table (with cache/session fallback if the migration has not been run yet):
+
+```bash
+php artisan vendor:publish --tag=lavero-admin-migrations
+php artisan migrate
+```
+
+Disable persistence globally in `config/admin.php`:
+
+```php
+'grid' => [
+    'remember_preferences' => env('ADMIN_GRID_REMEMBER_PREFERENCES', true),
+],
+```
+
+Or per grid:
+
+```php
+$grid->disableRememberPreferences();
+```
+
 ## Relation
 
 ### One to one
