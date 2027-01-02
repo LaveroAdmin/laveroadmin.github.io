@@ -18,7 +18,22 @@ Generate controllers, models, migrations, and optionally run migrations from `ht
 
 ## Database Terminal
 
-Run database queries directly from `http://localhost/admin/helpers/terminal/database` (supports `mysql`, `mongodb`, and `redis`). Switch the active connection in the top-right corner and enter a query in the terminal input.
+Run SQL, Redis, and MongoDB queries directly from `http://localhost/admin/helpers/terminal/database` inside a viewport-locked workbench matching the Artisan terminal.
+
+### Key Capabilities
+
+- **Schema & Key Explorer:** Browse SQL tables (with approximate row count and size) and expand columns, primary keys, indexes, and foreign keys on demand (`GET /helpers/terminal/database/schema`, `GET /helpers/terminal/database/table`). Click any column to insert its quoted identifier at the cursor, or click the play icon to browse rows. For Redis connections, inspect server stats and sample keys via non-blocking `SCAN` (clicking a key queries it with the command matching its type).
+- **Pinned Multi-Line Editor:** Driver-aware quick snippets, `Tab` indentation, `Ctrl+Enter` / `Cmd+Enter` execution (runs highlighted selection when active), one-click `EXPLAIN`, bookmark/save queries (`localStorage`), and per-connection history.
+- **Interactive Results:** Switch between sortable, filterable **Table**, formatted **JSON**, and raw **Text** views, click any cell to open the **Cell Inspector** modal (with pretty-printed JSON and copy), export results as **CSV**, copy JSON, or maximize the results panel in one click.
+- **Safety Controls:** Toggle **Read-Only** mode in the toolbar (or enforce it globally in `config/admin.php`) and confirm potentially destructive statements (`DROP`, `TRUNCATE`, `FLUSH`, or `DELETE`/`UPDATE` without `WHERE`) before execution.
+
+```php
+'extensions' => [
+    'helpers' => [
+        'database_readonly' => false,
+    ],
+],
+```
 
 ## Artisan Terminal
 
