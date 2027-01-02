@@ -16,8 +16,8 @@ php artisan admin:import analytics
 
 | Menu Item | Route | Description |
 | :--- | :--- | :--- |
-| **Overview** | `/{admin}/analytics` | Unified top sub-navigation, 6-KPI strip with SVG sparklines & `▲/▼` deltas, smooth gradient SVG chart with metric/comparison toggles, event annotation chips, Site Health score breakdown, New vs Returning donut, channels/devices, searchable & sortable top pages with Webvisor/Click Map/Scroll Map links, and GA4 realtime counter |
-| **YM vs GA Compare** | `/{admin}/analytics/compare` | Side-by-side Yandex Metrika vs GA4 matrix, coverage counters, overlay chart, and page-level discrepancy audit |
+| **Overview** | `/{admin}/analytics` | Unified top sub-navigation, 6-KPI strip with SVG sparklines & `▲/▼` deltas, smooth gradient SVG chart with metric/comparison toggles, event annotation chips, Site Health score breakdown, New vs Returning donut, channels/devices, searchable & sortable top pages with hover-revealed Webvisor/Click Map/Scroll Map links, and GA4 realtime counter |
+| **YM vs GA Compare** | `/{admin}/analytics/compare` | Side-by-side Yandex Metrika vs GA4 matrix, coverage counters, overlay chart, and page-level discrepancy audit (shown only when both providers are enabled) |
 | **Content Analytics** | `/{admin}/analytics/content` | Ranked Eloquent content metrics, high-bounce attention list, zero-traffic published items, unmatched URLs, and optional `laveroadmin/seo` status badges |
 | **Traffic & Audience** | `/{admin}/analytics/audience` | Unified channels, sources/mediums, UTM campaigns, Yandex search phrases, devices, browsers, OS, countries, and cities |
 | **Goals & Conversions** | `/{admin}/analytics/goals` | Unified goal performance report + CRUD mapping (`yandex_goal_id`, `yandex_goal_target`, `ga4_event_name`) and 1-click Yandex goal import |
@@ -37,6 +37,15 @@ Optional configuration in `config/admin.php`:
     ],
 ],
 ```
+
+### Adaptive Single-Provider Mode
+
+When only **Yandex Metrika** or only **Google Analytics 4** is enabled in **Settings & Sync**:
+- The **YM vs GA Compare** menu item, sub-navigation tab, and route redirect cleanly to **Overview**.
+- Comparison controls (provider mode switcher, combine strategy selector, discrepancy threshold/badges, and single-provider reminder insight) are automatically hidden.
+- Tables, CSV exports, goals CRUD/forms, dashboard panels, `Show` fields, and `Grid` tooltips omit columns and fields belonging to the disabled provider.
+- Background and manual sync skip disabled providers, and the **Search Phrases** tab is shown only when Yandex Metrika is enabled.
+- The **Site Health Score** automatically rebalances to 100 points across Traffic trend (30), Bounce quality (30), Engagement (25), and Conversions (15).
 
 ### Combined Aggregation Strategies
 
